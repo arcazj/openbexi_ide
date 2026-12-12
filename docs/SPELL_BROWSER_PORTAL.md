@@ -8,22 +8,26 @@ Place the SPELL and IDE checkouts side by side. Docker Desktop must have the thr
 
 ```powershell
 cd C:\projects\openbexi_ide
-.\scripts\start_spell_portal.ps1
+$candidate = 'sha256:77579c771e97a6d523ecb8c147270b54cd3bbe1f7e3de473085a051d232b8ca2'
+.\scripts\start_spell_portal.ps1 -UseImage $candidate
 ```
 
 Open **https://127.0.0.1:19443/workspace/**. The gateway requires a client certificate. On a disposable operator profile, the following command installs Alice's simulation identity and CA into the current Windows user's certificate stores and opens Edge. Use Chrome by substituting `Chrome`.
 
 ```powershell
-.\scripts\start_spell_portal.ps1 -Identity alice -InstallIdentity -OpenBrowser Edge
+.\scripts\start_spell_portal.ps1 -UseImage $candidate -Identity alice -InstallIdentity -OpenBrowser Edge
 ```
 
 Use separate Windows user profiles for separate operators. Alice can schedule, control SPELL and operate DSS. Bob can schedule, control SPELL and read DSS. Carol can monitor both satellites. Dana can monitor SAT-A. To manage certificates manually, use `scripts/export_spell_portal_identity.ps1` for the chosen identity. The deployment CA and client certificates expire after 30 days.
 
 The launcher runs the following Compose deployment and starts `scripts/spell_portal_host.py --project openbexi-spell-operations` on the Docker host. The witness checks worker processes and freezer state before ownership transfers and terminal settlement. Operator screens and services have no Docker socket. The default port and subnet prefix are configurable with `-Port` and `-NetworkPrefix`.
 
+To rebuild from source, check out IDE `8180b2a2cfc294f29b8327950a2e4d68b52356f0` and SPELL `07fa0bdcfcfa0091f8330b24ae506ce3263541c8` in sibling directories and run the launcher without `-UseImage`. The saved image ID identifies the local build tested in both browsers. Docker records the Compose project on new locally built images.
+
 ```powershell
 $env:SPELL_PORTAL_NET = '10.231.82'
-docker compose -p openbexi-spell-operations -f compose.spell-portal.yaml -f compose.spell-portal-witness.yaml up --build --pull never -d
+$env:SPELL_PORTAL_IMAGE = $candidate
+docker compose -p openbexi-spell-operations -f compose.spell-portal.yaml -f compose.spell-portal-witness.yaml up --no-build --pull never -d
 ```
 
 State, audit files, approved source and the shared calendar live in the project's named volume. The worker pool defaults to two single-use slots **per satellite for the lifetime of that deployment**. An execution consumes its slot. Choose up to ten with `-SlotsPerSatellite 10` when provisioning a fresh project. A second deployment uses its own project name, port and subnet prefix. Retain the old volume for its ASRUNs and booking history.

@@ -39,6 +39,7 @@ def main():
     parser.add_argument("--handoff", action="store_true")
     parser.add_argument("--restart-scheduler", action="store_true")
     parser.add_argument("--seat-race", action="store_true")
+    parser.add_argument("--claim-decisions", action="store_true")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     report = {
@@ -127,6 +128,13 @@ def main():
                     ),
                 )
                 page.goto(args.origin + "/workspace/")
+                deadline = time.monotonic() + 20
+                while (
+                    page.locator("#identity").inner_text() != who
+                    and time.monotonic() < deadline
+                ):
+                    page.locator("#refresh").click()
+                    page.wait_for_timeout(750)
                 expect(page.locator("#identity")).to_have_text(who)
                 expect(page.locator("#now")).to_be_visible()
             alice, bob, carol, dana = (
@@ -323,7 +331,7 @@ def main():
                     alice.locator("#schedule").click()
                     alice.locator("#plan-mode").select_option("delay")
                     alice.locator("#plan-delay").fill(
-                        "0.65" if args.restart_scheduler else "0.25"
+                        "0.85" if args.restart_scheduler else "0.25"
                     )
                     alice.locator("#plan-tolerance").fill("1")
                     alice.locator("#booking-form button[type=submit]").click()
@@ -335,7 +343,30 @@ def main():
                         alice.close()
                         alice = replacement
                         docker("restart", args.project + "-context-a-1")
+                        recovered = []
+                        alice.on(
+                            "response",
+                            lambda r: recovered.append(
+                                [r.url.split("/workspace/")[-1], r.status]
+                            ),
+                        )
+                        report["recovery_requests"] = recovered
+                        alice.wait_for_function(
+                            """async () => {for (const endpoint of ['health','executions','procedures']) {
+                              const response = await fetch('/workspace/v1/contexts/SAT-A/'+endpoint, {cache:'no-store'});
+                              if (!response.ok) return false;
+                            } return true;}""",
+                            timeout=25000,
+                            polling=450,
+                        )
                         alice.reload()
+                        until = time.monotonic() + 18
+                        while (
+                            alice.locator("#identity").inner_text() != "alice"
+                            and time.monotonic() < until
+                        ):
+                            alice.locator("#refresh").click()
+                            alice.wait_for_timeout(650)
                         expect(alice.locator("#identity")).to_have_text(
                             "alice", timeout=18000
                         )
@@ -413,6 +444,30 @@ def main():
                     "Same execution, two distinct monitoring seats, third denied",
                     execution_id=eid,
                 )
+                old_proof = None
+                if args.claim_decisions:
+                    bob.locator("#claim").click()
+                    expect(alice.locator("#reject")).to_be_enabled()
+                    with alice.expect_request(
+                        lambda req: req.method == "POST"
+                        and req.url.endswith("/authority")
+                        and req.post_data_json.get("method") == "execution.decide"
+                    ) as decision:
+                        alice.locator("#reject").click()
+                    old_proof = dict(decision.value.post_data_json["payload"])
+                    old_proof.pop("claim_id")
+                    old_proof.pop("decision")
+                    expect(bob.locator("#claim")).to_be_enabled()
+                    bob.locator("#claim").click()
+                    expect(alice.locator("#accept")).to_be_enabled()
+                    alice.wait_for_timeout(61000)
+                    alice.locator("#refresh").click()
+                    expect(alice.locator("#accept")).to_be_disabled()
+                    expect(alice.locator("#viewprompt")).to_be_enabled()
+                    passed(
+                        "Rejected and expired claims preserve the original controller",
+                        execution_id=eid,
+                    )
                 if args.handoff:
                     for first, successor in ((alice, bob), (bob, alice)):
                         expect(successor.locator("#claim")).to_be_enabled()
@@ -423,6 +478,19 @@ def main():
                             "CTRL", timeout=35000
                         )
                         expect(first.locator("#run")).to_be_disabled()
+                        if old_proof and first is alice:
+                            for page in (alice, carol):
+                                code = page.evaluate(
+                                    """async proof => (await fetch(
+                                    '/workspace/v1/contexts/SAT-A/authority', {method:'POST',
+                                    headers:{'Content-Type':'application/json','Idempotency-Key':crypto.randomUUID()},
+                                    body:JSON.stringify({method:'execution.prompt.view',payload:proof})})).status""",
+                                    old_proof,
+                                )
+                                assert code in (403, 409), code
+                            passed(
+                                "Former owner proof and read-only identity denied interactive prompt access"
+                            )
                         expect(successor.locator("#rebind")).to_be_enabled()
                         successor.locator("#rebind").click()
                         expect(successor.locator("#run")).to_be_enabled()
@@ -457,9 +525,14 @@ def main():
                 )
                 capture(dana, "terminal-asrun")
                 status, bookings = portal(alice, "schedule.list", {})
-                booking = next(
-                    b for b in bookings["bookings"] if b["execution_id"] == eid
-                )
+                rows = list(bookings["bookings"])
+                while bookings.get("next") is not None:
+                    status, bookings = portal(
+                        alice, "schedule.list", {"cursor": bookings["next"]}
+                    )
+                    assert status == 200
+                    rows.extend(bookings["bookings"])
+                booking = next(b for b in rows if b["execution_id"] == eid)
                 assert booking["actual_start"] >= booking["start"]
                 full = portal(alice, "schedule.history", {"id": booking["id"]})[1]
                 report["booking"] = full

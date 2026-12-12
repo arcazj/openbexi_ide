@@ -1,5 +1,9 @@
 # Current qualification status
 
+## December browser portal
+
+The local simulator workflow passed on SPELL 0.8.0 at `07fa0bdc` and IDE 1.2.2 at `8180b2a2`. Both workstation browsers exercised native execution, two-seat monitoring, handoff and independent DSS. The full joint release remains on hold. [Operator instructions](SPELL_BROWSER_PORTAL.md)
+
 ## November 22 joint execution
 
 **Hold the release.** The tested candidate is IDE 1.2.2 (`fadac70d`) and SPELL 0.8.0 (`47e0cb37`). The installed Windows owner and observer saw native completion, and the browser retained the original root and child through explicit handoff and reconnect. The original five-minute sanitizer runs exceeded 64 MiB. Complete native evidence covers 332/763 inherited requirements across the dated builds. [Exact tests and remaining gates](https://github.com/arcazj/openbexi_spell_plugin/blob/qualification/ide-spell-20261122/docs/v0.8/evidence/qualification-20261122/README.md)
