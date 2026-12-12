@@ -2,7 +2,7 @@ services:
   provision:
     environment: {HOST_WITNESS: "1"}
   witness-a:
-    image: openbexi-spell-portal:0.8.0-candidate
+    image: ${SPELL_PORTAL_IMAGE:-openbexi-spell-portal:0.8.0-candidate}
     entrypoint: [sleep, infinity]
     user: "10003:10003"
     read_only: true
@@ -21,7 +21,7 @@ services:
     volumes:
       - {type: volume, source: deployment, target: /control, read_only: true, volume: {subpath: control-a-two}}
   witness-b:
-    image: openbexi-spell-portal:0.8.0-candidate
+    image: ${SPELL_PORTAL_IMAGE:-openbexi-spell-portal:0.8.0-candidate}
     entrypoint: [sleep, infinity]
     user: "10003:10003"
     read_only: true

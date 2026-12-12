@@ -1,6 +1,6 @@
 name: openbexi-spell-portal
 x-service: &service
-  image: openbexi-spell-portal:0.8.0-candidate
+  image: ${SPELL_PORTAL_IMAGE:-openbexi-spell-portal:0.8.0-candidate}
   init: true
   user: "10003:10003"
   read_only: true
@@ -10,11 +10,12 @@ x-service: &service
   depends_on: {provision: {condition: service_completed_successfully}}
 services:
   provision:
-    image: openbexi-spell-portal:0.8.0-candidate
+    image: ${SPELL_PORTAL_IMAGE:-openbexi-spell-portal:0.8.0-candidate}
     build:
       context: ../openbexi_spell_plugin
       dockerfile: deploy/v0.8/portal/Dockerfile
       additional_contexts: {ide: .}
+      args: {SPELL_SOURCE: "${SPELL_SOURCE:-unrecorded}", IDE_SOURCE: "${IDE_SOURCE:-unrecorded}"}
     user: "0:0"
     network_mode: none
     read_only: true

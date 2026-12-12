@@ -5,6 +5,7 @@ param(
     [string]$NetworkPrefix = '10.231.82',
     [ValidateRange(2,10)][int]$SlotsPerSatellite = 2,
     [switch]$QualificationProcedures,
+    [ValidatePattern('^sha256:[0-9a-f]{64}$')][string]$UseImage,
     [ValidateSet('alice','bob','carol','dana')][string]$Identity,
     [switch]$InstallIdentity,
     [ValidateSet('Edge','Chrome')][string]$OpenBrowser
@@ -13,6 +14,14 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 $env:SPELL_PORTAL_PORT = $Port
 $env:SPELL_PORTAL_NET = $NetworkPrefix
+$env:SPELL_SOURCE = & git -C (Join-Path (Split-Path $root -Parent) 'openbexi_spell_plugin') rev-parse HEAD
+$env:IDE_SOURCE = & git -C $root rev-parse HEAD
+$buildOption = '--build'
+$env:SPELL_PORTAL_IMAGE = 'openbexi-spell-portal:0.8.0-candidate'
+if ($UseImage) {
+    $env:SPELL_PORTAL_IMAGE = $UseImage
+    $buildOption = '--no-build'
+}
 $compose = @('compose','-p',$Project,'-f',(Join-Path $root 'compose.spell-portal.yaml'),'-f',(Join-Path $root 'compose.spell-portal-witness.yaml'))
 $images = @{
     'openbexi-v08-local-qualification-runner:20261104-foundation' = 'sha256:509e910592dedece1d466431dff3decbcca4aca3b827ca99ada8d8ffa55bc9a8'
@@ -35,15 +44,36 @@ if ($SlotsPerSatellite -gt 2 -or $QualificationProcedures) {
     if ($LASTEXITCODE) { throw 'Could not generate the worker pool' }
     $compose+=@('-f',$pool)
 }
-& docker @compose up --build --pull never -d
-if ($LASTEXITCODE) { throw 'Portal deployment failed' }
+$preference = $ErrorActionPreference
+try {
+    # Windows PowerShell also redirects Compose progress on native stderr.
+    $ErrorActionPreference = 'Continue'
+    & docker @compose up $buildOption --pull never -d
+    $composeExit = $LASTEXITCODE
+} finally { $ErrorActionPreference = $preference }
+if ($composeExit) { throw 'Portal deployment failed' }
 $serviceDir = Join-Path $env:LOCALAPPDATA ("OpenBEXI\portal\" + $Project)
 New-Item -ItemType Directory -Path $serviceDir -Force | Out-Null
 $guard = Join-Path $serviceDir 'host.pid'
+$versionFile = Join-Path $serviceDir 'host.sha256'
+$version = (Get-FileHash (Join-Path $PSScriptRoot 'spell_portal_host.py') -Algorithm SHA256).Hash
 $existing = if (Test-Path -LiteralPath $guard) {
     $processId = [int](Get-Content -LiteralPath $guard -TotalCount 1)
     Get-CimInstance Win32_Process -Filter "ProcessId = $processId" -ErrorAction SilentlyContinue |
         Where-Object { $_.CommandLine -like "*spell_portal_host.py*--project $Project*" }
+}
+if ($existing -and (!(Test-Path -LiteralPath $versionFile) -or (Get-Content -LiteralPath $versionFile -TotalCount 1) -ne $version)) {
+    $idle = $true
+    foreach ($satellite in 'a','b') {
+        $response = '{"action":"inventory"}' | docker exec -i "$Project-witness-$satellite-1" python -I /opt/portal/witness_rpc.py
+        if ($LASTEXITCODE) { $idle=$false; break }
+        $inventory = $response | ConvertFrom-Json
+        if (-not $inventory.result -or @($inventory.result.executions).Count -gt 0) { $idle=$false; break }
+    }
+    if ($idle) {
+        Stop-Process -Id $existing.ProcessId
+        $existing = $null
+    }
 }
 if (-not $existing) {
     $options = @{FilePath=$python;WindowStyle='Hidden';WorkingDirectory=$root;PassThru=$true
@@ -51,6 +81,7 @@ if (-not $existing) {
         RedirectStandardOutput=(Join-Path $serviceDir 'host.log');RedirectStandardError=(Join-Path $serviceDir 'host.err')}
     $service = Start-Process @options
     Set-Content -LiteralPath $guard -Value $service.Id
+    Set-Content -LiteralPath $versionFile -Value $version
 }
 if ($Identity) {
     $folder = & (Join-Path $PSScriptRoot 'export_spell_portal_identity.ps1') -Identity $Identity -Project $Project -Destination $serviceDir

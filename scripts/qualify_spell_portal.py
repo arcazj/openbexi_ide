@@ -335,13 +335,6 @@ def main():
                         alice.close()
                         alice = replacement
                         docker("restart", args.project + "-context-a-1")
-                        for slot in ("one", "two"):
-                            name = args.project + "-worker-a-" + slot + "-1"
-                            if (
-                                docker("inspect", "-f", "{{.State.Status}}", name)
-                                == "exited"
-                            ):
-                                docker("start", name)
                         alice.reload()
                         expect(alice.locator("#identity")).to_have_text(
                             "alice", timeout=18000
