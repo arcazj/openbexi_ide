@@ -1,0 +1,22 @@
+{
+  "satIdOptions": [
+    "1002",
+    "901",
+    "902"
+  ],
+  "services": [
+    "ServiceA",
+    "ServiceB",
+    "ServiceC"
+  ],
+  "nominalResources": [
+    "PrimaryAntenna1",
+    "PrimaryAntenna2",
+    "PrimaryAntenna3",
+    "PrimaryAntenna4"
+  ],
+  "backupResources": [
+    "BackupAntenna1",
+    "BackupAntenna2"
+  ]
+}

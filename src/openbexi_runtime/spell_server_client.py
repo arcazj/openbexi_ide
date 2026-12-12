@@ -125,7 +125,7 @@ class SpellServerClient:
 
     def request(self, method, path, body=None, *, key=None):
         if method not in ("GET", "POST") or not re.fullmatch(
-            r"/v1/(?:health|contexts(?:/[A-Za-z0-9_.:-]+/(?:health|snapshot|blackboard|procedures|executions|events|authority|commands))?)",
+            r"/v1/(?:health|contexts(?:/[A-Za-z0-9_.:-]+/(?:health|snapshot|blackboard|procedures|executions|events|authority|commands|portal))?)",
             path,
         ):
             raise ValueError("Unconfigured server route")
@@ -243,6 +243,10 @@ class SpellServerClient:
             "CONTROL_CONNECTION_CLOSED",
             "CONTROL_TRANSFER_PAUSE_REQUESTED",
             "CONTROL_TRANSFER_PAUSE_UNPROVEN",
+            "NATIVE_PROMPT_REGISTERED",
+            "NATIVE_PROMPT_CLOSED",
+            "OWNER_COMMAND_ADMITTED",
+            "NATIVE_ROOT_RESULT_OBSERVED",
         }
         previous = after_sequence
         for event in page["events"]:

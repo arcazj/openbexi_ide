@@ -1,0 +1,1750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Session Conflict Detection Timeline</title>
+    <link rel="stylesheet" href="css/timeline_conflict_resolver.css">
+    <!-- Three.js core and DragControls helper -->
+    <script src="https://cdn.jsdelivr.net/npm/three@latest/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@latest/examples/js/controls/DragControls.js"></script>
+</head>
+<body>
+
+<!-- ------------------------------------------------------------------
+     Control‑panel / menu (identical to original markup)
+------------------------------------------------------------------- -->
+<div id="menu">
+    <!-- Session Count Section (with three sliders) -->
+    <details open>
+        <summary>Session Count</summary>
+        <div id="sessionTooltip"></div>
+        <div>
+            <label for="cmdCount">CMD count:</label>
+            <input type="range" id="cmdCount" min="1" max="10" value="5">
+            <span id="cmdCountValue">5</span>
+        </div>
+        <div>
+            <label for="rngCount">RNG count:</label>
+            <input type="range" id="rngCount" min="1" max="10" value="5">
+            <span id="rngCountValue">5</span>
+        </div>
+        <div>
+            <label for="infoCount">INFO count:</label>
+            <input type="range" id="infoCount" min="0" max="2" value="0">
+            <span id="infoCountValue">0</span>
+        </div>
+    </details>
+
+    <!-- Generate Sessions button -->
+    <details open>
+        <summary>Generate Sessions</summary>
+        <button id="generateBtn">Generate New Set of Sessions</button>
+        <div style="margin-top:10px;">
+            <label for="scenarioSelect">Pick a Scenario:</label>
+            <select id="scenarioSelect">
+                <option value="">-- none --</option>
+            </select>
+        </div>
+    </details>
+
+    <!-- Session Properties Form -->
+    <details open>
+        <summary>Session Properties</summary>
+        <div style="margin-top:10px;border-top:1px solid #ccc;padding-top:10px;">
+            <div class="fieldRow" style="display:flex;align-items:center;margin-bottom:5px;">
+                <label for="propState" style="width:120px;">State:</label>
+                <select id="propState" style="flex:1;">
+                    <option value="NOT_AUTHORIZED">NOT_AUTHORIZED</option>
+                    <option value="NEED_ACKNOWLEDGEMENT">NEED_ACKNOWLEDGEMENT</option>
+                    <option value="ACKNOWLEDGED">ACKNOWLEDGED</option>
+                    <option value="ACTIVATED">ACTIVATED</option>
+                    <option value="RUNNING">RUNNING</option>
+                    <option value="PAUSED">PAUSED</option>
+                    <option value="FINISHED">FINISHED</option>
+                    <option value="ABORTED">ABORTED</option>
+                    <option value="DELETED">DELETED</option>
+                    <option value="CONFLICT">CONFLICT</option>
+                    <option value="CONFLICT_FROM_DNM">CONFLICT_FROM_DNM</option>
+                </select>
+            </div>
+            <div class="fieldRow" style="display:flex;align-items:center;margin-bottom:5px;">
+                <label for="propStartTime" style="width:120px;">Start Time:</label>
+                <input type="datetime-local" id="propStartTime" style="flex:1;"/>
+            </div>
+            <div class="fieldRow" style="display:flex;align-items:center;margin-bottom:5px;">
+                <label for="propEndTime" style="width:120px;">End Time:</label>
+                <input type="datetime-local" id="propEndTime" style="flex:1;"/>
+            </div>
+            <div class="fieldRow" style="display:flex;align-items:center;margin-bottom:5px;">
+                <label for="propDuration" style="width:120px;">Duration (min):</label>
+                <input type="range" id="propDuration" min="3" max="300" style="flex:1;"/>
+                <span id="propDurationValue" style="margin-left:10px;"></span>
+            </div>
+            <div class="fieldRow" style="display:flex;align-items:center;margin-bottom:5px;">
+                <label for="propTolerance" style="width:120px;">Tolerance (min):</label>
+                <input type="range" id="propTolerance" min="0" max="300" style="flex:1;"/>
+                <span id="propToleranceValue" style="margin-left:10px;"></span>
+            </div>
+            <div class="fieldRow" style="display:flex;align-items:center;margin-bottom:5px;">
+                <label for="propPriority" style="width:120px;">Priority:</label>
+                <input type="number" id="propPriority" min="10" max="90" step="10" style="flex:1;"/>
+            </div>
+            <div class="fieldRow" style="display:flex;align-items:center;margin-bottom:5px;">
+                <label for="DNMService" style="width:120px;">DNMService:</label>
+                <select id="DNMService" style="flex:1;">
+                    <option value="PAM_C11">PAM_C11</option>
+                    <option value="AND_C31">AND_C31</option>
+                    <option value="AND_C31">AND_C31</option>
+                    <option value="MGW_C01">MGW_C01</option>
+                    <option value="HBK_C15">HBK_C15</option>
+                    <option value="KSN_C23">KSN_C23</option>
+                </select>
+            </div>
+            <div class="fieldRow" style="display:flex;align-items:center;margin-bottom:5px;">
+                <label for="unaryResource" style="width:120px;">unaryResource:</label>
+                <select id="unaryResource" style="flex:1;">
+                    <option value="receiverA">receiverA</option>
+                    <option value="receiverB">receiverB</option>
+                </select>
+            </div>
+            <label>
+                <input type="checkbox" id="unaryResourceCompatibility" checked/> unaryResourceCompatibility
+            </label>
+        </div>
+    </details>
+
+    <!-- Resolve conflicts -->
+    <details open>
+        <summary>Resolve all session conflicts</summary>
+        <label>
+            <input type="checkbox" id="resolveConflicts"/> Resolve automatically conflicts
+        </label>
+    </details>
+
+    <!-- Raw JSON views -->
+    <details open>
+        <summary>Sessions's properties before resolving conflicts</summary>
+        <textarea id="allSessionsJSON" readonly></textarea>
+        <textarea id="scenarioJSON" readonly></textarea>
+    </details>
+    <details open>
+        <summary>Sessions's properties after resolving conflicts</summary>
+        <textarea id="resolvedSessionsJSON" readonly></textarea>
+    </details>
+</div>
+
+<!-- ------------------------------------------------------------------
+     Three.js visualisation & business logic
+------------------------------------------------------------------- -->
+<script>
+    (function () {
+        // -------------  LOCAL (non‑global) STATE -------------------------
+        let sessions = [];
+        let scene, camera, renderer, raycaster, mouse;
+        let axisLines = [], timeLabels = [], rowBackgrounds = [], satelliteLabels = [], sessionMeshes = [];
+        let dragControls, selectedSessionMesh = null;
+        let scenarioTextSprite = null;
+
+        // -------------  CONSTANTS ----------------------------------------
+        let scenarii = [];
+        const totalSpanHours = 10;
+        const now = new Date();
+        const timelineStart = new Date(now.getTime() - (totalSpanHours / 10) * 60 * 60 * 1000);
+        const timelineEnd = new Date(now.getTime() + (totalSpanHours * 2 / 10) * 60 * 60 * 1000);
+
+        const hourPixels = 200;
+        const minuteScale = hourPixels / 60;
+        const timelineMargin = 220, rowGap = 20, rowHeight = 25, subRowSpacing = 5, baseY = 100, labelXOffset = 50;
+
+        const stateColors = {
+            "NOT_AUTHORIZED": 0xD3D3D3,
+            "NEED_ACKNOWLEDGEMENT": 0xFFFFFF,
+            "ACKNOWLEDGED": 0xFFFFFF,
+            "ACTIVATED": 0x90EE90,
+            "RUNNING": 0x008000,
+            "PAUSED": 0xFFFF00,
+            "FINISHED": 0xA9A9A9,
+            "ABORTED": 0x800080,
+            "CONFLICT": 0xFF0000,
+            "CONFLICT_FROM_DNM": 0xFF0000
+        };
+        let draggableStates = ["NOT_AUTHORIZED", "NEED_ACKNOWLEDGEMENT", "ACKNOWLEDGED", "CONFLICT", "CONFLICT_FROM_DNM"];
+
+        // ----------  HELPER: date‑time formatting ------------------------
+        const pad = n => n < 10 ? "0" + n : n;
+        const formatDateTimeLocal = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+
+        let hoverMesh = null;          // mesh currently under cursor
+        const tip = document.getElementById("sessionTooltip");
+        let conflictBannerSprite = null;
+
+        /* 🔢 sequential ids: 1, 2, 3, … */
+        let _idCounter = 1;
+
+        function nextId() {
+            return String(_idCounter++);
+        }
+
+        // ----------  INITIALISE THREE.JS --------------------------------
+        function init() {
+            scene = new THREE.Scene();
+            const width = window.innerWidth, height = window.innerHeight;
+            camera = new THREE.OrthographicCamera(0, width, height, 0, -1000, 1000);
+            camera.position.z = 10;
+
+            renderer = new THREE.WebGLRenderer({antialias: true});
+            renderer.setSize(width, height);
+            renderer.setClearColor(0xacc9d6, 1);
+            document.body.appendChild(renderer.domElement);
+
+            raycaster = new THREE.Raycaster();
+            mouse = new THREE.Vector2();
+
+            window.addEventListener("resize", onWindowResize, false);
+            renderer.domElement.addEventListener("click", onMouseClick, false);
+
+            /* ▼▼▼  HOVER TOOLTIP LISTENERS  ▼▼▼ */
+            renderer.domElement.addEventListener("mousemove", onMouseMove, false);
+            renderer.domElement.addEventListener("mouseleave", () => {
+                hoverMesh = null;
+                tip.style.display = "none";
+            }, false);
+            /* ▲▲▲  end tooltip listeners  ▲▲▲ */
+
+            animate();
+        }
+
+        /**
+         * getConflictReason(A, B, fromA=true)
+         * ------------------------------------
+         * Returns a rich, human-readable string like:
+         *
+         *   R1 – same sat/type/service/resource
+         *        self={sat:IS-901 type:CMD svc:PAM_C11 res:receiverA}
+         *        vs   ={id:abc-… sat:IS-901 type:CMD svc:PAM_C11 res:receiverA}
+         *
+         * or  R3 – different satellites share same service AND_C31
+         *        self={sat:IS-901}
+         *        vs   ={id:def-… sat:IS-902}
+         *
+         * • If A and B don’t conflict → null.
+         * • Set fromA=false to phrase the reason from B’s perspective.
+         */
+        function getConflictReason(a, b, fromA = true) {
+            /* NOT_AUTHORIZED sessions never participate */
+            if (a.state === "NOT_AUTHORIZED" || b.state === "NOT_AUTHORIZED") return null;
+            if (toMs(a.startTime) >= toMs(b.endTime) || toMs(b.startTime) >= toMs(a.endTime)) return null;
+
+            const sameSat = a.satelliteIdentifier === b.satelliteIdentifier;
+            const sameType = a.type === b.type;
+            const sameSvc = `${a.DNMService}` === `${b.DNMService}`;
+            const sameRes = `${a.unaryResource}` === `${b.unaryResource}`;
+
+            const label = obj =>
+                `sat:${obj.satelliteIdentifier}${obj.type ? " type:" + obj.type : ""}` +
+                (obj.DNMService?.length ? " svc:" + obj.DNMService : "") +
+                (obj.unaryResource?.length ? " res:" + obj.unaryResource : "");
+
+            if (sameSat && sameType && sameRes &&
+                (a.unaryResourceCompatibility === false && b.unaryResourceCompatibility === false))
+                return null;
+
+            /* R1 */
+            if (sameSat && sameType && sameSvc && sameRes) {
+                return `R1 – same sat/type/service/resource\n` +
+                    ` self={${label(a)}}\n vs   ={id:${b.id} ${label(b)}}`;
+            }
+
+            /* R2 */
+            if (sameSat && !sameType && sameRes &&
+                a.unaryResourceCompatibility && b.unaryResourceCompatibility) {
+                return `R2 – same sat & resource, diff type (exclusive)\n` +
+                    ` self={${label(a)}}\n vs   ={id:${b.id} ${label(b)}}`;
+            }
+
+            /* R3 */
+            if (!sameSat && sameSvc) {
+                return `R3 – different satellites share same service ${a.DNMService}\n` +
+                    ` self={sat:${a.satelliteIdentifier}}\n` +
+                    ` vs   ={id:${b.id} sat:${b.satelliteIdentifier}}`;
+            }
+
+            return null; // compatible
+        }
+
+
+        /**
+         * Reads a scenario JSON file from a given URL and returns its contents as a JavaScript object.
+         * @param {string} url - The path to the JSON file (relative or absolute URL).
+         * @returns {Promise<Object[]>} A promise that resolves to the scenario array.
+         */
+        async function readScenarii(url) {
+            try {
+                const response = await fetch(url);
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                return await response.json();
+            } catch (error) {
+                console.error("Error loading scenario:", error);
+                return [];
+            }
+        }
+
+        function onWindowResize() {
+            const w = window.innerWidth, h = window.innerHeight;
+            renderer.setSize(w, h);
+            camera.right = w;
+            camera.top = h;
+            camera.updateProjectionMatrix();
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+            renderer.render(scene, camera);
+        }
+
+        function onMouseMove(ev) {
+            const rect = renderer.domElement.getBoundingClientRect();
+            mouse.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
+            mouse.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
+            raycaster.setFromCamera(mouse, camera);
+
+            const hits = raycaster.intersectObjects(sessionMeshes, true);
+            let candidate = hits.length ? hits[0].object : null;
+            while (candidate && !candidate.userData.session) candidate = candidate.parent;
+
+            if (candidate !== hoverMesh) {
+                hoverMesh = candidate;
+                if (hoverMesh) {
+                    tip.textContent = JSON.stringify(hoverMesh.userData.session, null, 2);
+                    tip.style.display = "block";
+                } else {
+                    tip.style.display = "none";
+                }
+            }
+
+            if (tip.style.display === "block") {
+                /* ----------------------------------------------------------------
+                   Position so the tooltip’s BOTTOM aligns with the cursor Y,
+                   and offset 15 px to the right to reveal the pointer.
+                ---------------------------------------------------------------- */
+                const h = tip.offsetHeight;           // tooltip height after content set
+                tip.style.left = (ev.clientX + 15) + "px";   // x  offset
+                tip.style.top = (ev.clientY - h) + "px";    // y  so bottom = cursor
+            }
+        }
+
+        // ----------  TIME ↔︎ X mapping -----------------------------------
+        const timeToX = time => timelineMargin + ((time - timelineStart) / 60000) * minuteScale;
+
+        // ----------  TEXT SPRITE HELPERS --------------------------------
+        function createTextSprite(text, color = "#000", fontSize = 14) {
+            const canvas = document.createElement("canvas");
+            const ctx = canvas.getContext("2d");
+            const padding = 10;
+
+            ctx.font = `bold ${fontSize}px Arial`;
+            const textWidth = ctx.measureText(text).width + padding;
+            const textHeight = fontSize + padding;
+
+            canvas.width = textWidth;
+            canvas.height = textHeight;
+
+            ctx.font = `bold ${fontSize}px Arial`;
+
+            ctx.fillStyle = color;
+            ctx.fillText(text, padding / 2, fontSize);
+
+            const texture = new THREE.CanvasTexture(canvas);
+            texture.needsUpdate = true;
+
+            const material = new THREE.SpriteMaterial({
+                map: texture,
+                depthTest: false,
+                depthWrite: false
+            });
+
+            const sprite = new THREE.Sprite(material);
+            sprite.scale.set(textWidth, textHeight, 1);
+            sprite.renderOrder = 999;
+            return sprite;
+        }
+
+
+        function createClippedTextSprite(text, maxWidth, color = "#000000", fontSize = 14) {
+            const canvas = document.createElement("canvas");
+            const padding = 5;
+
+            // Set canvas dimensions
+            if (maxWidth !== null) {
+                canvas.width = maxWidth;
+                canvas.height = fontSize + 2 * padding;
+            }
+            const ctx = canvas.getContext("2d");
+
+            // Draw text
+            ctx.font = `${fontSize}px Arial`;
+            ctx.fillStyle = color;
+            ctx.textAlign = "left";
+            ctx.fillText(text, padding, fontSize + padding - 2);
+
+            // Create texture
+            const texture = new THREE.CanvasTexture(canvas);
+            texture.needsUpdate = true;
+
+            // Create material with full transparency handling
+            const material = new THREE.SpriteMaterial({
+                map: texture,
+                depthTest: false,
+                depthWrite: false,
+            });
+
+            // Create sprite
+            const sprite = new THREE.Sprite(material);
+            sprite.scale.set(maxWidth, canvas.height, 1);
+            sprite.renderOrder = 999;
+
+            return sprite;
+        }
+
+
+        // ----------  SCENE MANAGEMENT HELPERS ---------------------------
+        function clearScene() {
+            while (scene.children.length) {
+                if (scene.children[0] !== camera) {
+                    scene.remove(scene.children[0]);
+                } else break;
+            }
+            axisLines = [];
+            timeLabels = [];
+            rowBackgrounds = [];
+            satelliteLabels = [];
+            sessionMeshes = [];
+            if (dragControls) {
+                dragControls.deactivate();
+                dragControls.dispose();
+                dragControls = null;
+            }
+        }
+
+        function drawTimelineAxis() {
+            const startMs = timelineStart.getTime();
+            const endMs = timelineEnd.getTime() + 100000000; // pad right‑hand side
+            let currentMs = startMs - (startMs % (60 * 60000)); // align to hour
+            const topY = 70, bottomY = window.innerHeight;
+            while (currentMs <= endMs) {
+                const currentTime = new Date(currentMs);
+                const x = timeToX(currentTime);
+                const line = new THREE.Line(
+                    new THREE.BufferGeometry().setFromPoints([
+                        new THREE.Vector3(x, topY, 0),
+                        new THREE.Vector3(x, bottomY, 0)
+                    ]),
+                    new THREE.LineBasicMaterial({color: 0x444444, linewidth: 1})
+                );
+                scene.add(line);
+                axisLines.push(line);
+
+                const labelStr = `${String(currentTime.getDate()).padStart(2, "0")}/` +
+                    `${String(currentTime.getMonth() + 1).padStart(2, "0")}-` +
+                    `${String(currentTime.getHours()).padStart(2, "0")}:` +
+                    `${String(currentTime.getMinutes()).padStart(2, "0")}`;
+                const label = createTextSprite(labelStr, "#000", 14);
+                label.position.set(x, topY - 15, 0);
+                scene.add(label);
+                timeLabels.push(label);
+
+                currentMs += 60 * 60000; // next hour
+            }
+        }
+
+        function drawNowLine() {
+            const nowX = timeToX(new Date());
+            const line = new THREE.Line(
+                new THREE.BufferGeometry().setFromPoints([
+                    new THREE.Vector3(nowX, 70, 0),
+                    new THREE.Vector3(nowX, window.innerHeight, 0)
+                ]),
+                new THREE.LineBasicMaterial({color: 0xFF0000, linewidth: 4})
+            );
+            scene.add(line);
+            axisLines.push(line);
+        }
+
+        function createLocalToleranceArrow(session, meshWidth) {
+            const durMs = session.durationMinutes * 60000;
+            const earliestMs = new Date(session.earliestStartTimeBound).getTime();
+            const laeMs = earliestMs + durMs + session.toleranceMinutes * 60000;
+
+            const startMs = new Date(session.startTime).getTime();
+            const endMs = startMs + durMs;
+
+            const shiftPx = Math.max(0, (startMs - earliestMs) / 60000 * minuteScale);
+            const rightRoomPx = Math.max(0, (laeMs - endMs) / 60000 * minuteScale);
+
+            if (shiftPx === 0 && rightRoomPx === 0) return null;   // nothing to draw
+
+            const material = new THREE.LineBasicMaterial({color: 0x000000, linewidth: 2});
+            const group = new THREE.Group();
+
+            /* ← left (to earliest bound) */
+            if (shiftPx > 0) {
+                group.add(new THREE.Line(
+                    new THREE.BufferGeometry().setFromPoints([
+                        new THREE.Vector3(-meshWidth / 2, 0, 0),
+                        new THREE.Vector3(-meshWidth / 2 - shiftPx, 0, 0)
+                    ]),
+                    material
+                ));
+                _arrowHead(-meshWidth / 2 - shiftPx, +1);
+            }
+
+            /* → right (to fixed LAE) */
+            if (rightRoomPx > 0) {
+                group.add(new THREE.Line(
+                    new THREE.BufferGeometry().setFromPoints([
+                        new THREE.Vector3(meshWidth / 2, 0, 0),
+                        new THREE.Vector3(meshWidth / 2 + rightRoomPx, 0, 0)
+                    ]),
+                    material
+                ));
+                _arrowHead(meshWidth / 2 + rightRoomPx, -1);
+            }
+
+            return group;
+
+            function _arrowHead(x, dir) {
+                const L = 8, H = 4;
+                const shp = new THREE.Shape();
+                shp.moveTo(x, 0);
+                shp.lineTo(x - dir * L, H);
+                shp.lineTo(x - dir * L, -H);
+                shp.lineTo(x, 0);
+                group.add(new THREE.Mesh(
+                    new THREE.ShapeGeometry(shp),
+                    new THREE.MeshBasicMaterial({color: 0x000000})
+                ));
+            }
+        }
+
+
+        // ----------  SUB‑ROW ASSIGNMENT ---------------------------------
+        function assignSubRowsBySatellite(sessionList) {
+            const satMap = {};
+            sessionList.forEach(s => (satMap[s.satelliteIdentifier] = satMap[s.satelliteIdentifier] || []).push(s));
+            Object.values(satMap).forEach(arr => arr.sort((a, b) => new Date(a.startTime) - new Date(b.startTime)));
+            for (const satId in satMap) {
+                const subRows = [];
+                satMap[satId].forEach(s => {
+                    const sStart = new Date(s.startTime).getTime();
+                    let placed = false;
+                    for (let i = 0; i < subRows.length; i++) {
+                        const last = subRows[i][subRows[i].length - 1];
+                        let lastEnd = new Date(last.endTime).getTime() + last.toleranceMinutes * 60000;
+                        lastEnd = Math.max(lastEnd, new Date(s.endTime).getTime());
+                        if (sStart >= lastEnd) {
+                            subRows[i].push(s);
+                            s.subRowIndex = i;
+                            placed = true;
+                            break;
+                        }
+                    }
+                    if (!placed) {
+                        subRows.push([s]);
+                        s.subRowIndex = subRows.length - 1;
+                    }
+                });
+            }
+        }
+
+        function updateVerticalPositions() {
+            sessionMeshes.forEach(mesh => {
+                const sess = mesh.userData.session;
+                mesh.position.y = mesh.userData.baseY + sess.subRowIndex * (rowHeight + subRowSpacing) + rowHeight / 2;
+            });
+        }
+
+        function updateSessionPosition(sessionList) {
+            // Recalculate sub-rows so that sessions have the proper subRowIndex values
+            //assignSubRowsBySatellite(sessionList);
+
+            // Start the vertical position from the same baseY as before
+            let currentY = baseY;
+
+            // Get the unique list of satellite identifiers
+            const satelliteOrder = [...new Set(sessionList.map(s => s.satelliteIdentifier))];
+
+            // Loop through each satellite group to update positions
+            satelliteOrder.forEach(satId => {
+                // For this satellite, get all sessions and find the maximum subrow index
+                const satSessions = sessionList.filter(s => s.satelliteIdentifier === satId);
+                const maxSub = Math.max(...satSessions.map(s => s.subRowIndex));
+                // Compute the total row height for the sessions of this satellite
+                const totalRowHeight = (maxSub + 1) * (rowHeight + subRowSpacing) + 10;
+
+                // Loop through each session for the current satellite
+                satSessions.forEach(session => {
+                    // Find the corresponding mesh using the id stored in the session object
+                    const mesh = getMeshBySessionId(session.id);
+                    if (!mesh) return; // If not found, skip this session
+
+                    // Compute the new x-position based on the start time
+                    const start = new Date(session.startTime),
+                        end = new Date(session.endTime);
+                    const x = timeToX(start);
+                    const width = ((end - start) / 60000) * minuteScale;
+
+                    // Update mesh position: x (centered) and y from the satellite's current row plus sub row offset
+                    mesh.position.set(
+                        x + width / 2,
+                        currentY + session.subRowIndex * (rowHeight + subRowSpacing) + rowHeight / 2,
+                        0
+                    );
+
+                    // Update the tolerance arrow on the mesh:
+                    // 1. Remove any existing tolerance arrow
+                    if (mesh.userData.toleranceGroup) {
+                        mesh.remove(mesh.userData.toleranceGroup);
+                    }
+                    // 2. Create a new arrow based on the session data and width
+                    const newTol = createLocalToleranceArrow(session, width);
+                    if (newTol) {
+                        newTol.position.set(0, 0, 0.5);
+                        mesh.add(newTol);
+                        mesh.userData.toleranceGroup = newTol;
+                    }
+
+                });
+
+                // Update currentY for the next satellite group row positioning
+                currentY += totalRowHeight + rowGap;
+            });
+        }
+
+        // ----------  DRAW SATELLITE ROWS + SESSIONS ---------------------
+        function drawSatelliteRowsAndSessions(sessionList) {
+            const satelliteOrder = [...new Set(sessionList.map(s => s.satelliteIdentifier))];
+            assignSubRowsBySatellite(sessionList);
+            let currentY = baseY;
+            sessionMeshes = [];
+
+            satelliteOrder.forEach(satId => {
+                const satSessions = sessionList.filter(s => s.satelliteIdentifier === satId);
+                const maxSub = Math.max(...satSessions.map(s => s.subRowIndex));
+                const totalRowHeight = (maxSub + 1) * (rowHeight + subRowSpacing) + 10;
+                const rowWidth = timeToX(timelineEnd) - timeToX(timelineStart) + 6000;
+
+                const bg = new THREE.Mesh(
+                    new THREE.PlaneGeometry(rowWidth, totalRowHeight),
+                    new THREE.MeshBasicMaterial({color: 0xcce6ff, opacity: 0.3, transparent: true})
+                );
+                bg.position.set(timelineMargin + rowWidth / 2, currentY + totalRowHeight / 2, -1);
+                bg.renderOrder = 2;
+                scene.add(bg);
+                rowBackgrounds.push(bg);
+
+                const satLabel = createTextSprite(satId, "#BD2A2C", 16);
+                satLabel.position.set(labelXOffset, currentY + totalRowHeight / 2, 0);
+                scene.add(satLabel);
+                satelliteLabels.push(satLabel);
+
+                satSessions.forEach(session => {
+                    const start = new Date(session.startTime), end = new Date(session.endTime);
+                    const x = timeToX(start);
+                    const width = ((end - start) / 60000) * minuteScale;
+                    const mesh = new THREE.Mesh(
+                        new THREE.PlaneGeometry(width, rowHeight),
+                        new THREE.MeshBasicMaterial({
+                            color: stateColors[session.state] || 0xffffff,
+                            transparent: true,
+                        })
+                    );
+                    mesh.position.set(x + width / 2, currentY + session.subRowIndex * (rowHeight + subRowSpacing) + rowHeight / 2, 0);
+                    mesh.userData = {
+                        baseY: currentY,
+                        session: session,
+                        draggable: draggableStates.includes(session.state)
+                    };
+                    const tol = createLocalToleranceArrow(session, width);
+                    if (tol) {
+                        tol.position.set(0, 0, 0.5);
+                        mesh.add(tol);
+                    }
+                    mesh.userData.toleranceGroup = tol;
+
+                    const label = createClippedTextSprite(`${session.type} [${session.DNMService}]`, width, "#000000", 12);
+                    label.position.set(0, 0, 0.6);
+                    mesh.add(label);
+                    mesh.userData.labelSprite = label;
+                    scene.add(mesh);
+                    sessionMeshes.push(mesh);
+                });
+                currentY += totalRowHeight + rowGap;
+            });
+        }
+
+        // ----------  SESSION GENERATION ---------------------------------
+        function generateSessionOfType(forcedType) {
+
+            const now = new Date();
+            const activeStates = ["RUNNING", "PAUSED", "ACTIVATED"];
+            const futureStates = ["ACKNOWLEDGED", "NEED_ACKNOWLEDGEMENT", "ACKNOWLEDGED", "NEED_ACKNOWLEDGEMENT", "ACKNOWLEDGED", "NOT_AUTHORIZED"];
+            const pastStates = ["FINISHED", "ABORTED", "CONFLICT", "CONFLICT_FROM_DNM"];
+
+            // 90% probability for future states
+            let statePool;
+            if (Math.random() < 0.9) statePool = futureStates;
+            else statePool = Math.random() < 0.5 ? activeStates : pastStates;
+            const state = statePool[Math.floor(Math.random() * statePool.length)];
+
+            const durationMinutes = Math.floor(Math.random() * 76) + 15;
+            let startTime, endTime;
+
+            if (activeStates.includes(state)) {
+                const pastOffset = Math.random() * durationMinutes * 60000;
+                startTime = new Date(now.getTime() - pastOffset);
+                endTime = new Date(startTime.getTime() + durationMinutes * 60000);
+                if (endTime < now) endTime = new Date(now.getTime() + Math.random() * 30 * 60000);
+            } else if (futureStates.includes(state)) {
+                startTime = new Date(now.getTime() + Math.random() * 3 * 60 * 60 * 1000);
+                endTime = new Date(startTime.getTime() + durationMinutes * 60000);
+            } else {
+                startTime = new Date(now.getTime() - Math.random() * 3 * 60 * 60 * 1000 - durationMinutes * 60000);
+                endTime = new Date(startTime.getTime() + durationMinutes * 60000);
+            }
+
+            let satId = "IS-90" + (Math.floor(Math.random() * 2) + 1);
+            let DNMServiceList = ["PAM_C11", "AND_C31", "KSN_C23", "HBK_C15", "MGW_C01"];
+            let unaryResourceList = ["receiverA", "receiverB"];
+            let unaryResourceCompatibilityList = [true, false];
+
+            let DNMService = DNMServiceList[Math.floor(Math.random() * DNMServiceList.length)];
+            let unaryResource = unaryResourceList[Math.floor(Math.random() * unaryResourceList.length)];
+            let unaryResourceCompatibility = unaryResourceCompatibilityList[Math.floor(Math.random() * unaryResourceList.length)];
+            if (forcedType === "INFO") {
+                DNMService = [];
+                unaryResource = [];
+            }
+
+            const toleranceMinutes = Math.floor(Math.random() * 300);
+            const conflicts = (state === "CONFLICT" || state === "CONFLICT_FROM_DNM") ? ["Sample conflict detected"] : [];
+            new Date(startTime.getTime() + durationMinutes * 60000);
+            return {
+                id: nextId(),
+                satelliteIdentifier: satId,
+                type: forcedType,
+                startTime: startTime.toISOString(),
+                earliestStartTimeBound: startTime.toISOString(),
+                latestStartTimeBound: startTime.toISOString(),
+                latestEndTimeBound: new Date(endTime.getTime()).toISOString(),
+                endTime: endTime.toISOString(),
+                durationMinutes: durationMinutes,
+                state: state,
+                DNMService: DNMService,
+                unaryResource: unaryResource,
+                unaryResourceCompatibility: unaryResourceCompatibility,
+                priorityLevel: 70,
+                toleranceMinutes: toleranceMinutes,
+                dsmTemplateName: forcedType,
+                conflicts: conflicts,
+                _originalState: state
+            };
+        }
+
+        function generateSessions(scenarii, scenario) {
+            if (scenario) {
+                const result = [];
+                const now = Date.now();
+                let collecting = false;
+
+                for (const item of scenarii) {
+                    /* string entries mark scenario blocks */
+                    if (typeof item === "string") {
+                        collecting = (item === scenario);
+                        continue;
+                    }
+                    if (!collecting || typeof item !== "object") continue;
+
+                    const s = {...item};                           // clone row
+
+                    /* ---------- 1️⃣  startTime parsing ---------- */
+                    if (typeof s.startTime === "string" &&
+                        s.startTime.includes("current_time")) {
+
+                        /* HH:MM[:SS] pattern */
+                        let m = s.startTime.match(/current_time\s*\+\s*(\d{1,2}):(\d{2})(?::(\d{2}))?/);
+                        if (m) {
+                            const hrs = +m[1], mins = +m[2], secs = m[3] ? +m[3] : 0;
+                            s.startTime = new Date(now + ((hrs * 60 + mins) * 60 + secs) * 1000).toISOString();
+                        } else {
+                            /* fallback “+ minutes” */
+                            m = s.startTime.match(/current_time\s*\+\s*(\d+)/);
+                            if (m) {
+                                s.startTime = new Date(now + (+m[1]) * 60000).toISOString();
+                            }
+                        }
+                    }
+
+                    /* ---------- 2️⃣  endTime resolver ---------- */
+                    if (typeof s.endTime === "string" && s.endTime.includes("startTime")) {
+                        const durMs = (s.durationMinutes ?? 0) * 60000;
+                        s.endTime = new Date(Date.parse(s.startTime) + durMs).toISOString();
+                    }
+
+                    /* ---------- 3️⃣  Fill missing bounds ---------- */
+                    s.earliestStartTimeBound ||= s.startTime;
+                    s.latestStartTimeBound ||= s.startTime;
+                    s.latestEndTimeBound ||= s.endTime;
+
+                    /* ---------- 4️⃣  Sequential id & original state ---------- */
+                    s.id ||= nextId();        // new simple counter
+                    s._originalState = s.state;
+
+                    result.push(s);
+                }
+                return result;
+            }
+
+            const cmdCount = parseInt(document.getElementById("cmdCount").value);
+            const rngCount = parseInt(document.getElementById("rngCount").value);
+            const infoCount = parseInt(document.getElementById("infoCount").value);
+            const arr = [];
+            for (let i = 0; i < cmdCount; i++) arr.push(generateSessionOfType("CMD"));
+            for (let i = 0; i < rngCount; i++) arr.push(generateSessionOfType("RNG"));
+            for (let i = 0; i < infoCount; i++) arr.push(generateSessionOfType("INFO"));
+            return arr;
+        }
+
+        /* ② Helper – returns a deep‑cloned scenario list */
+        /* ------------------------------------------------------------------
+ * buildScenario(list)
+ *   -> returns a scenario-style array where only the five timing
+ *      fields are rewritten and the rest of each session is untouched.
+ * ------------------------------------------------------------------ */
+        function buildScenario(list) {
+            const nowMs = Date.now();
+
+            return list.map(src => {
+                // 1 ) deep‑clone to avoid mutating the live session objects
+                const s = structuredClone(src);          // Safari/FF fallback: JSON trick
+
+                // 2 ) seconds between "now" and the session's start
+                const diffMs = Math.max(0, new Date(src.startTime).getTime() - nowMs);
+
+                const totalSec = Math.floor(diffMs / 1000);
+                const hh       = String(Math.floor(totalSec / 3600)).padStart(2, "0");
+                const mm       = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
+                const ss       = String(totalSec % 60).padStart(2, "0");
+
+                // 3 ) rewrite only the requested timing fields
+                s.startTime              = `current_time + ${hh}:${mm}:${ss}`;
+                s.earliestStartTimeBound = "";
+                s.latestStartTimeBound   = "";
+                s.latestEndTimeBound     = "";
+                s.endTime                = "startTime + duration";
+
+                return s;
+            });
+        }
+
+
+        // ----------  JSON PANES -----------------------------------------
+        function updateAllJSONSessionsBeforeConflict(list) {
+            document.getElementById("allSessionsJSON").value =
+                JSON.stringify(list, null, 2);
+
+            document.getElementById("scenarioJSON").value =
+                JSON.stringify(buildScenario(list), null, 2);
+        }
+
+        function updateAllJSONSessionsAfterConflict(list) {
+            const resolvedSessionsTextarea = document.getElementById("resolvedSessionsJSON");
+            if (resolvedSessionsTextarea) {
+                resolvedSessionsTextarea.value = JSON.stringify(list, null, 2);
+            }
+        }
+
+        // ----------  MISC HELPERS ---------------------------------------
+        function ensureValidEndTime(sess) {
+            const nowT = new Date();
+            if (["RUNNING", "PAUSED", "ACTIVATED"].includes(sess.state)) {
+                if (new Date(sess.endTime) < nowT) {
+                    sess.endTime = nowT.toISOString();
+                    sess.durationMinutes = Math.round((nowT - new Date(sess.startTime)) / 60000);
+                }
+            } else if (["ABORTED", "FINISHED"].includes(sess.state)) {
+                if (new Date(sess.endTime) > nowT) {
+                    sess.endTime = nowT.toISOString();
+                    sess.durationMinutes = Math.round((nowT - new Date(sess.startTime)) / 60000);
+                }
+            }
+        }
+
+        /**
+         * Populate the “Session Properties” pane from a session *or* its mesh.
+         *     - you may pass either the session object itself **or** the mesh
+         *       that carries it in `mesh.userData.session`.
+         */
+        function updateSessionPropertiesForm(target) {
+
+            /* 1️⃣  Resolve a mesh and its session ---------------------------- */
+            let mesh;
+            if (target?.isMesh) {                       // already a mesh
+                mesh = target;
+            } else if (target && target.id) {          // assume session object
+                mesh = getMeshBySessionId(target.id);
+            }
+            if (!mesh || !mesh.userData?.session) return;   // nothing to show
+
+            const s = mesh.userData.session;                // <- live session object
+
+            /* 2️⃣  Fill the form -------------------------------------------- */
+            document.getElementById("propState").value = s.state;
+            document.getElementById("propStartTime").value = formatDateTimeLocal(new Date(s.startTime));
+            document.getElementById("propEndTime").value = formatDateTimeLocal(new Date(s.endTime));
+            document.getElementById("propDuration").value = s.durationMinutes;
+            document.getElementById("propDurationValue").textContent = s.durationMinutes;
+            document.getElementById("propTolerance").value = s.toleranceMinutes;
+            document.getElementById("propToleranceValue").textContent = s.toleranceMinutes;
+            document.getElementById("propPriority").value = s.priorityLevel;
+            document.getElementById("DNMService").value = `${s.DNMService}`;
+            document.getElementById("unaryResource").value = `${s.unaryResource}`;
+            document.getElementById("unaryResourceCompatibility").checked =
+                !!s.unaryResourceCompatibility;
+
+            /* 3️⃣  Re-colour selected mesh to match its (possibly updated) state */
+            mesh.material.color.setHex(stateColors[s.state] || 0xffffff);
+        }
+
+
+        function refreshLabel(mesh) {
+            const sess = mesh.userData.session;
+            const width = mesh.geometry.parameters.width;
+            // remove old label
+            for (let i = mesh.children.length - 1; i >= 0; i--) if (mesh.children[i].isSprite) mesh.remove(mesh.children[i]);
+            const label = createClippedTextSprite(`${sess.type} [${sess.DNMService}]`, width, "#000000", 12);
+            label.position.set(0, 0, 0.6);
+            label.raycast = () => {
+            };
+            mesh.add(label);
+            mesh.userData.labelSprite = label;
+        }
+
+        function updateSessionMeshFromData(mesh) {
+            if (!mesh?.userData?.session) return;
+
+            const s = mesh.userData.session;           // live session data
+
+            /* --- keep end-time sane for RUNNING / FINISHED etc. --- */
+            ensureValidEndTime(s);
+
+            /* --- recalc duration & width --- */
+            const start = new Date(s.startTime),
+                end = new Date(s.endTime);
+
+            s.durationMinutes = Math.round((end - start) / 60000);
+
+            const newW = s.durationMinutes * minuteScale;
+            mesh.geometry.dispose();
+            mesh.geometry = new THREE.PlaneGeometry(newW, rowHeight);
+
+            /* --- reposition in X --- */
+            const leftX = timeToX(start);
+            mesh.position.x = leftX + newW / 2;
+
+            /* --- tolerance arrow --- */
+            if (mesh.userData.toleranceGroup) mesh.remove(mesh.userData.toleranceGroup);
+            const tol = createLocalToleranceArrow(s, newW);
+            if (tol) {
+                tol.position.set(0, 0, 0.5);
+                mesh.add(tol);
+            }
+            mesh.userData.toleranceGroup = tol;
+
+            /* --- refresh text label --- */
+            refreshLabel(mesh);
+
+            mesh.renderOrder = 2;                      // stay above bg rows
+        }
+
+        // ----------  MAIN REDRAW / GENERATE -----------------------------
+        function redrawTimeline(list) {
+            clearScene();
+            drawTimelineAxis();
+            drawSatelliteRowsAndSessions(list);
+            drawNowLine();
+            updateAllJSONSessionsBeforeConflict(list);
+            assignSubRowsBySatellite(list);
+            updateVerticalPositions();
+            enableDragControls();
+        }
+
+        /* ---------------------------------------------------------------------------
+        *  CONFLICT DETECTION & RESOLUTION (LEGACY-STYLE, 5 000 iters, priority aware)
+        * ------------------------------------------------------------------------- */
+
+        const MS_PER_MIN = 60_000;
+        const ALLOWED_STATES = new Set([
+            "ACKNOWLEDGED",
+            "NEED_ACKNOWLEDGEMENT",
+            "CONFLICT",
+        ]);
+
+        function toMs(t) {
+            if (typeof t === "number") return t;
+            if (typeof t === "string" && t.trim()) {
+                const ms = Date.parse(t);
+                if (!isNaN(ms)) return ms;
+            }
+            /* fallback → 0 so timelines jump to epoch but never NaN */
+            console.warn("toMs: invalid time value", t);
+            return 0;
+        }
+
+        function iso(ms) {
+            return new Date(ms).toISOString();
+        }
+
+        function durationMs(s) {
+            return s.durationMinutes * MS_PER_MIN;
+        }
+
+
+        /* ---------------------------------------------------------------------------
+        *  CONFLICT-DETECTION HELPERS
+        * ------------------------------------------------------------------------- */
+
+        /**
+         * sessionsConflict(A, B) → true  ⇢ A & B violate at least one rule (R1, R2, R3)
+         *
+         *   • “NOT_AUTHORIZED sessions are idle”  →  they never create conflicts
+         *   • Otherwise we first require a strict time-overlap, then apply the
+         *     three pairwise rules you provided.
+         */
+        function sessionsConflict(a, b) {
+            /* NOT_AUTHORIZED sessions are invisible — they neither cause nor receive
+               conflicts and must keep their original state. */
+            if (a.state === "NOT_AUTHORIZED" || b.state === "NOT_AUTHORIZED") return false;
+
+            /* --- 1️⃣  Fast exit if no temporal overlap --- */
+            if (toMs(a.startTime) >= toMs(b.endTime) ||
+                toMs(b.startTime) >= toMs(a.endTime))
+                return false;
+
+            /* --- 2️⃣  Gather equality flags we need for R-rules --- */
+            const sameSat = a.satelliteIdentifier === b.satelliteIdentifier;
+            const sameType = a.type === b.type;
+            const sameSvc = `${a.DNMService}` === `${b.DNMService}`;   // arrays → string
+            const sameRes = `${a.unaryResource}` === `${b.unaryResource}`;
+
+            /* --- 3️⃣  Apply R-rules exactly as specified --- */
+
+            // R0  – identical satellite · identical type · identical service · identical resource, not compatible
+            if (sameSat && sameType && sameRes &&
+                (a.unaryResourceCompatibility === false && b.unaryResourceCompatibility === false))
+                return false;
+
+            // R1  – identical satellite · identical type · identical service · identical resource
+            if (sameSat && sameType && sameSvc && sameRes)
+                return true;
+
+            /* R2 – same satellite · different type · same resource
+             *       • conflict only if BOTH sessions share same DNM ressource
+             *         (unaryResourceCompatibility === true)                            */
+            if (sameSat && !sameType && sameRes &&
+                (a.unaryResourceCompatibility || b.unaryResourceCompatibility))
+                return true;
+
+            // R3 – different satellites · same DNMService
+            if (!sameSat && sameSvc)
+                return true;
+
+            return false;                 // everything else is compatible
+        }
+
+        /* ---------------------------------------------------------------------------
+         *  ONE GREEDY “REPAIR” PASS  (min-conflicts style)
+         * ------------------------------------------------------------------------- */
+
+        /**
+         * tryToDeconflict(list)
+         *   • Moves only sessions that are
+         *       – state ∈ {ACKNOWLEDGED, NEED_ACKNOWLEDGEMENT, CONFLICT}
+         *       – startTime in the future
+         *   • Lower-priority sessions (higher numeric priorityLevel) move first.
+         *   • Slide only to the RIGHT, within [earliestStartTimeBound,
+         *                                      earliestStartTimeBound + tolerance].
+         *   • If no gap exists → mark session CONFLICT, lock it to earliest bound.
+         *
+         * Returns:
+         *     { moved:Boolean,   // at least one session shifted?
+         *       conflicts:Number // # of remaining pairwise conflicts }
+         */
+        /**
+         * tryToDeconflict(list)
+         * --------------------------------------------------------------
+         * • Greedy, priority-aware repair pass.
+         * • Only slides sessions in ALLOWED_STATES whose startTime > now.
+         * • Slides RIGHT within [earliestStartTimeBound, +tolerance].
+         * • Returns { moved, conflicts } (Boole/Number).
+         * • Adds or clears  session.conflictReason  as side-effect.
+         */
+        function tryToDeconflict(list) {
+            const nowMs = Date.now();
+            let moved = false;
+
+            /* 0️⃣  Wipe any previous explanations; we'll rebuild them later. */
+            list.forEach(s => delete s.conflictReason);
+
+            /* 1️⃣  Build movable array (low priority first). */
+            const movable = list
+                .filter(s => ALLOWED_STATES.has(s.state) && toMs(s.startTime) > nowMs)
+                .sort((a, b) => b.priorityLevel - a.priorityLevel);           // 99 → 1
+
+            /* 2️⃣  Attempt to place each movable session in a conflict-free slot. */
+            for (const s of movable) {
+                const early = toMs(s.earliestStartTimeBound);
+                const latest = early + s.toleranceMinutes * MS_PER_MIN;
+                const spanMs = durationMs(s);
+
+                let curStart = Math.max(toMs(s.startTime), early);
+                let placed = false;
+
+                while (curStart <= latest) {
+                    let clash = false;
+                    let latestOverlapEnd = 0;
+
+                    for (const o of list) {
+                        if (o === s) continue;
+
+                        const newEnd = curStart + spanMs;
+                        if (curStart < toMs(o.endTime) && toMs(o.startTime) < newEnd) {
+                            if (sessionsConflict({...s, startTime: curStart, endTime: newEnd}, o)) {
+                                clash = true;
+                                latestOverlapEnd = Math.max(latestOverlapEnd, toMs(o.endTime));
+                            }
+                        }
+                    }
+
+                    if (!clash) {
+                        /* ✅ Gap found — commit move. */
+                        if (curStart !== toMs(s.startTime)) moved = true;
+                        s.startTime = iso(curStart);
+                        s.endTime = iso(curStart + spanMs);
+                        placed = true;
+                        break;
+                    }
+                    /* Jump to just after the latest blocking end (or +1 min safeguard). */
+                    curStart = Math.max(latestOverlapEnd, curStart + MS_PER_MIN);
+                }
+
+                if (!placed) {
+                    /* 🚫 No legal gap — irreparable conflict. */
+                    if (!s._originalState) s._originalState = s.state;       // cache once
+                    s.state = "CONFLICT";
+                    s.startTime = iso(early);
+                    s.endTime = iso(early + spanMs);
+                    s.conflictReason = "Unresolvable within tolerance window";
+                }
+            }
+
+            /* 3️⃣  Final sweep — tag every remaining pairwise conflict with rule text. */
+            let conflictCount = 0;
+            for (let i = 0; i < list.length; i++) {
+                for (let j = i + 1; j < list.length; j++) {
+                    const reason = getConflictReason(list[i], list[j]);      // ← uses R-rules
+                    if (reason) {
+                        conflictCount++;
+                        list[i].conflictReason ??= reason;                     // keep first cause
+                        list[j].conflictReason ??=
+                            reason.replace(/with .*/, `with ${list[i].id}`);   // mirror text
+                    }
+                }
+            }
+
+            return {moved, conflicts: conflictCount};
+        }
+
+
+        /**
+         * applyConflictDetectionAndUpdate(list)
+         * --------------------------------------------------------------
+         * Orchestrates conflict resolution and UI refresh.
+         *
+         * • If “Resolve automatically conflicts” is OFF → skip solver.
+         * • Runs ≤ 1 000 greedy repair passes (tryToDeconflict).
+         * • Keeps the schedule (field-level snapshot) with the fewest conflicts.
+         * • Never swaps out session objects ⇒ mesh.userData.session stays valid.
+         * • Tags every CONFLICT session with a human-readable conflictReason.
+         * • Updates colours, JSON panes, mesh positions, and sub-rows.
+         *
+         * @param {Array<Object>} list  == global `sessions`
+         * @return {Array<Object>}      same reference, after updates
+         */
+        function applyConflictDetectionAndUpdate(list) {
+            const t0 = performance.now();
+
+            /* 0️⃣  Early-exit if user unchecked “Resolve automatically conflicts” */
+            const autoChk = document.getElementById("resolveConflicts");
+            if (autoChk && !autoChk.checked) {
+                updateAllJSONSessionsAfterConflict(list);
+                return list;                       // solver bypassed
+            }
+
+            /* 1️⃣  Ensure every session caches its original state once */
+            list.forEach(s => {
+                if (!s._originalState) s._originalState = s.state;
+            });
+
+            /* 2️⃣  Iterative greedy search, keeping best-so-far snapshot (by id) */
+            let bestSnapshot = new Map();       // id → shallow cloned props
+            let bestConflicts = Infinity;
+
+            for (let iter = 0; iter < 1000; iter++) {
+                const {moved, conflicts} = tryToDeconflict(list);
+
+                if (conflicts < bestConflicts) {
+                    bestConflicts = conflicts;
+                    bestSnapshot.clear();
+                    list.forEach(s => bestSnapshot.set(s.id, {...s}));   // Shallow copy
+                    if (bestConflicts === 0) break;                          // Perfect schedule
+                }
+                if (!moved) break;                                         // Stabilised
+            }
+
+            /* 3️⃣  Roll back properties from bestSnapshot → live objects (no identity swap) */
+            bestSnapshot.forEach((snap, id) => {
+                const live = list.find(s => s.id === id);
+                if (live) Object.assign(live, snap);
+            });
+
+            /* 4️⃣  Final pass: tag residual conflicts & restore originals otherwise */
+            list.forEach(s => delete s.conflictReason);          // purge stale text
+            const stillConflict = new Set();
+
+            for (let i = 0; i < list.length; i++) {
+                for (let j = i + 1; j < list.length; j++) {
+                    const reasonAB = getConflictReason(list[i], list[j], true);
+                    if (reasonAB) {
+                        stillConflict.add(list[i]);
+                        stillConflict.add(list[j]);
+
+                        // assign reason strings if not already set (first cause wins)
+                        list[i].conflictReason ??= reasonAB;
+                        list[j].conflictReason ??= getConflictReason(list[j], list[i], true);
+                    }
+                }
+            }
+
+            list.forEach(s => {
+                s.state = stillConflict.has(s) ? "CONFLICT" : s._originalState;
+            });
+
+            /* 5️⃣  Re-colour meshes and full UI refresh */
+            const conflictIds = new Set(
+                list.filter(s => s.state === "CONFLICT").map(s => s.id)
+            );
+
+            sessionMeshes.forEach(mesh => {
+                const sess = mesh.userData.session;
+                mesh.material.color.setHex(
+                    conflictIds.has(sess.id)
+                        ? stateColors.CONFLICT
+                        : (stateColors[sess.state] || 0xffffff)
+                );
+            });
+
+            updateAllJSONSessionsAfterConflict(list);
+            updateSessionPosition(list);
+            assignSubRowsBySatellite(list);
+            updateVerticalPositions();
+
+            /* update scenario banner with conflicts (font 8 px red) */
+            showConflictBanner(collectConflictReasons(list));
+
+            console.info(
+                `Conflict pass → ${bestConflicts} remaining – ${(performance.now() - t0).toFixed(1)} ms`
+            );
+            return list;
+        }
+
+        function getMeshBySessionId(sessionId) {
+            return sessionMeshes.find(m => m.userData?.session?.id === sessionId);
+        }
+
+        function deleteObjectById(sessionId) {
+            const mesh = getMeshBySessionId(sessionId);
+            if (!mesh) return false;
+
+            mesh.parent?.remove(mesh);
+            mesh.geometry?.dispose();
+            Array.isArray(mesh.material)
+                ? mesh.material.forEach(m => m.dispose())
+                : mesh.material?.dispose();
+
+            // drop from registry _here_ so every caller gets a consistent view
+            sessionMeshes = sessionMeshes.filter(m => m.userData.session.id !== sessionId);
+            return true;
+        }
+
+        function removeMeshById(sessionId) {
+            const idx = sessionMeshes.findIndex(m => m.userData.session.id === sessionId);
+            if (idx !== -1) sessionMeshes.splice(idx, 1);
+        }
+
+
+        // ----------  DRAG‑CONTROLS --------------------------------------
+        function enableDragControls() {
+            const draggable = sessionMeshes.filter(m => m.userData.draggable);
+            if (!draggable.length) return;
+            dragControls = new THREE.DragControls(draggable, camera, renderer.domElement);
+
+            function controlDrag(e) {
+                document.getElementById("resolveConflicts").checked = false;
+                let mesh = e.object;
+                while (mesh && !mesh.userData.session) mesh = mesh.parent;
+                if (!mesh) return;
+                mesh.position.y = mesh.userData.baseY + mesh.userData.session.subRowIndex * (rowHeight + subRowSpacing) + rowHeight / 2;
+                const width = mesh.geometry.parameters.width;
+                const leftX = mesh.position.x - width / 2;
+                const newStart = new Date(timelineStart.getTime() + ((leftX - timelineMargin) / minuteScale) * 60000);
+                mesh.userData.session.startTime = newStart.toISOString();
+                mesh.userData.session.earliestStartTimeBound = newStart.toISOString();
+                mesh.userData.session.endTime = new Date(newStart.getTime() + mesh.userData.session.durationMinutes * 60000).toISOString();
+                updateSessionMeshFromData(mesh);
+                assignSubRowsBySatellite(sessions);
+                updateVerticalPositions();
+                applyConflictDetectionAndUpdate(sessions);
+                // It is important to call updateSessionPropertiesForm after detecting conflict to make sure we update the menu according the selected session
+                updateSessionPropertiesForm(selectedSessionMesh);
+            }
+
+            dragControls.addEventListener("dragstart", e => {
+                let mesh = e.object;
+                while (mesh && !mesh.userData.session) mesh = mesh.parent;
+                selectedSessionMesh = mesh;
+            });
+            dragControls.addEventListener("drag", e => {
+                controlDrag(e)
+            });
+            dragControls.addEventListener("dragend", e => {
+                controlDrag(e)
+            });
+        }
+
+        // ----------  CLICK SELECTION ------------------------------------
+        function onMouseClick(ev) {
+            const rect = renderer.domElement.getBoundingClientRect();
+            mouse.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
+            mouse.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
+            raycaster.setFromCamera(mouse, camera);
+            const hits = raycaster.intersectObjects(sessionMeshes, true);
+            if (hits.length) {
+                let obj = hits[0].object;
+                while (obj && !obj.userData.session) obj = obj.parent;
+                if (obj) {
+                    selectedSessionMesh = obj;
+                    updateSessionPropertiesForm(obj);
+                    applyConflictDetectionAndUpdate(sessions);
+                    // It is important to call updateSessionPropertiesForm after detecting conflict to make sure we update the menu according the selected session
+                    updateSessionPropertiesForm(selectedSessionMesh);
+                }
+            }
+        }
+
+        /**
+         * Reset all sessions so that startTime === earliestStartTimeBound,
+         * then rebuild sub‑rows and redraw positions.
+         *
+         * @param {Object[]} list  The same array you keep in `sessions`.
+         * @returns {Object[]}     The updated list (returned for convenience).
+         */
+        function resetStartTimesToEarliest(list) {
+            if (!Array.isArray(list)) {
+                throw new Error("resetStartTimesToEarliest: expected an array");
+            }
+
+            list.forEach(sess => {
+                if (!sess.earliestStartTimeBound) return;   // nothing to reset
+
+                // 1) move startTime back to the fixed earliest bound
+                sess.startTime = sess.earliestStartTimeBound;
+
+                // 2) recompute endTime from the stored duration
+                const newEnd = new Date(
+                    new Date(sess.startTime).getTime() +
+                    sess.durationMinutes * 60000
+                );
+                sess.endTime = newEnd.toISOString();
+            });
+
+            /* ---- rebuild layout & UI ---- */
+            assignSubRowsBySatellite(list);
+            updateSessionPosition(list);   // adjusts meshes & tolerance arrows
+            updateVerticalPositions();     // resets Y‑offsets
+            updateAllJSONSessionsBeforeConflict(list);
+
+            return list;
+        }
+
+        // ----------  EVENT‑LISTENER WIRING ------------------------------
+        document.getElementById("resolveConflicts").addEventListener("change", function () {
+            sessions = resetAllSessionsToOriginalState(sessions);
+            sessions = resetStartTimesToEarliest(sessions);
+            assignSubRowsBySatellite(sessions);
+            updateVerticalPositions();
+            applyConflictDetectionAndUpdate(sessions);
+        });
+        document.getElementById("unaryResourceCompatibility")
+            .addEventListener("change", function () {
+                if (!selectedSessionMesh) return;          // nothing selected → ignore
+
+                /* `this.checked` is the canonical way to read a checkbox */
+                selectedSessionMesh.userData.session.unaryResourceCompatibility = this.checked;
+
+                applyConflictDetectionAndUpdate(sessions);   // re‑run solver / recolour
+                updateSessionPropertiesForm(selectedSessionMesh);  // refresh form values
+            });
+        document.getElementById("propPriority").addEventListener("change", function () {
+            if (selectedSessionMesh) {
+                selectedSessionMesh.userData.session.priorityLevel = parseInt(this.value);
+                applyConflictDetectionAndUpdate(sessions);
+                // It is important to call updateSessionPropertiesForm after detecting conflict to make sure we update the menu according the selected session
+                updateSessionPropertiesForm(selectedSessionMesh);
+            }
+        });
+
+        document.getElementById("propDuration").addEventListener("input", function () {
+            if (selectedSessionMesh) {
+                const newDuration = parseInt(this.value);
+                selectedSessionMesh.userData.session.durationMinutes = newDuration;
+                document.getElementById("propDurationValue").textContent = newDuration;
+                const startTime = new Date(selectedSessionMesh.userData.session.startTime);
+                selectedSessionMesh.userData.session.endTime = new Date(startTime.getTime() + newDuration * 60000).toISOString();
+                updateSessionMeshFromData(selectedSessionMesh);
+                applyConflictDetectionAndUpdate(sessions);
+                // It is important to call updateSessionPropertiesForm after detecting conflict to make sure we update the menu according the selected session
+                updateSessionPropertiesForm(selectedSessionMesh);
+            }
+        });
+
+        document.getElementById("propTolerance").addEventListener("input", function () {
+            if (selectedSessionMesh) {
+                selectedSessionMesh.userData.session.toleranceMinutes = parseInt(this.value);
+                document.getElementById("propToleranceValue").textContent = this.value;
+                updateSessionMeshFromData(selectedSessionMesh);
+                applyConflictDetectionAndUpdate(sessions);
+                // It is important to call updateSessionPropertiesForm after detecting conflict to make sure we update the menu according the selected session
+                updateSessionPropertiesForm(selectedSessionMesh);
+            }
+        });
+
+        document.getElementById("propStartTime").addEventListener("change", function () {
+            if (selectedSessionMesh) {
+                const newStart = new Date(this.value);
+                selectedSessionMesh.userData.session.startTime = newStart.toISOString();
+                selectedSessionMesh.userData.session.endTime = new Date(newStart.getTime() + selectedSessionMesh.userData.session.durationMinutes * 60000).toISOString();
+                updateSessionMeshFromData(selectedSessionMesh);
+                applyConflictDetectionAndUpdate(sessions);
+                // It is important to call updateSessionPropertiesForm after detecting conflict to make sure we update the menu according the selected session
+                updateSessionPropertiesForm(selectedSessionMesh);
+            }
+        });
+
+        document.getElementById("propEndTime").addEventListener("change", function () {
+            if (selectedSessionMesh) {
+                const newEnd = new Date(this.value);
+                selectedSessionMesh.userData.session.endTime = newEnd.toISOString();
+                ensureValidEndTime(selectedSessionMesh.userData.session);
+                selectedSessionMesh.userData.session.durationMinutes = Math.round((newEnd - new Date(selectedSessionMesh.userData.session.startTime)) / 60000);
+                updateSessionMeshFromData(selectedSessionMesh);
+                applyConflictDetectionAndUpdate(sessions);
+                // It is important to call updateSessionPropertiesForm after detecting conflict to make sure we update the menu according the selected session
+                updateSessionPropertiesForm(selectedSessionMesh);
+            }
+        });
+
+        /**
+         * Reset every session back to the value stored in _originalState
+         * and refresh all UI elements.
+         */
+        function resetAllSessionsToOriginalState(list) {
+            list.forEach(s => {
+                s.state = s._originalState;
+            });
+            sessionMeshes.forEach(m => {
+                const s = m.userData.session;
+                m.material.color.setHex(stateColors[s._originalState] || 0xffffff);
+            });
+            updateAllJSONSessionsAfterConflict(list);
+            updateSessionPosition(list);
+            assignSubRowsBySatellite(list);
+            updateVerticalPositions();
+            return list;
+        }
+
+        document.getElementById("propState").addEventListener("change", function () {
+            if (selectedSessionMesh) {
+                if (this.value === "RUNNING" && selectedSessionMesh.userData.session._originalState === "ACTIVATED") {
+                    selectedSessionMesh.userData.session.startTime = new Date();
+                    selectedSessionMesh.userData.session.endTime = new Date(now.getTime() + selectedSessionMesh.userData.session.durationMinutes * 60000);
+                    selectedSessionMesh.userData.session.state = "RUNNING";
+                    selectedSessionMesh.userData.session._originalState = "RUNNING";
+                    updateSessionPropertiesForm(selectedSessionMesh);
+                    updateSessionMeshFromData(selectedSessionMesh);
+                } else if (this.value === "ACTIVATED") {
+                    selectedSessionMesh.userData.session.startTime = new Date();
+                    selectedSessionMesh.userData.session.endTime = new Date(now.getTime() + selectedSessionMesh.userData.session.durationMinutes * 60000);
+                    selectedSessionMesh.userData.session.state = "ACTIVATED";
+                    selectedSessionMesh.userData.session._originalState = this.value;
+                    updateSessionPropertiesForm(selectedSessionMesh);
+                    updateSessionMeshFromData(selectedSessionMesh);
+                } else if (this.value === "NOT_AUTHORIZED") {
+                    selectedSessionMesh.userData.session.startTime = selectedSessionMesh.userData.session.earliestStartTimeBound;
+                    selectedSessionMesh.userData.session.endTime = new Date(new Date(selectedSessionMesh.userData.session.startTime).getTime() + (selectedSessionMesh.userData.session.durationMinutes * 60000)).toISOString();
+                    selectedSessionMesh.userData.session.state = "NOT_AUTHORIZED";
+                    selectedSessionMesh.userData.session._originalState = this.value;
+                    updateSessionPropertiesForm(selectedSessionMesh);
+                    updateSessionMeshFromData(selectedSessionMesh);
+                } else if (this.value === "DELETED") {
+                    const id = selectedSessionMesh.userData.session.id;   // ← real session-id
+                    sessions = sessions.filter(s => s.id !== id);
+                    if (deleteObjectById(id))
+                        removeMeshById(id);
+                    selectedSessionMesh = null;
+                } else {
+                    if (this.value !== "RUNNING" && this.value !== "PAUSED" && this.value !== "ABORTED" && this.value !== "FINISHED") {
+                        selectedSessionMesh.userData.session.state = this.value;
+                        selectedSessionMesh.userData.session._originalState = this.value;
+                    }
+                }
+                if (selectedSessionMesh !== null)
+                    selectedSessionMesh.material.color.setHex(stateColors[this.value] || 0xffffff);
+                applyConflictDetectionAndUpdate(sessions);
+                // It is important to call updateSessionPropertiesForm after detecting conflict to make sure we update the menu according the selected session
+                updateSessionPropertiesForm(selectedSessionMesh);
+            }
+        });
+
+        // Update label when DNMService or unaryResource changes
+        document.getElementById("DNMService").addEventListener("change", function () {
+            if (selectedSessionMesh) {
+                selectedSessionMesh.userData.session.DNMService = this.value;
+                refreshLabel(selectedSessionMesh);
+                applyConflictDetectionAndUpdate(sessions);
+                // It is important to call updateSessionPropertiesForm after detecting conflict to make sure we update the menu according the selected session
+                updateSessionPropertiesForm(selectedSessionMesh);
+            }
+        });
+
+        document.getElementById("unaryResource").addEventListener("change", function () {
+            if (selectedSessionMesh) {
+                selectedSessionMesh.userData.session.unaryResource = this.value;
+                refreshLabel(selectedSessionMesh);
+                applyConflictDetectionAndUpdate(sessions);
+                // It is important to call updateSessionPropertiesForm after detecting conflict to make sure we update the menu according the selected session
+                updateSessionPropertiesForm(selectedSessionMesh);
+            }
+        });
+
+        document.getElementById("cmdCount").addEventListener("input", function () {
+            document.getElementById("cmdCountValue").textContent = this.value;
+        });
+        document.getElementById("rngCount").addEventListener("input", function () {
+            document.getElementById("rngCountValue").textContent = this.value;
+        });
+        document.getElementById("infoCount").addEventListener("input", function () {
+            document.getElementById("infoCountValue").textContent = this.value;
+        });
+
+        function collectConflictReasons(list) {
+            const seen = new Set();
+            return list
+                .filter(s => s.state === "CONFLICT" && s.conflictReason)
+                .map(s => s.conflictReason)
+                .filter(r => {
+                    if (seen.has(r)) return false;
+                    seen.add(r);
+                    return true;
+                });
+        }
+
+        function showConflictBanner(conflictLines) {
+            /* dispose previous banner sprite */
+            if (conflictBannerSprite) {
+                scene.remove(conflictBannerSprite);
+                conflictBannerSprite.material.map.dispose();
+                conflictBannerSprite.material.dispose();
+                conflictBannerSprite = null;
+            }
+            if (!conflictLines.length) return;          // nothing to show
+
+            /* layout constants */
+            const fConf = 11, lh = fConf + 4, padX = 20, padY = 6;
+
+            /* measure widest bullet */
+            const ctx = document.createElement("canvas").getContext("2d");
+            ctx.font = `bold ${fConf}px Arial`;
+            let maxW = 0;
+            conflictLines.forEach(t => {
+                maxW = Math.max(maxW, ctx.measureText("• " + t).width);
+            });
+
+            const W = maxW + padX * 2;
+            const H = conflictLines.length * lh + padY * 2;
+
+            /* draw canvas */
+            const canvas = Object.assign(document.createElement("canvas"), {width: W, height: H});
+            const c = canvas.getContext("2d");
+            c.fillStyle = "rgb(133,191,198)";
+            c.fillRect(0, 0, W, H);
+
+            c.font = `bold ${fConf}px Arial`;
+            c.fillStyle = "#ff0000";
+            let y = padY + fConf / 2;
+            conflictLines.forEach(t => {
+                c.fillText("• " + t, padX, y);
+                y += lh;
+            });
+
+            /* build & position sprite */
+            const tex = new THREE.CanvasTexture(canvas);
+            conflictBannerSprite = new THREE.Sprite(new THREE.SpriteMaterial({map: tex, transparent: true}));
+            conflictBannerSprite.scale.set(W, H, 1);
+
+            // position just below the legacy banner if it exists
+            let yPos = window.innerHeight - H / 2 - 10;               // default at top
+            if (scenarioTextSprite) {
+                const oldY = scenarioTextSprite.position.y;
+                const oldH = scenarioTextSprite.scale.y;
+                yPos = oldY - oldH / 2 - H / 2 - 6;                     // 6-px gap
+            }
+            conflictBannerSprite.position.set(window.innerWidth / 2, yPos, 0);
+            conflictBannerSprite.renderOrder = 1001;   // draw above legacy bg
+            scene.add(conflictBannerSprite);
+        }
+
+        function scenarioDescription(legacyText) {
+            /* dispose previous sprite */
+            if (scenarioTextSprite) {
+                scene.remove(scenarioTextSprite);
+                scenarioTextSprite.material.map.dispose();
+                scenarioTextSprite.material.dispose();
+                scenarioTextSprite = null;
+            }
+
+            /* ---- parse legacy text ---- */
+            const [titlePart, rest = ""] = legacyText.split(":");
+            const title = (titlePart || "").trim();
+            let lines = rest.split(",").map(l => l.trim()).filter(Boolean);
+
+            /* ---- layout constants ---- */
+            const padX = 30, padY = 10;
+            const fTitle = 18, fBody = 18;
+            const lhBody = fBody + 8;
+
+            /* ---- viewport guard (clip long lists) ---- */
+            const maxH = window.innerHeight * 0.30;                // banner ≤30 % height
+            const maxLines = Math.floor((maxH - padY * 2 - fTitle - 12) / lhBody);
+            if (lines.length > maxLines) {
+                lines = lines.slice(0, maxLines);
+                lines.push("…");                                      // ellipsis indicator
+            }
+
+            /* ---- measure width ---- */
+            const ctx = document.createElement("canvas").getContext("2d");
+            let maxW = 0;
+            ctx.font = `bold ${fTitle}px Arial`;
+            maxW = Math.max(maxW, ctx.measureText(title).width);
+            ctx.font = `${fBody}px Arial`;
+            lines.forEach(l => {
+                maxW = Math.max(maxW, ctx.measureText(l).width);
+            });
+
+            const W = maxW + padX * 2;
+            const H = padY * 2 + (title ? fTitle + 12 : 0) + lines.length * lhBody;
+
+            /* ---- draw canvas ---- */
+            const canvas = Object.assign(document.createElement("canvas"), {width: W, height: H});
+            const c = canvas.getContext("2d");
+
+            c.fillStyle = "rgba(173,216,230,0.9)";      // light-blue with 90 % opacity
+            c.fillRect(0, 0, W, H);
+
+            let y = padY;
+
+            /* title */
+            if (title) {
+                c.font = `bold ${fTitle}px Arial`;
+                c.fillStyle = "#ff0000";
+                c.fillText(title, padX, y + fTitle / 2);
+                y += fTitle + 12;
+            }
+
+            /* body lines */
+            c.font = `${fBody}px Arial`;
+            c.fillStyle = "#000";
+            lines.forEach(line => {
+                c.fillText(line, padX, y + fBody / 2);
+                y += lhBody;
+            });
+
+            /* ---- build sprite and add to scene ---- */
+            const tex = new THREE.CanvasTexture(canvas);
+            scenarioTextSprite = new THREE.Sprite(new THREE.SpriteMaterial({map: tex, transparent: true}));
+            scenarioTextSprite.scale.set(W, H, 1);
+            scenarioTextSprite.position.set(window.innerWidth / 2, window.innerHeight - H / 2 - 10, 0);
+            scenarioTextSprite.renderOrder = 1000;
+            scene.add(scenarioTextSprite);
+        }
+
+
+        function populateScenarioDropdown() {
+            const dropdown = document.getElementById("scenarioSelect");
+            dropdown.innerHTML = '<option value="">-- none --</option>';
+            for (const item of scenarii) {
+                if (typeof item === "string") {
+                    const opt = document.createElement("option");
+                    opt.value = item;
+                    opt.textContent = item;
+                    dropdown.appendChild(opt);
+                }
+            }
+        }
+
+        document.getElementById("generateBtn").addEventListener("click", () => {
+            sessions = generateSessions(scenarii, null);
+            document.getElementById("resolvedSessionsJSON").value = JSON.stringify("[]", null, 2);
+            document.getElementById("resolveConflicts").checked = false;
+            sessions = applyConflictDetectionAndUpdate(sessions);
+            drawSatelliteRowsAndSessions(sessions);
+            redrawTimeline(sessions);
+        });
+
+        document.getElementById("scenarioSelect").addEventListener("change", () => {
+            const selectedScenario = document.getElementById("scenarioSelect").value;
+            sessions = generateSessions(scenarii, selectedScenario || null);
+            document.getElementById("resolvedSessionsJSON").value = JSON.stringify("[]", null, 2);
+            document.getElementById("resolveConflicts").checked = false;
+            sessions = applyConflictDetectionAndUpdate(sessions);
+            drawSatelliteRowsAndSessions(sessions);
+            redrawTimeline(sessions);
+            scenarioDescription(selectedScenario);
+        });
+
+        async function init_scenarii() {
+            scenarii = await readScenarii('scenario/scenario.json');
+            populateScenarioDropdown();
+        }
+
+        // ----------  STARTUP --------------------------------------------
+        init();
+        init_scenarii();
+        sessions = generateSessions(null);
+        drawSatelliteRowsAndSessions(sessions);
+        redrawTimeline(sessions);
+    })();
+</script>
+</body>
+</html>

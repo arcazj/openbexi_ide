@@ -1,0 +1,41 @@
+services:
+  provision:
+    environment: {HOST_WITNESS: "1"}
+  witness-a:
+    image: openbexi-spell-portal:0.8.0-candidate
+    entrypoint: [sleep, infinity]
+    user: "10003:10003"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [worker-a]
+    depends_on: {context-a: {condition: service_healthy}}
+    volumes:
+      - {type: volume, source: deployment, target: /credentials, read_only: true, volume: {subpath: witness-a}}
+      - {type: volume, source: deployment, target: /control/one, volume: {subpath: control-a-one}}
+      - {type: volume, source: deployment, target: /control/two, volume: {subpath: control-a-two}}
+  worker-a-one:
+    volumes:
+      - {type: volume, source: deployment, target: /control, read_only: true, volume: {subpath: control-a-one}}
+  worker-a-two:
+    volumes:
+      - {type: volume, source: deployment, target: /control, read_only: true, volume: {subpath: control-a-two}}
+  witness-b:
+    image: openbexi-spell-portal:0.8.0-candidate
+    entrypoint: [sleep, infinity]
+    user: "10003:10003"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [worker-b]
+    depends_on: {context-b: {condition: service_healthy}}
+    volumes:
+      - {type: volume, source: deployment, target: /credentials, read_only: true, volume: {subpath: witness-b}}
+      - {type: volume, source: deployment, target: /control/one, volume: {subpath: control-b-one}}
+      - {type: volume, source: deployment, target: /control/two, volume: {subpath: control-b-two}}
+  worker-b-one:
+    volumes:
+      - {type: volume, source: deployment, target: /control, read_only: true, volume: {subpath: control-b-one}}
+  worker-b-two:
+    volumes:
+      - {type: volume, source: deployment, target: /control, read_only: true, volume: {subpath: control-b-two}}

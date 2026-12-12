@@ -1,0 +1,183 @@
+name: openbexi-spell-portal
+x-service: &service
+  image: openbexi-spell-portal:0.8.0-candidate
+  init: true
+  user: "10003:10003"
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  tmpfs: [/tmp]
+  depends_on: {provision: {condition: service_completed_successfully}}
+services:
+  provision:
+    image: openbexi-spell-portal:0.8.0-candidate
+    build:
+      context: ../openbexi_spell_plugin
+      dockerfile: deploy/v0.8/portal/Dockerfile
+      additional_contexts: {ide: .}
+    user: "0:0"
+    network_mode: none
+    read_only: true
+    tmpfs: [/tmp]
+    entrypoint: [python, -I, /opt/portal/provision.py]
+    environment:
+      WORKER_DIGEST: sha256:489ff81aaa52ecbf09b4281499ed00f22fdd8b19e51e133a0202f2bbb6a40413
+      PORTAL_PORT: ${SPELL_PORTAL_PORT:-19443}
+    volumes: [deployment:/deployment]
+  gateway:
+    <<: *service
+    command: [gateway, --config, /credentials/config.json]
+    networks: [edge, routing]
+    ports: ["127.0.0.1:${SPELL_PORTAL_PORT:-19443}:9443"]
+    volumes:
+      - {type: volume, source: deployment, target: /credentials, read_only: true, volume: {subpath: gateway}}
+  listener:
+    <<: *service
+    command: [listener, --config, /credentials/config.json]
+    networks: [routing, context-a, context-b]
+    volumes:
+      - {type: volume, source: deployment, target: /credentials, read_only: true, volume: {subpath: listener}}
+  context-a:
+    <<: *service
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1',9443),1).close()"]
+      interval: 5s
+      timeout: 2s
+      retries: 8
+      start_period: 2s
+    command: [context, --config, /credentials/config.json]
+    networks: [context-a, worker-a, simulator-a]
+    volumes:
+      - {type: volume, source: deployment, target: /credentials, read_only: true, volume: {subpath: context-a}}
+      - {type: volume, source: deployment, target: /state, read_only: false, volume: {subpath: state-a}}
+      - {type: volume, source: deployment, target: /calendar, read_only: false, volume: {subpath: calendar}}
+      - {type: volume, source: deployment, target: /git, read_only: true, volume: {subpath: git}}
+      - {type: volume, source: deployment, target: /audits/one, read_only: true, volume: {subpath: audit-a-one}}
+      - {type: volume, source: deployment, target: /audits/two, read_only: true, volume: {subpath: audit-a-two}}
+  dss-a:
+    <<: *service
+    entrypoint: [python, -s, -m, dss.local]
+    working_dir: /opt/portal
+    command: [--http-listen, 0.0.0.0, --port, "8085", --database, /state/dss.sqlite]
+    networks: [simulator-a]
+    volumes:
+      - {type: volume, source: deployment, target: /state, read_only: false, volume: {subpath: dss-a}}
+  worker-a-one:
+    <<: *service
+    depends_on: {context-a: {condition: service_healthy}}
+    image: sha256:489ff81aaa52ecbf09b4281499ed00f22fdd8b19e51e133a0202f2bbb6a40413
+    pull_policy: never
+    networks: [worker-a]
+    working_dir: /workspace
+    user: "10003:10003"
+    pids_limit: 256
+    mem_limit: 1536m
+    memswap_limit: 1536m
+    tmpfs: ["/tmp:rw,nosuid,nodev,size=128m", "/workspace:rw,nosuid,nodev,size=16m,mode=0700,uid=10003,gid=10003"]
+    environment: {OPENBEXI_V08_AUDIT_ROOT: /audit}
+    volumes:
+      - {type: volume, source: deployment, target: /credentials, read_only: true, volume: {subpath: worker-a-one}}
+      - {type: volume, source: deployment, target: /source, read_only: true, volume: {subpath: source}}
+      - {type: volume, source: deployment, target: /audit, read_only: false, volume: {subpath: audit-a-one}}
+  worker-a-two:
+    <<: *service
+    depends_on: {context-a: {condition: service_healthy}}
+    image: sha256:489ff81aaa52ecbf09b4281499ed00f22fdd8b19e51e133a0202f2bbb6a40413
+    pull_policy: never
+    networks: [worker-a]
+    working_dir: /workspace
+    user: "10003:10003"
+    pids_limit: 256
+    mem_limit: 1536m
+    memswap_limit: 1536m
+    tmpfs: ["/tmp:rw,nosuid,nodev,size=128m", "/workspace:rw,nosuid,nodev,size=16m,mode=0700,uid=10003,gid=10003"]
+    environment: {OPENBEXI_V08_AUDIT_ROOT: /audit}
+    volumes:
+      - {type: volume, source: deployment, target: /credentials, read_only: true, volume: {subpath: worker-a-two}}
+      - {type: volume, source: deployment, target: /source, read_only: true, volume: {subpath: source}}
+      - {type: volume, source: deployment, target: /audit, read_only: false, volume: {subpath: audit-a-two}}
+  context-b:
+    <<: *service
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1',9443),1).close()"]
+      interval: 5s
+      timeout: 2s
+      retries: 8
+      start_period: 2s
+    command: [context, --config, /credentials/config.json]
+    networks: [context-b, worker-b, simulator-b]
+    volumes:
+      - {type: volume, source: deployment, target: /credentials, read_only: true, volume: {subpath: context-b}}
+      - {type: volume, source: deployment, target: /state, read_only: false, volume: {subpath: state-b}}
+      - {type: volume, source: deployment, target: /calendar, read_only: false, volume: {subpath: calendar}}
+      - {type: volume, source: deployment, target: /git, read_only: true, volume: {subpath: git}}
+      - {type: volume, source: deployment, target: /audits/one, read_only: true, volume: {subpath: audit-b-one}}
+      - {type: volume, source: deployment, target: /audits/two, read_only: true, volume: {subpath: audit-b-two}}
+  dss-b:
+    <<: *service
+    entrypoint: [python, -s, -m, dss.local]
+    working_dir: /opt/portal
+    command: [--http-listen, 0.0.0.0, --port, "8085", --database, /state/dss.sqlite, --automatic-clock]
+    networks: [simulator-b]
+    volumes:
+      - {type: volume, source: deployment, target: /state, read_only: false, volume: {subpath: dss-b}}
+  worker-b-one:
+    <<: *service
+    depends_on: {context-b: {condition: service_healthy}}
+    image: sha256:489ff81aaa52ecbf09b4281499ed00f22fdd8b19e51e133a0202f2bbb6a40413
+    pull_policy: never
+    networks: [worker-b]
+    working_dir: /workspace
+    user: "10003:10003"
+    pids_limit: 256
+    mem_limit: 1536m
+    memswap_limit: 1536m
+    tmpfs: ["/tmp:rw,nosuid,nodev,size=128m", "/workspace:rw,nosuid,nodev,size=16m,mode=0700,uid=10003,gid=10003"]
+    environment: {OPENBEXI_V08_AUDIT_ROOT: /audit}
+    volumes:
+      - {type: volume, source: deployment, target: /credentials, read_only: true, volume: {subpath: worker-b-one}}
+      - {type: volume, source: deployment, target: /source, read_only: true, volume: {subpath: source}}
+      - {type: volume, source: deployment, target: /audit, read_only: false, volume: {subpath: audit-b-one}}
+  worker-b-two:
+    <<: *service
+    depends_on: {context-b: {condition: service_healthy}}
+    image: sha256:489ff81aaa52ecbf09b4281499ed00f22fdd8b19e51e133a0202f2bbb6a40413
+    pull_policy: never
+    networks: [worker-b]
+    working_dir: /workspace
+    user: "10003:10003"
+    pids_limit: 256
+    mem_limit: 1536m
+    memswap_limit: 1536m
+    tmpfs: ["/tmp:rw,nosuid,nodev,size=128m", "/workspace:rw,nosuid,nodev,size=16m,mode=0700,uid=10003,gid=10003"]
+    environment: {OPENBEXI_V08_AUDIT_ROOT: /audit}
+    volumes:
+      - {type: volume, source: deployment, target: /credentials, read_only: true, volume: {subpath: worker-b-two}}
+      - {type: volume, source: deployment, target: /source, read_only: true, volume: {subpath: source}}
+      - {type: volume, source: deployment, target: /audit, read_only: false, volume: {subpath: audit-b-two}}
+volumes:
+  deployment:
+networks:
+  edge:
+    ipam: {config: [{subnet: "${SPELL_PORTAL_NET:-10.231.78}.0/27"}]}
+  routing:
+    internal: true
+    ipam: {config: [{subnet: "${SPELL_PORTAL_NET:-10.231.78}.32/27"}]}
+  context-a:
+    internal: true
+    ipam: {config: [{subnet: "${SPELL_PORTAL_NET:-10.231.78}.64/27"}]}
+  context-b:
+    internal: true
+    ipam: {config: [{subnet: "${SPELL_PORTAL_NET:-10.231.78}.96/27"}]}
+  worker-a:
+    internal: true
+    ipam: {config: [{subnet: "${SPELL_PORTAL_NET:-10.231.78}.128/27"}]}
+  worker-b:
+    internal: true
+    ipam: {config: [{subnet: "${SPELL_PORTAL_NET:-10.231.78}.160/27"}]}
+  simulator-a:
+    internal: true
+    ipam: {config: [{subnet: "${SPELL_PORTAL_NET:-10.231.78}.192/27"}]}
+  simulator-b:
+    internal: true
+    ipam: {config: [{subnet: "${SPELL_PORTAL_NET:-10.231.78}.224/27"}]}

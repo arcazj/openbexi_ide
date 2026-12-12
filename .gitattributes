@@ -6,6 +6,9 @@ packaging/windows/*.ps1 text eol=lf
 scripts/qualify_fresh_windows.ps1 text eol=lf
 *.pdf binary
 *.zip binary
+src/openbexi_timeline_resolver/upstream/** -text -whitespace
+src/openbexi_timeline_resolver/assets/three* -text -whitespace
+src/openbexi_timeline_resolver/assets/DragControls.js -text -whitespace
 # Preserve captured report bytes so recorded evidence hashes survive checkout.
 docs/evidence/procedure-workspace/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 docs/evidence/ide-1.2.0rc1/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

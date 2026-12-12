@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Planner-like Timeline (Gantt) — MS Planner Style (v5)</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!-- Three.js via Import Map -->
+    <script type="importmap">
+        {
+          "imports": {
+            "three": "https://unpkg.com/three@0.176.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.176.0/examples/jsm/"
+          }
+        }
+    </script>
+    <style>
+        :root{
+            --bg: #0f1320;
+            --panel:#151a2b;
+            --surface:#121830;
+            --surface2:#0e1428;
+            --accent:#6aa9ff;
+            --accent2:#ffd36a;
+            --muted:#9aa6d1;
+            --muted2:#6975a6;
+            --good:#27c17b;
+            --warn:#ffad4a;
+            --bad:#f45d5d;
+            --white:#f6f7fb;
+            --laneChip:#141a2f;
+            --laneChipBorder:#242c4e;
+            --grid:#2a3356;
+            --shadow: 0 2px 8px rgba(0,0,0,.25);
+        }
+        *{box-sizing:border-box}
+        html,body{height:100%; -webkit-text-size-adjust:100%}
+        body{margin:0; background:var(--bg); color:var(--white); font:14px/1.35 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; overflow:hidden}
+        #app{position:fixed; inset:0; display:grid; grid-template-columns: 1fr 420px}
+        /* LEFT viewport */
+        #viewport{position:relative; background:var(--surface2); overflow:hidden}
+        #topBar{
+            position:sticky; top:0; z-index:40; height:56px; display:flex; align-items:center; gap:14px;
+            padding:10px 14px; background:linear-gradient(180deg, rgba(20,25,45,.92), rgba(20,25,45,.7));
+            border-bottom:1px solid #202848; backdrop-filter: blur(6px);
+        }
+        .legend{display:flex; gap:12px; font-size:13px; color:var(--muted)}
+        .chip{display:inline-flex; gap:6px; align-items:center}
+        .dot{width:10px;height:10px;border-radius:50%}
+        .dot.task{background:var(--accent)}
+        .dot.dep{background:var(--accent2)}
+        .dot.today{background:var(--bad)}
+        #todayLabel{margin-left:auto; color:var(--muted)}
+        /* Scroll area */
+        #scrollArea{
+            position:absolute; top:56px; left:0; right:0; bottom:0;
+            overflow: auto; -webkit-overflow-scrolling: touch; background:var(--surface2);
+        }
+        #content{position:relative}
+        #dateHeader{
+            position:sticky; top:0; z-index:25; height:36px; display:flex; align-items:flex-end;
+            background:linear-gradient(180deg, rgba(18,22,40,.96), rgba(18,22,40,.85));
+            border-bottom:1px solid #202848;
+        }
+        .dateLabel{
+            position:absolute; top:10px; font-size:12px; color:var(--muted);
+            user-select:none; cursor:pointer; padding:2px 4px; border-radius:4px;
+        }
+        .dateLabel:hover{background:rgba(106,169,255,.15)}
+        #laneChips{position:absolute; top:36px; left:0; width:220px; z-index:26; pointer-events:none}
+        .laneChip{
+            position:absolute; left:10px; height:28px; display:flex; align-items:center; padding:0 10px;
+            background:var(--laneChip); border:1px solid var(--laneChipBorder); border-radius:8px;
+            color:#c7ceea; font-size:12px; pointer-events:auto; box-shadow: var(--shadow);
+        }
+        #glHost{position:absolute; left:0; z-index:10}
+        canvas{display:block}
+        /* RIGHT panel */
+        #panel{
+            background:var(--panel); border-left:1px solid #202848; padding:14px 14px 18px; overflow:auto; -webkit-overflow-scrolling: touch;
+        }
+        #panel h2{margin:.2rem 0 .6rem 0; font-size:16px; font-weight:600}
+        fieldset{border:1px solid #263056; border-radius:10px; margin:0 0 12px 0; padding:10px}
+        legend{padding:0 8px; color:var(--muted)}
+        .row{display:flex; gap:8px; margin:6px 0; align-items:center}
+        .row label{flex:0 0 90px; color:#b8c1e0}
+        .row input,.row select,.row textarea{flex:1; background:#0f1426; color:var(--white); border:1px solid #263056; border-radius:8px; padding:6px 8px}
+        .row input[type="range"]{padding:0}
+        .row textarea{min-height:84px}
+        .btnbar{display:flex; gap:8px; margin-top:8px; flex-wrap:wrap}
+        button{background:#1b2342; color:var(--white); border:1px solid #2e3a6a; border-radius:8px; padding:8px 10px; cursor:pointer; min-height:32px}
+        button.primary{background:var(--accent); border-color:#2f6dd9; color:#081022; font-weight:600}
+        button.warn{background:#2f1c1c; border-color:#6a2e2e}
+        .small{font-size:12px; color:var(--muted)}
+        .taskLabel{
+            position:absolute; font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+            pointer-events:none; color:#0b1222; font-weight:600;
+        }
+        /* Popover */
+        #popover{
+            position:fixed; z-index:100; min-width:320px; background:#0f1426; border:1px solid #263056; border-radius:10px; box-shadow:var(--shadow);
+            padding:10px; display:none;
+        }
+        #mask{position:fixed; inset:0; background:rgba(0,0,0,.3); display:none; z-index:99;}
+        #popover h3{margin:0 0 8px 0; font-size:14px; color:#cfe0ff}
+        #popover .row{margin:8px 0}
+    </style>
+</head>
+<body>
+<div id="app">
+    <div id="viewport">
+        <div id="topBar">
+            <div class="legend">
+                <span class="chip"><span class="dot task"></span>Task</span>
+                <span class="chip"><span class="dot dep"></span>Dependency</span>
+                <span class="chip"><span class="dot today"></span>Today</span>
+            </div>
+            <div id="todayLabel"></div>
+        </div>
+        <div id="scrollArea">
+            <div id="content">
+                <div id="dateHeader"></div>
+                <div id="laneChips"></div>
+                <div id="glHost"></div>
+            </div>
+        </div>
+    </div>
+
+    <aside id="panel">
+        <h2>Planner Timeline</h2>
+        <div class="small">Drag to move; resize via handles. Snap to day/week. Pinch to zoom on iPad. Click date labels to change scale/range.</div>
+
+        <fieldset>
+            <legend>View</legend>
+            <div class="row"><label>Zoom</label><input id="zoom" type="range" min="20" max="300" value="90"></div>
+            <div class="row"><label>Snap</label>
+                <select id="snap"><option value="day" selected>Day</option><option value="week">Week</option><option value="none">None</option></select>
+            </div>
+            <div class="row"><label>Grid</label>
+                <select id="grid"><option value="day" selected>Daily</option><option value="week">Weekly</option><option value="month">Monthly</option></select>
+            </div>
+            <div class="btnbar">
+                <button id="fit">Fit to Data</button>
+                <button id="todayBtn">Jump to Today</button>
+                <button id="toggleDeps">Toggle Dependencies</button>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Task</legend>
+            <div class="row"><label>Id</label><input id="t_id" placeholder="auto or custom"></div>
+            <div class="row"><label>Title</label><input id="t_title" placeholder="Task title"></div>
+            <div class="row"><label>Bucket</label><select id="t_bucket"></select></div>
+            <div class="row"><label>Start</label><input id="t_start" type="date"></div>
+            <div class="row"><label>End</label><input id="t_end" type="date"></div>
+            <div class="row"><label>% Done</label><input id="t_done" type="number" min="0" max="100" step="5" value="0"></div>
+            <div class="row"><label>Depends</label><input id="t_depends" placeholder="comma ids e.g. T1,T2"></div>
+            <div class="btnbar">
+                <button id="saveTask" class="primary">Save / Update</button>
+                <button id="newTask">New</button>
+                <button id="deleteTask" class="warn">Delete</button>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Data</legend>
+            <div class="btnbar">
+                <button id="exportJson">Export JSON</button>
+                <button id="importJson">Import JSON</button>
+                <button id="addBucket">Add Bucket</button>
+            </div>
+            <div class="row"><label>Buckets</label><textarea id="bucketList" spellcheck="false"></textarea></div>
+            <div class="row"><label>Tasks</label><textarea id="taskJson" spellcheck="false"></textarea></div>
+        </fieldset>
+    </aside>
+</div>
+
+<div id="mask"></div>
+<div id="popover" role="dialog" aria-modal="true">
+    <h3>Timeline Options</h3>
+    <div class="row">
+        <label style="flex:0 0 120px">Scale</label>
+        <select id="optScale"><option>Day</option><option>Week</option><option>Month</option></select>
+    </div>
+    <div class="row">
+        <label style="flex:0 0 120px">Range</label>
+        <select id="optRange"><option>Fit to Data</option><option>Jump to Today</option><option>Custom…</option></select>
+    </div>
+    <div id="customRange" style="display:none">
+        <div class="row"><label style="flex:0 0 120px">Start</label><input id="optStart" type="date"></div>
+        <div class="row"><label style="flex:0 0 120px">End</label><input id="optEnd" type="date"></div>
+        <div class="row"><button id="applyRange" class="primary">Apply</button></div>
+    </div>
+    <div class="row">
+        <label style="flex:0 0 120px">Week starts</label>
+        <select id="optWeekStart"><option value="0">Sunday</option><option value="1" selected>Monday</option></select>
+    </div>
+    <div class="row">
+        <label style="flex:0 0 120px">Timezone</label>
+        <select id="optTz"><option value="local" selected>Local</option><option value="utc">UTC</option></select>
+    </div>
+    <div class="row" style="justify-content:flex-end"><button id="closePopover">Close</button></div>
+</div>
+
+<script type="module">
+    import * as THREE from 'three';
+    import { CSS2DRenderer } from 'three/addons/renderers/CSS2DRenderer.js';
+
+    /* --------------------------- Constants & State --------------------------- */
+    const MS_PER_DAY = 1000*60*60*24;
+    const RULER_H = 36;
+    const LANE_PAD_TOP = 12;
+    const LANE_PAD_BOTTOM = 12;
+    const ROW_H = 24;
+    const ROW_GAP = 8;
+    const HANDLE_W = 8, HANDLE_H = 20;
+
+    /* Init BEFORE calling fmtDate */
+    let tzMode = 'local';
+    let weekStart = 1;
+    let scaleMode = 'day';
+
+    const today = stripTime(new Date());
+    $('#todayLabel').textContent = 'Today: ' + fmtDate(today);
+
+    /* --------------------------- Helpers ------------------------------------- */
+    function $(q){ return document.querySelector(q); }
+    function clamp(v,a,b){ return Math.max(a, Math.min(b,v)); }
+    function stripTime(d){ const z = new Date(d); z.setUTCHours(0,0,0,0); return z; }
+    function addDays(d, n){ const z = stripTime(d); z.setUTCDate(z.getUTCDate()+Math.round(n)); return z; }
+    function fmtDate(d){ return (tzMode==='utc' ? new Date(d.getTime()) : new Date(d)).toISOString().slice(0,10); }
+    function makeId(prefix){ return `${prefix}${Math.random().toString(36).slice(2,7).toUpperCase()}`; }
+    function daysBetween(a,b){ return Math.round((stripTime(b)-stripTime(a))/MS_PER_DAY); }
+    function isValidDate(d){ return d instanceof Date && !isNaN(d.getTime()); }
+    function safeXForDate(d){ if(!isValidDate(d) || !isValidDate(state.timelineStart)) return null; return ((stripTime(d)-stripTime(state.timelineStart))/MS_PER_DAY)*state.pxPerDay; }
+    function safePlane(w,h,mat){ if(!isFinite(w)||!isFinite(h)||w<=0||h<=0) return null; return new THREE.Mesh(new THREE.PlaneGeometry(w,h), mat); }
+    function safeLine(points, mat){ if(points.some(p=>!isFinite(p.x)||!isFinite(p.y))) return null; const g=new THREE.BufferGeometry().setFromPoints(points); return new THREE.Line(g,mat); }
+
+    /* --------------------------- Demo Data (kept) ---------------------------- */
+    let buckets = [
+        { id:'B1', name:'Backlog' },
+        { id:'B2', name:'Design' },
+        { id:'B3', name:'Build' },
+        { id:'B4', name:'Test' },
+        { id:'B5', name:'Deployment' },
+        { id:'B6', name:'Support' },
+        { id:'B7', name:'Ops Readiness' }
+    ];
+
+    let tasks = [
+        { id:'T001', title:'Project Kickoff', bucket:'B1', start:addDays(today,-1), end:addDays(today,1), done:100, depends:[] },
+        { id:'T002', title:'Stakeholder Interviews', bucket:'B1', start:addDays(today,1), end:addDays(today,8), done:80, depends:['T001'] },
+        { id:'T003', title:'Requirements Spec Draft', bucket:'B1', start:addDays(today,4), end:addDays(today,13), done:60, depends:['T002'] },
+        { id:'T004', title:'Requirements Review', bucket:'B2', start:addDays(today,14), end:addDays(today,18), done:0, depends:['T003'] },
+        { id:'T005', title:'System Architecture', bucket:'B2', start:addDays(today,16), end:addDays(today,24), done:20, depends:['T004'] },
+        { id:'T006', title:'Database Schema Design', bucket:'B2', start:addDays(today,19), end:addDays(today,26), done:10, depends:['T005'] },
+        { id:'T007', title:'API Specification', bucket:'B2', start:addDays(today,22), end:addDays(today,29), done:0, depends:['T004'] },
+        { id:'T008', title:'Frontend Wireframes', bucket:'B2', start:addDays(today,19), end:addDays(today,27), done:30, depends:['T004'] },
+        { id:'T009', title:'Backend Framework Setup', bucket:'B3', start:addDays(today,24), end:addDays(today,32), done:0, depends:['T005','T006'] },
+        { id:'T010', title:'Frontend Shell', bucket:'B3', start:addDays(today,25), end:addDays(today,34), done:0, depends:['T008'] },
+        { id:'T011', title:'Authentication Service', bucket:'B3', start:addDays(today,29), end:addDays(today,39), done:0, depends:['T009'] },
+        { id:'T012', title:'User Profile Module', bucket:'B3', start:addDays(today,30), end:addDays(today,40), done:0, depends:['T009','T010'] },
+        { id:'T013', title:'Payment Integration', bucket:'B3', start:addDays(today,32), end:addDays(today,44), done:0, depends:['T009'] },
+        { id:'T014', title:'Notification Service', bucket:'B3', start:addDays(today,35), end:addDays(today,47), done:0, depends:['T009'] },
+        { id:'T015', title:'Unit Tests (Backend)', bucket:'B4', start:addDays(today,39), end:addDays(today,46), done:0, depends:['T011','T012','T013','T014'] },
+        { id:'T016', title:'Unit Tests (Frontend)', bucket:'B4', start:addDays(today,40), end:addDays(today,48), done:0, depends:['T010','T012'] },
+        { id:'T017', title:'Integration Testing', bucket:'B4', start:addDays(today,47), end:addDays(today,54), done:0, depends:['T015','T016'] },
+        { id:'T018', title:'Performance Benchmark', bucket:'B4', start:addDays(today,52), end:addDays(today,59), done:0, depends:['T017'] },
+        { id:'T019', title:'Security Audit', bucket:'B4', start:addDays(today,53), end:addDays(today,61), done:0, depends:['T017'] },
+        { id:'T020', title:'UAT', bucket:'B4', start:addDays(today,60), end:addDays(today,67), done:0, depends:['T018','T019'] },
+        { id:'T021', title:'Bug Fix Sprint 1', bucket:'B3', start:addDays(today,61), end:addDays(today,70), done:0, depends:['T020'] },
+        { id:'T022', title:'Bug Fix Sprint 2', bucket:'B3', start:addDays(today,71), end:addDays(today,80), done:0, depends:['T021'] },
+        { id:'T023', title:'Deployment Rehearsal', bucket:'B5', start:addDays(today,75), end:addDays(today,78), done:0, depends:['T020','T021'] },
+        { id:'T024', title:'Production Deployment', bucket:'B5', start:addDays(today,81), end:addDays(today,83), done:0, depends:['T022','T023'] },
+        { id:'T025', title:'Post-GoLive Support', bucket:'B6', start:addDays(today,84), end:addDays(today,95), done:0, depends:['T024'] }
+    ];
+
+    /* --------------------------- State & DOM --------------------------------- */
+    const state = {
+        showDependencies:true,
+        pxPerDay: 90,
+        snapMode:'day',
+        gridMode:'day',
+        selectedTaskId:null,
+        timelineStart:null,
+        timelineEnd:null,
+        contentW: 0,
+        contentH: 0,
+        laneMeta: []
+    };
+    const scrollArea = $('#scrollArea');
+    const content = $('#content');
+    const dateHeader = $('#dateHeader');
+    const laneChips = $('#laneChips');
+    const glHost = $('#glHost');
+
+    const t_id = $('#t_id'), t_title = $('#t_title'), t_bucket = $('#t_bucket'),
+        t_start = $('#t_start'), t_end = $('#t_end'), t_done = $('#t_done'),
+        t_depends = $('#t_depends');
+    const taskJson = $('#taskJson'), bucketList = $('#bucketList');
+
+    /* --------------------------- Three.js Setup ------------------------------ */
+    const renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance'});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2));
+    renderer.setClearColor(0x0f1320, 1);
+    glHost.appendChild(renderer.domElement);
+    const labelRenderer = new CSS2DRenderer();
+    labelRenderer.domElement.style.position='absolute'; labelRenderer.domElement.style.left='0'; labelRenderer.domElement.style.top='0'; labelRenderer.domElement.style.pointerEvents='none';
+    glHost.appendChild(labelRenderer.domElement);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.OrthographicCamera(0, 100, 100, 0, -1000, 1000); camera.position.z = 10;
+
+    const gridGroup = new THREE.Group(); scene.add(gridGroup);
+    const laneBgGroup = new THREE.Group(); scene.add(laneBgGroup);
+    const barsGroup = new THREE.Group(); scene.add(barsGroup);
+    const depsGroup = new THREE.Group(); scene.add(depsGroup);
+    const todayGroup = new THREE.Group(); scene.add(todayGroup);
+
+    const matGrid = new THREE.LineBasicMaterial({color:0x2a3356, transparent:true, opacity:0.5});
+    const matBar = new THREE.MeshBasicMaterial({color:0x6aa9ff});
+    const matBarSel = new THREE.MeshBasicMaterial({color:0xffffff});
+    const matFill = new THREE.MeshBasicMaterial({color:0x27c17b});
+    const matHandle = new THREE.MeshBasicMaterial({color:0x93b7ff});
+    const matDep = new THREE.LineBasicMaterial({color:0xffd36a, transparent:true, opacity:0.9});
+    const matToday = new THREE.LineBasicMaterial({color:0xf45d5d, transparent:true, opacity:0.95});
+
+    /* --------------------------- Layout Core --------------------------------- */
+    function validTasks(){
+        return tasks.filter(t=>{
+            const s=new Date(t.start), e=new Date(t.end);
+            return isValidDate(s) && isValidDate(e) && e> s;
+        });
+    }
+    function computeBounds(){
+        const ts = validTasks();
+        if(!ts.length){
+            state.timelineStart = addDays(today,-14);
+            state.timelineEnd = addDays(today,56);
+            return;
+        }
+        let min = Infinity, max=-Infinity;
+        for(const t of ts){
+            const s = stripTime(new Date(t.start)).getTime();
+            const e = stripTime(new Date(t.end)).getTime();
+            min = Math.min(min, s); max = Math.max(max, e);
+        }
+        state.timelineStart = new Date(min - 5*MS_PER_DAY);
+        state.timelineEnd   = new Date(max + 10*MS_PER_DAY);
+    }
+    function packRowsForLane(items){
+        const rows=[], rowOf=new Map();
+        for(const t of items){
+            let placed=false;
+            for(let r=0;r<rows.length;r++){
+                if(stripTime(t.start) >= rows[r]){ rowOf.set(t.id,r); rows[r]=stripTime(t.end); placed=true; break; }
+            }
+            if(!placed){ rowOf.set(t.id,rows.length); rows.push(stripTime(t.end)); }
+        }
+        return {rowOf, rows:rows.length};
+    }
+    function layoutLanesAndRows(){
+        state.laneMeta = []; let y=0;
+        for(const b of buckets){
+            const items = validTasks().filter(t=>t.bucket===b.id).map(t=>({...t, start:new Date(t.start), end:new Date(t.end)}))
+                .sort((a,b)=>stripTime(a.start)-stripTime(b.start) || (a.end-a.start)-(b.end-b.start));
+            const {rowOf, rows} = packRowsForLane(items);
+            for(const t of items) { const ref=tasks.find(x=>x.id===t.id); ref._row = rowOf.get(t.id) ?? 0; }
+            const height = LANE_PAD_TOP + rows*ROW_H + Math.max(0, rows-1)*ROW_GAP + LANE_PAD_BOTTOM;
+            state.laneMeta.push({bucketId:b.id, name:b.name, yTop:y, rows, height});
+            y += height;
+        }
+        state.contentH = y || 400;
+    }
+    function computeContentWidth(){
+        const totalDays = Math.max(1, Math.ceil((stripTime(state.timelineEnd)-stripTime(state.timelineStart))/MS_PER_DAY));
+        state.contentW = Math.max(1200, totalDays * state.pxPerDay);
+    }
+
+    /* --------------------------- Draw ---------------------------------------- */
+    function clearGroups(){ gridGroup.clear(); laneBgGroup.clear(); barsGroup.clear(); depsGroup.clear(); todayGroup.clear(); document.querySelectorAll('.taskLabel').forEach(el=>el.remove()); }
+    function drawGrid(){
+        const H = state.contentH;
+        const totalDays = Math.max(1, Math.ceil((stripTime(state.timelineEnd)-stripTime(state.timelineStart))/MS_PER_DAY));
+        const step = (state.gridMode==='day')?1:(state.gridMode==='week'?7:30);
+        for(let i=0;i<=totalDays;i+=step){
+            const d = addDays(state.timelineStart, i);
+            const x = safeXForDate(d); if(x===null) continue;
+            const ln = safeLine([new THREE.Vector3(x, 0, 0), new THREE.Vector3(x, H, 0)], matGrid);
+            if(ln) gridGroup.add(ln);
+        }
+        // Lane backgrounds
+        for(const [idx,l] of state.laneMeta.entries()){
+            const bg = safePlane(state.contentW, l.height-1, new THREE.MeshBasicMaterial({color:(idx%2?0x101425:0x0f1426)}));
+            if(bg){ bg.position.set(state.contentW/2, l.yTop + l.height/2, -0.3); laneBgGroup.add(bg); }
+        }
+        // Today line
+        const xt = safeXForDate(today);
+        if(xt!==null){
+            const tline = safeLine([new THREE.Vector3(xt, 0, 0.1), new THREE.Vector3(xt, H, 0.1)], matToday);
+            if(tline) todayGroup.add(tline);
+        }
+    }
+
+    const barLookup = new Map();
+    function drawBars(){
+        barLookup.clear(); barsGroup.clear(); document.querySelectorAll('.taskLabel').forEach(el=>el.remove());
+        for(const t of validTasks()){
+            const lane = state.laneMeta.find(l=>l.bucketId===t.bucket) || state.laneMeta[0]; if(!lane) continue;
+            const rowY = lane.yTop + LANE_PAD_TOP + (t._row||0)*(ROW_H+ROW_GAP);
+            const x0 = safeXForDate(new Date(t.start)), x1 = safeXForDate(new Date(t.end));
+            if(x0===null || x1===null) continue;
+            const w = Math.max(6, x1-x0), cx=x0+w/2, y=rowY+ROW_H/2;
+
+            const main = safePlane(w, ROW_H-6, (state.selectedTaskId===t.id? matBarSel: matBar)); if(!main) continue;
+            main.position.set(cx,y,0); main.userData={type:'bar', id:t.id};
+
+            const pw = Math.max(1, Math.min(w, Math.round(w*((t.done||0)/100))));
+            const fill = safePlane(pw, ROW_H-10, matFill); if(fill){ fill.position.set(x0+pw/2,y,0.01); }
+
+            const left = safePlane(HANDLE_W, HANDLE_H, matHandle);
+            const right = safePlane(HANDLE_W, HANDLE_H, matHandle);
+            if(left){ left.position.set(x0,y,0.02); left.userData={type:'handleL', id:t.id}; }
+            if(right){ right.position.set(x1,y,0.02); right.userData={type:'handleR', id:t.id}; }
+
+            barsGroup.add(main); if(fill) barsGroup.add(fill); if(left) barsGroup.add(left); if(right) barsGroup.add(right);
+
+            const label = document.createElement('div');
+            label.className='taskLabel'; label.textContent=t.title; label.style.left=(x0+4)+'px';
+            label.style.top=(y-(ROW_H/2)+3)+'px'; label.style.width=(w-8)+'px';
+            label.title = `${t.title} (${fmtDate(new Date(t.start))} → ${fmtDate(new Date(t.end))})`;
+            glHost.appendChild(label);
+
+            barLookup.set(t.id, {main, left, right, fill, labelEl:label});
+        }
+    }
+    function drawDependencies(){
+        depsGroup.clear(); if(!state.showDependencies) return;
+        for(const t of validTasks()){
+            if(!t.depends || !t.depends.length) continue;
+            const a = barLookup.get(t.id); if(!a) continue;
+            for(const id of t.depends){
+                const dep = tasks.find(x=>x.id===id); if(!dep) continue;
+                const b = barLookup.get(dep.id); if(!b) continue;
+                const p0 = new THREE.Vector3(b.right.position.x+4, b.right.position.y-8, 0.04);
+                const p1 = new THREE.Vector3(a.left.position.x-4, a.left.position.y-8, 0.04);
+                const l1 = safeLine([p0,p1], matDep); if(l1) depsGroup.add(l1);
+                const head = safeLine([new THREE.Vector3(p1.x-6,p1.y-3,0.04), p1, new THREE.Vector3(p1.x-6,p1.y+3,0.04)], matDep); if(head) depsGroup.add(head);
+            }
+        }
+    }
+
+    /* --------------------------- Date Header & Chips ------------------------- */
+    function drawDateHeader(){
+        dateHeader.innerHTML='';
+        const totalDays = Math.max(1, Math.ceil((stripTime(state.timelineEnd)-stripTime(state.timelineStart))/MS_PER_DAY));
+        const step = (state.gridMode==='day')?1:(state.gridMode==='week'?7:30);
+        for(let i=0;i<=totalDays;i+=step){
+            const d = addDays(state.timelineStart,i);
+            const x = safeXForDate(d); if(x===null) continue;
+            const lbl = document.createElement('div');
+            lbl.className='dateLabel'; lbl.style.left=(x+4)+'px';
+            lbl.textContent = (state.gridMode==='day') ? fmtDate(d)
+                : (state.gridMode==='week') ? `W${isoWeek(d)} ${d.getUTCFullYear()}`
+                    : `${d.getUTCFullYear()}-${String(d.getUTCMonth()+1).padStart(2,'0')}`;
+            lbl.onclick = (ev)=> openPopover(ev.clientX, ev.clientY);
+            dateHeader.appendChild(lbl);
+        }
+    }
+    function drawLaneChips(){
+        laneChips.innerHTML='';
+        for(const l of state.laneMeta){
+            const chip=document.createElement('div');
+            chip.className='laneChip';
+            chip.style.top=(RULER_H + l.yTop + 6)+'px';
+            chip.textContent = buckets.find(b=>b.id===l.bucketId)?.name || l.bucketId;
+            laneChips.appendChild(chip);
+        }
+    }
+
+    /* --------------------------- Resize & Render ----------------------------- */
+    function setCanvasSize(){
+        glHost.style.top = RULER_H + 'px';
+        glHost.style.width = state.contentW + 'px';
+        glHost.style.height = state.contentH + 'px';
+        renderer.setSize(state.contentW, state.contentH);
+        labelRenderer.setSize(state.contentW, state.contentH);
+        camera.left = 0; camera.right = state.contentW; camera.top = state.contentH; camera.bottom = 0; camera.updateProjectionMatrix();
+        content.style.width = state.contentW + 'px';
+        content.style.height = (RULER_H + state.contentH) + 'px';
+    }
+    function render(){ renderer.render(scene, camera); labelRenderer.render(scene, camera); requestAnimationFrame(render); }
+    render();
+
+    /* --------------------------- Interaction --------------------------------- */
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+    let dragState = null;
+
+    function pick(e){
+        const rect = renderer.domElement.getBoundingClientRect();
+        pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+        raycaster.setFromCamera(pointer, camera);
+        return raycaster.intersectObjects([barsGroup], true)[0]?.object || null;
+    }
+    function screenToWorld(e){
+        const rect = renderer.domElement.getBoundingClientRect();
+        return new THREE.Vector2(e.clientX - rect.left, e.clientY - rect.top);
+    }
+    function laneAtY(y){
+        for(const l of state.laneMeta){ if(y >= l.yTop && y <= l.yTop + l.height) return l; } return null;
+    }
+
+    renderer.domElement.addEventListener('pointerdown', e=>{
+        renderer.domElement.setPointerCapture(e.pointerId);
+        const obj = pick(e);
+        const world = screenToWorld(e);
+        if(obj){
+            const {type,id} = obj.userData || {}; const t = tasks.find(x=>x.id===id); if(!t) return;
+            state.selectedTaskId = id; fillTaskForm(t); drawBars(); drawDependencies();
+            if(type==='handleL' || type==='handleR'){
+                dragState = {type:(type==='handleL'?'resizeL':'resizeR'), id, x0:world.x, startOrig:new Date(t.start), endOrig:new Date(t.end)};
+            }else if(type==='bar'){
+                dragState = {type:'move', id, x0:world.x, y0:world.y, startOrig:new Date(t.start), endOrig:new Date(t.end), bucketOrig:t.bucket};
+            }
+        }else{
+            state.selectedTaskId=null; drawBars(); drawDependencies();
+        }
+    }, {passive:false});
+
+    window.addEventListener('pointermove', e=>{
+        if(!dragState) return;
+        const world = screenToWorld(e);
+        const t = tasks.find(x=>x.id===dragState.id); if(!t) return;
+        const dx = world.x - dragState.x0;
+
+        if(dragState.type==='move'){
+            const ds = dx / state.pxPerDay;
+            const newStart = addDays(dragState.startOrig, ds);
+            const newEnd   = addDays(dragState.endOrig, ds);
+            t.start = snapDate(newStart, state.snapMode);
+            const durDays = Math.max(1, daysBetween(dragState.startOrig, dragState.endOrig));
+            t.end = addDays(t.start, durDays);
+            const lane = laneAtY(world.y);
+            if(lane) t.bucket = lane.bucketId;
+            layoutLanesAndRows(); computeContentWidth(); setCanvasSize(); clearGroups();
+            drawGrid(); drawBars(); drawDependencies(); drawLaneChips(); drawDateHeader();
+        }else{
+            if(dragState.type==='resizeL'){
+                let d = dateForX(xForDate(dragState.startOrig) + dx); d = snapDate(d, state.snapMode); if(d < t.end) t.start = d;
+            }else{
+                let d = dateForX(xForDate(dragState.endOrig) + dx); d = snapDate(d, state.snapMode); if(d > t.start) t.end = d;
+            }
+            layoutLanesAndRows(); computeContentWidth(); setCanvasSize(); clearGroups();
+            drawGrid(); drawBars(); drawDependencies(); drawLaneChips(); drawDateHeader();
+        }
+    }, {passive:false});
+
+    window.addEventListener('pointerup', ()=>{ dragState=null; }, {passive:true});
+
+    function xForDate(d){ return ((stripTime(d)-stripTime(state.timelineStart))/MS_PER_DAY)*state.pxPerDay; }
+    function dateForX(x){ return new Date(stripTime(state.timelineStart).getTime() + (x/state.pxPerDay)*MS_PER_DAY); }
+    function snapDate(d, mode){
+        if(mode==='none') return stripTime(d);
+        const dt = stripTime(d);
+        if(mode==='week'){
+            let day = dt.getUTCDay(); let offs = (day - weekStart + 7)%7; dt.setUTCDate(dt.getUTCDate()-offs); return dt;
+        }
+        return dt;
+    }
+
+    /* Pinch-to-zoom + lane chip pinning */
+    let activePointers = new Map();
+    let pinch = {active:false, d0:0, px0:state.pxPerDay};
+    renderer.domElement.addEventListener('pointerdown', e=>{
+        activePointers.set(e.pointerId, {x:e.clientX, y:e.clientY});
+        if(activePointers.size===2){
+            const [p1,p2] = [...activePointers.values()];
+            pinch.active = true; pinch.px0 = state.pxPerDay; pinch.d0 = Math.hypot(p1.x-p2.x, p1.y-p2.y);
+        }
+    }, {passive:true});
+    renderer.domElement.addEventListener('pointermove', e=>{
+        if(pinch.active && activePointers.has(e.pointerId)){
+            activePointers.set(e.pointerId, {x:e.clientX, y:e.clientY});
+            const vals = [...activePointers.values()];
+            if(vals.length===2){
+                const d = Math.hypot(vals[0].x-vals[1].x, vals[0].y-vals[1].y);
+                const scale = clamp(d / Math.max(10, pinch.d0), 0.5, 2.0);
+                state.pxPerDay = clamp(Math.round(pinch.px0 * scale), 20, 300);
+                $('#zoom').value = state.pxPerDay;
+                computeContentWidth(); setCanvasSize(); clearGroups();
+                drawDateHeader(); drawGrid(); drawBars(); drawDependencies(); drawLaneChips();
+            }
+        }
+    }, {passive:true});
+    renderer.domElement.addEventListener('pointerup', e=>{
+        activePointers.delete(e.pointerId);
+        if(activePointers.size<2) pinch.active=false;
+    }, {passive:true});
+    scrollArea.addEventListener('scroll', ()=>{ laneChips.style.left = scrollArea.scrollLeft + 'px'; }, {passive:true});
+
+    /* --------------------------- Popover ------------------------------------- */
+    const popover = $('#popover'), mask = $('#mask');
+    function openPopover(x,y){
+        popover.style.display='block'; mask.style.display='block';
+        const rect = popover.getBoundingClientRect();
+        popover.style.left = Math.max(8, Math.min(x-rect.width/2, window.innerWidth-rect.width-8)) + 'px';
+        popover.style.top = Math.max(8, Math.min(y+8, window.innerHeight-rect.height-8)) + 'px';
+        $('#optScale').value = cap(scaleMode);
+        $('#optWeekStart').value = String(weekStart);
+        $('#optTz').value = tzMode;
+        $('#optRange').value = 'Fit to Data';
+        $('#customRange').style.display='none';
+    }
+    function closePopover(){ popover.style.display='none'; mask.style.display='none'; }
+    $('#closePopover').onclick = closePopover; mask.onclick = closePopover;
+    $('#optScale').onchange = (e)=>{ const v=e.target.value.toLowerCase(); scaleMode=v; state.gridMode=v; drawDateHeader(); drawGrid(); };
+    $('#optWeekStart').onchange = (e)=>{ weekStart = +e.target.value; drawDateHeader(); drawGrid(); };
+    $('#optTz').onchange = (e)=>{ tzMode = e.target.value; drawDateHeader(); drawBars(); };
+    $('#optRange').onchange = (e)=>{
+        const v = e.target.value;
+        if(v==='Fit to Data'){ computeBounds(); computeContentWidth(); setCanvasSize(); clearGroups(); drawDateHeader(); drawGrid(); drawBars(); drawDependencies(); }
+        else if(v==='Jump to Today'){ scrollToDate(today); }
+        else { $('#customRange').style.display='block'; $('#optStart').value = fmtDate(state.timelineStart); $('#optEnd').value = fmtDate(state.timelineEnd); }
+    };
+    $('#applyRange').onclick = ()=>{
+        const s = new Date($('#optStart').value); const e = new Date($('#optEnd').value);
+        if(isValidDate(s) && isValidDate(e) && s<e){ state.timelineStart=stripTime(s); state.timelineEnd=stripTime(e); computeContentWidth(); setCanvasSize(); clearGroups(); drawDateHeader(); drawGrid(); drawBars(); drawDependencies(); }
+    };
+
+    /* --------------------------- Panel wiring -------------------------------- */
+    $('#zoom').addEventListener('input', e=>{ state.pxPerDay=+e.target.value; computeContentWidth(); setCanvasSize(); clearGroups(); drawDateHeader(); drawGrid(); drawBars(); drawDependencies(); });
+    $('#snap').addEventListener('change', e=>{ state.snapMode=e.target.value; });
+    $('#grid').addEventListener('change', e=>{ state.gridMode=e.target.value; drawDateHeader(); drawGrid(); });
+    $('#fit').addEventListener('click', ()=>{ computeBounds(); computeContentWidth(); setCanvasSize(); clearGroups(); drawDateHeader(); drawGrid(); drawBars(); drawDependencies(); });
+    $('#todayBtn').addEventListener('click', ()=> scrollToDate(today));
+    $('#toggleDeps').addEventListener('click', ()=>{ state.showDependencies=!state.showDependencies; drawDependencies(); });
+
+    $('#newTask').addEventListener('click', ()=> fillTaskForm({id:'', title:'', bucket:buckets[0]?.id, start:today, end:addDays(today,5), done:0, depends:[]}));
+    $('#saveTask').addEventListener('click', saveTaskFromForm);
+    $('#deleteTask').addEventListener('click', deleteSelectedTask);
+
+    $('#exportJson').addEventListener('click', ()=>{
+        taskJson.value = JSON.stringify(tasks.map(t=>({id:t.id,title:t.title,bucket:t.bucket,start:fmtDate(new Date(t.start)),end:fmtDate(new Date(t.end)),done:t.done,depends:Array.isArray(t.depends)?t.depends:[]})), null, 2);
+        bucketList.value = JSON.stringify(buckets, null, 2);
+    });
+    $('#importJson').addEventListener('click', ()=>{
+        try{
+            const newTasks = (JSON.parse(taskJson.value||'[]')||[]).map(safeHydrate).filter(Boolean);
+            const newBuckets = JSON.parse(bucketList.value||'[]');
+            if(Array.isArray(newBuckets) && newBuckets.length) buckets = newBuckets;
+            if(Array.isArray(newTasks) && newTasks.length) tasks = newTasks;
+            initBucketSelect(); fullLayout();
+        }catch(e){ alert('Invalid JSON: '+e.message); }
+    });
+    $('#addBucket').addEventListener('click', ()=>{
+        const name = prompt('Bucket name?'); if(!name) return;
+        const id = makeId('B'); buckets.push({id,name}); initBucketSelect(); fullLayout();
+    });
+    function safeHydrate(t){
+        const s=new Date(t.start), e=new Date(t.end);
+        if(!isValidDate(s)||!isValidDate(e)) return null;
+        if(e<=s) return null;
+        return { id: String(t.id||makeId('T')), title: t.title||'Untitled', bucket: t.bucket||buckets[0]?.id,
+            start: s, end: e, done: clamp(+t.done||0,0,100), depends: Array.isArray(t.depends)? t.depends : [] };
+    }
+
+    function initBucketSelect(){ t_bucket.innerHTML=''; for(const b of buckets){ const opt=document.createElement('option'); opt.value=b.id; opt.textContent=b.name; t_bucket.appendChild(opt); } }
+    initBucketSelect();
+    fillTaskForm(tasks[0]);
+
+    function fillTaskForm(t){
+        if(!t) return;
+        t_id.value=t.id||''; t_title.value=t.title||'';
+        t_bucket.value=t.bucket||buckets[0]?.id;
+        t_start.valueAsDate = stripTime(new Date(t.start||today));
+        t_end.valueAsDate = stripTime(new Date(t.end||addDays(today,5)));
+        t_done.value = t.done??0;
+        t_depends.value = (t.depends||[]).join(',');
+        state.selectedTaskId = t.id||null;
+    }
+    function saveTaskFromForm(){
+        const id = (t_id.value||makeId('T')).trim();
+        const idx = tasks.findIndex(x=>x.id===id);
+        const s=new Date(t_start.value), e=new Date(t_end.value);
+        if(!isValidDate(s)||!isValidDate(e) || e<=s){ alert('Invalid start/end'); return; }
+        const obj = { id, title:t_title.value||'Untitled', bucket:t_bucket.value,
+            start:s, end:e, done:clamp(+t_done.value,0,100),
+            depends:(t_depends.value||'').split(',').map(s=>s.trim()).filter(Boolean)};
+        if(idx>=0) tasks[idx]=obj; else tasks.push(obj);
+        state.selectedTaskId=id; fullLayout();
+    }
+    function deleteSelectedTask(){ if(!state.selectedTaskId) return; const idx = tasks.findIndex(t=>t.id===state.selectedTaskId); if(idx>=0){ tasks.splice(idx,1); state.selectedTaskId=null; fullLayout(); }}
+
+    /* --------------------------- Date helpers -------------------------------- */
+    function isoWeek(d){
+        const dt = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()));
+        const day = (dt.getUTCDay()+6)%7; dt.setUTCDate(dt.getUTCDate()-day+3);
+        const firstThursday = new Date(Date.UTC(dt.getUTCFullYear(),0,4));
+        const diff = (dt - firstThursday)/MS_PER_DAY; return 1 + Math.floor(diff/7);
+    }
+    function scrollToDate(d){ const x = xForDate(d); scrollArea.scrollLeft = Math.max(0, x - scrollArea.clientWidth*0.33); }
+
+    /* --------------------------- Master layout ------------------------------- */
+    function fullLayout(){
+        computeBounds();
+        layoutLanesAndRows();
+        computeContentWidth();
+        setCanvasSize();
+        clearGroups();
+        drawGrid();
+        drawBars();
+        drawDependencies();
+        drawDateHeader();
+        drawLaneChips();
+    }
+    window.addEventListener('resize', ()=> fullLayout(), {passive:true});
+    fullLayout();
+
+    /* --------------------------- Helpers ------------------------------------- */
+    function cap(s){ return s.charAt(0).toUpperCase()+s.slice(1); }
+</script>
+</body>
+</html>

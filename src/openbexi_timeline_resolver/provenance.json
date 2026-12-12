@@ -1,0 +1,23 @@
+{
+  "upstream_commit": "e88ac7681f3c74e14b5a7fb801be82b4963feb9d",
+  "files": {
+    "timeline_conflict_resolver.html": "ba1526bf6189150012acab420f73e36638a0e422d946a1e56c36f3010af458b8",
+    "css/timeline_conflict_resolver.css": "6c54033d48645d5ce705716819e1a5d0852d29364f2e4310995d31218c5259b2",
+    "json/timeline_conflict_resolver.json": "1ed192b4a68c64fe027d4c66aafa0e546fff03d5c18a9c267d2e3cb495bbf38a",
+    "openbexi_gantt.html": "a5fc52f71ab943e93f17cc374e6f5ea08ed08adb43d04aeac6b40cbdd107dce3",
+    "openbexi_gantt_proto.html": "18ace904fbc3e3ed9be433b142a57b2b2a8dc8520a0b7dbf1260d90839cf0e50",
+    "scenario/scenario.json": "7f61dfcfd7c76aa5abf994def6ef8b7cb5c09cca99c8698bf4b0ebcb8d839da5",
+    "LICENSE": "28fa6c47ef8c0935cdfaa955c02a2abf96a3a26005cba8b475126ef2d6efe47b"
+  },
+  "local_fixture": "scenario/scenario.json is from the local Git index.",
+  "three": {
+    "version": "0.146.0",
+    "url": "https://registry.npmjs.org/three/-/three-0.146.0.tgz",
+    "integrity": "sha512-1lvNfLezN6OJ9NaFAhfX4sm5e9YCzHtaRgZ1+B4C+Hv6TibRMsuBAM5/wVKzxjpYIlMymvgsHEFrrigEfXnb2A==",
+    "files": {
+      "three.min.js": "3a6602548c758cca4e2762d50e802a5400b4c663b6a638d76a9163598467ded4",
+      "DragControls.js": "d543ea13224e24b9202b542c3ff2927f3511cd23d71260b9da3ff554424eaf5e",
+      "three-LICENSE.txt": "fbf3943930dacbf56aabb8dc5d816440bd16aa6f4cc78ddbdf12106ee1807832"
+    }
+  }
+}

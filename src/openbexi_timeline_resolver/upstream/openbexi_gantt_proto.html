@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <title>Planner-like Timeline (Gantt) — Light Screenshot Style (v6)</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+    <script type="importmap">
+        {
+          "imports": {
+            "three": "https://unpkg.com/three@0.176.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.176.0/examples/jsm/"
+          }
+        }
+    </script>
+    <style>
+        :root {
+            /* Light palette to match screenshot */
+            --bg: #f5f7fb;
+            --surface: #ffffff;
+            --rail: #f0f3f8;
+            --border: #e2e6ef;
+            --grid: #e9edf4;
+            --grid-strong: #dbe2ee;
+            --weekend: #f6f8fc;
+            --text: #24324b;
+            --muted: #6a7a98;
+            --today: #eb5757;
+            --shadow: 0 1px 3px rgba(0, 0, 0, .06), 0 8px 24px rgba(0, 0, 0, .06);
+
+            /* Bar colors (families) */
+            --blue: #4ca6ff;
+            --blue-d1: #2f8ef2;
+            --blue-bd: #2b6cb0;
+
+            --red: #d35454;
+            --red-d1: #b33a3a;
+            --red-bd: #8e2d2d;
+
+            --green: #75c76b;
+            --green-d1: #52b24b;
+            --green-bd: #3a8d35;
+
+            --grey: #aeb7c7;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html, body {
+            height: 100%
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font: 14px/1.35 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            overflow: hidden
+        }
+
+        #app {
+            position: fixed;
+            inset: 0;
+            display: grid;
+            grid-template-columns:1fr 380px
+        }
+
+        #viewport {
+            position: relative;
+            background: var(--surface);
+            overflow: hidden;
+            border-right: 1px solid var(--border)
+        }
+
+        #topBar {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 14px;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border)
+        }
+
+        .legend {
+            display: flex;
+            gap: 14px;
+            color: var(--muted);
+            font-size: 12px
+        }
+
+        .legend .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%
+        }
+
+        .legend .task {
+            background: var(--blue)
+        }
+
+        .legend .dep {
+            background: #c9a227
+        }
+
+        .legend .today {
+            background: var(--today)
+        }
+
+        #todayLabel {
+            margin-left: auto;
+            color: var(--muted)
+        }
+
+        #scrollArea {
+            position: absolute;
+            top: 48px;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            overflow: auto;
+            -webkit-overflow-scrolling: touch
+        }
+
+        #content {
+            position: relative
+        }
+
+        #dateHeader {
+            position: sticky;
+            top: 0;
+            height: 32px;
+            background: linear-gradient(#fff, #fbfcfe);
+            border-bottom: 1px solid var(--border);
+            z-index: 25
+        }
+
+        .dateLabel {
+            position: absolute;
+            top: 6px;
+            font-size: 11px;
+            color: var(--muted);
+            padding: 2px 4px;
+            border-radius: 4px;
+            cursor: pointer;
+            user-select: none
+        }
+
+        .dateLabel:hover {
+            background: #eef3fb
+        }
+
+        #laneChips {
+            position: absolute;
+            top: 32px;
+            left: 0;
+            width: 220px;
+            z-index: 26;
+            pointer-events: none
+        }
+
+        .laneChip {
+            position: absolute;
+            left: 8px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0 10px 0 8px;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            box-shadow: var(--shadow);
+            pointer-events: auto
+        }
+
+        .laneStripe {
+            width: 3px;
+            height: 14px;
+            border-radius: 2px;
+            background: #8aa2c0
+        }
+
+        #glHost {
+            position: absolute;
+            left: 0;
+            z-index: 10
+        }
+
+        /* WebGL canvas behind */
+        canvas {
+            display: block
+        }
+
+        /* Right panel */
+        #panel {
+            background: var(--surface);
+            padding: 12px;
+            border-left: 1px solid var(--border);
+            overflow: auto
+        }
+
+        #panel h2 {
+            margin: .2rem 0 .6rem 0;
+            font-size: 15px
+        }
+
+        fieldset {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px;
+            margin: 0 0 10px 0;
+            background: #fff
+        }
+
+        legend {
+            padding: 0 6px;
+            color: var(--muted);
+            font-size: 12px
+        }
+
+        .row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            margin: 6px 0
+        }
+
+        .row label {
+            flex: 0 0 90px;
+            color: #50607c
+        }
+
+        .row input, .row select, .row textarea {
+            flex: 1;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 6px 8px;
+            color: var(--text)
+        }
+
+        .row input[type="range"] {
+            padding: 0
+        }
+
+        .row textarea {
+            min-height: 84px
+        }
+
+        button {
+            background: #f7f9fd;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 8px 10px;
+            cursor: pointer
+        }
+
+        button.primary {
+            background: #2f80ed;
+            color: #fff;
+            border-color: #2973d1
+        }
+
+        button.warn {
+            background: #fff0f0;
+            border-color: #ffd4d4;
+            color: #a33
+        }
+
+        .small {
+            color: var(--muted);
+            font-size: 12px
+        }
+
+        /* Bar labels rendered as CSS so we can style like screenshot */
+        .taskLabel {
+            position: absolute;
+            font-size: 12px;
+            color: #fff;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            pointer-events: none;
+            padding: 0 8px
+        }
+
+        .perc {
+            position: absolute;
+            right: 6px;
+            bottom: 3px;
+            font-size: 11px;
+            color: #fff;
+            opacity: .95
+        }
+
+        /* Milestone diamond */
+        .milestone {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            transform: rotate(45deg);
+            background: #fff;
+            border: 2px solid var(--blue);
+            box-shadow: var(--shadow)
+        }
+
+        /* Weekend shading */
+        .weekend {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            background: var(--weekend);
+            pointer-events: none
+        }
+    </style>
+</head>
+<body>
+<div id="app">
+    <div id="viewport">
+        <div id="topBar">
+            <div class="legend">
+                <span><span class="dot task"></span> Task</span>
+                <span><span class="dot dep"></span> Dependency</span>
+                <span><span class="dot today"></span> Today</span>
+            </div>
+            <div id="todayLabel"></div>
+        </div>
+        <div id="scrollArea">
+            <div id="content">
+                <div id="dateHeader"></div>
+                <div id="laneChips"></div>
+                <div id="glHost"></div>
+            </div>
+        </div>
+    </div>
+    <aside id="panel">
+        <h2>Planner Timeline</h2>
+        <div class="small">Drag to move; resize via handles; pinch to zoom; click date labels for scale/range.</div>
+        <fieldset>
+            <legend>View</legend>
+            <div class="row"><label>Zoom</label><input id="zoom" type="range" min="20" max="300" value="90"></div>
+            <div class="row"><label>Snap</label>
+                <select id="snap">
+                    <option value="day" selected>Day</option>
+                    <option value="week">Week</option>
+                    <option value="none">None</option>
+                </select>
+            </div>
+            <div class="row"><label>Grid</label>
+                <select id="grid">
+                    <option value="day" selected>Daily</option>
+                    <option value="week">Weekly</option>
+                    <option value="month">Monthly</option>
+                </select>
+            </div>
+            <div class="row" style="gap:8px;flex-wrap:wrap">
+                <button id="fit">Fit to Data</button>
+                <button id="todayBtn">Jump to Today</button>
+                <button id="toggleDeps">Toggle Dependencies</button>
+            </div>
+        </fieldset>
+        <fieldset>
+            <legend>Task</legend>
+            <div class="row"><label>Id</label><input id="t_id" placeholder="auto or custom"></div>
+            <div class="row"><label>Title</label><input id="t_title" placeholder="Task title"></div>
+            <div class="row"><label>Bucket</label><select id="t_bucket"></select></div>
+            <div class="row"><label>Start</label><input id="t_start" type="date"></div>
+            <div class="row"><label>End</label><input id="t_end" type="date"></div>
+            <div class="row"><label>% Done</label><input id="t_done" type="number" min="0" max="100" step="5" value="0">
+            </div>
+            <div class="row"><label>Depends</label><input id="t_depends" placeholder="comma ids e.g. T1,T2"></div>
+            <div class="row" style="gap:8px;flex-wrap:wrap">
+                <button id="saveTask" class="primary">Save / Update</button>
+                <button id="newTask">New</button>
+                <button id="deleteTask" class="warn">Delete</button>
+            </div>
+        </fieldset>
+        <fieldset>
+            <legend>Data</legend>
+            <div class="row" style="gap:8px;flex-wrap:wrap">
+                <button id="exportJson">Export JSON</button>
+                <button id="importJson">Import JSON</button>
+                <button id="addBucket">Add Bucket</button>
+            </div>
+            <div class="row"><label>Buckets</label><textarea id="bucketList" spellcheck="false"></textarea></div>
+            <div class="row"><label>Tasks</label><textarea id="taskJson" spellcheck="false"></textarea></div>
+        </fieldset>
+    </aside>
+</div>
+
+<!-- Date popover -->
+<div id="mask" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.25);z-index:99"></div>
+<div id="popover" role="dialog" aria-modal="true"
+     style="display:none;position:fixed;z-index:100;min-width:300px;background:#fff;border:1px solid var(--border);border-radius:10px;box-shadow:var(--shadow);padding:10px">
+    <h3 style="margin:0 0 8px 0;font-size:14px;color:#3a4a67">Timeline Options</h3>
+    <div class="row"><label style="flex:0 0 110px">Scale</label><select id="optScale">
+        <option>Day</option>
+        <option>Week</option>
+        <option>Month</option>
+    </select></div>
+    <div class="row"><label style="flex:0 0 110px">Range</label><select id="optRange">
+        <option>Fit to Data</option>
+        <option>Jump to Today</option>
+        <option>Custom…</option>
+    </select></div>
+    <div id="customRange" style="display:none">
+        <div class="row"><label style="flex:0 0 110px">Start</label><input id="optStart" type="date"></div>
+        <div class="row"><label style="flex:0 0 110px">End</label><input id="optEnd" type="date"></div>
+        <div class="row" style="justify-content:flex-end">
+            <button id="applyRange" class="primary">Apply</button>
+        </div>
+    </div>
+    <div class="row"><label style="flex:0 0 110px">Week starts</label><select id="optWeekStart">
+        <option value="0">Sunday</option>
+        <option value="1" selected>Monday</option>
+    </select></div>
+    <div class="row"><label style="flex:0 0 110px">Timezone</label><select id="optTz">
+        <option value="local" selected>Local</option>
+        <option value="utc">UTC</option>
+    </select></div>
+    <div class="row" style="justify-content:flex-end">
+        <button id="closePopover">Close</button>
+    </div>
+</div>
+
+<script type="module">
+    import * as THREE from 'three';
+    import {CSS2DRenderer} from 'three/addons/renderers/CSS2DRenderer.js';
+
+    /* ------------------- constants & state ------------------- */
+    const MS = 86400000;
+    const RULER_H = 32;
+    const LANE_TOP = 10, LANE_BOTTOM = 10, ROW_H = 20, ROW_GAP = 6;
+    const HANDLE_W = 8, HANDLE_H = 16;
+    let tzMode = 'local', weekStart = 1, scaleMode = 'day';
+    const today = strip(new Date());
+    document.querySelector('#todayLabel').textContent = 'Today: ' + fmt(today);
+
+    const state = {
+        pxPerDay: 90, gridMode: 'day', snapMode: 'day', selectedTaskId: null, showDependencies: true,
+        timelineStart: null, timelineEnd: null, contentW: 0, contentH: 0, laneMeta: []
+    };
+
+    /* ------------------- helpers ------------------- */
+    const $ = (q) => document.querySelector(q);
+
+    function strip(d) {
+        const z = new Date(d);
+        z.setUTCHours(0, 0, 0, 0);
+        return z;
+    }
+
+    function addDays(d, n) {
+        const z = strip(d);
+        z.setUTCDate(z.getUTCDate() + Math.round(n));
+        return z;
+    }
+
+    function fmt(d) {
+        return (tzMode === 'utc' ? new Date(d.getTime()) : new Date(d)).toISOString().slice(0, 10);
+    }
+
+    function isDate(d) {
+        return d instanceof Date && !isNaN(d.getTime());
+    }
+
+    function safeX(d) {
+        if (!isDate(d) || !isDate(state.timelineStart)) return null;
+        return ((strip(d) - strip(state.timelineStart)) / MS) * state.pxPerDay;
+    }
+
+    function clamp(v, a, b) {
+        return Math.max(a, Math.min(b, v));
+    }
+
+    function makeId(p) {
+        return p + Math.random().toString(36).slice(2, 7).toUpperCase();
+    }
+
+    /* ------------------- demo data ------------------- */
+    let buckets = [
+        {id: 'Contracts', name: 'Contracts', stripe: '#4ca6ff'},
+        {id: 'Design', name: 'Design', stripe: '#d35454'},
+        {id: 'Procurement', name: 'Procurement', stripe: '#75c76b'},
+    ];
+    let tasks = [
+        {
+            id: 'T1',
+            title: 'Dashad Wayne',
+            bucket: 'Contracts',
+            start: addDays(today, 0),
+            end: addDays(today, 14),
+            done: 100,
+            depends: []
+        },
+        {
+            id: 'T2',
+            title: 'Angie Strickland, Dashad Wayne',
+            bucket: 'Contracts',
+            start: addDays(today, 3),
+            end: addDays(today, 12),
+            done: 100,
+            depends: ['T1']
+        },
+        {
+            id: 'MS1',
+            title: '9/14/2021',
+            bucket: 'Contracts',
+            start: addDays(today, 18),
+            end: addDays(today, 18),
+            done: 0,
+            depends: []
+        },
+        {
+            id: 'T3',
+            title: 'Jennifer Ohdera',
+            bucket: 'Design',
+            start: addDays(today, 16),
+            end: addDays(today, 32),
+            done: 100,
+            depends: []
+        },
+        {
+            id: 'T4',
+            title: 'Jennifer Ohdera',
+            bucket: 'Design',
+            start: addDays(today, 19),
+            end: addDays(today, 24),
+            done: 100,
+            depends: []
+        },
+        {
+            id: 'T5',
+            title: 'Jennifer Ohdera',
+            bucket: 'Design',
+            start: addDays(today, 25),
+            end: addDays(today, 32),
+            done: 50,
+            depends: []
+        },
+        {
+            id: 'MS2',
+            title: '9/28/2021',
+            bucket: 'Design',
+            start: addDays(today, 30),
+            end: addDays(today, 30),
+            done: 0,
+            depends: []
+        },
+        {
+            id: 'T6',
+            title: 'Candance Reed',
+            bucket: 'Procurement',
+            start: addDays(today, 34),
+            end: addDays(today, 54),
+            done: 0,
+            depends: []
+        },
+        {
+            id: 'T7',
+            title: 'Candance Reed',
+            bucket: 'Procurement',
+            start: addDays(today, 36),
+            end: addDays(today, 44),
+            done: 0,
+            depends: []
+        },
+        {
+            id: 'T8',
+            title: 'Candance Reed',
+            bucket: 'Procurement',
+            start: addDays(today, 45),
+            end: addDays(today, 52),
+            done: 0,
+            depends: []
+        }
+    ];
+
+    /* ------------------- three.js scene ------------------- */
+    const glHost = $('#glHost');
+    const renderer = new THREE.WebGLRenderer({antialias: true});
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+    glHost.appendChild(renderer.domElement);
+    const labelRenderer = new CSS2DRenderer();
+    labelRenderer.domElement.style.position = 'absolute';
+    glHost.appendChild(labelRenderer.domElement);
+    const scene = new THREE.Scene();
+    const camera = new THREE.OrthographicCamera(0, 100, 100, 0, -1000, 1000);
+    camera.position.z = 10;
+    const gridGroup = new THREE.Group(), laneBg = new THREE.Group(), barsGroup = new THREE.Group(),
+        depsGroup = new THREE.Group(), todayGroup = new THREE.Group();
+    scene.add(gridGroup, laneBg, barsGroup, depsGroup, todayGroup);
+    const matGrid = new THREE.LineBasicMaterial({color: 0xdbe2ee, transparent: true, opacity: 0.8});
+    const matToday = new THREE.LineBasicMaterial({color: 0xeb5757, transparent: true, opacity: 0.9});
+    const matBar = new THREE.MeshBasicMaterial({color: 0x000000, transparent: true, opacity: 0}); // invisible (hit-test only)
+    const matHandle = new THREE.MeshBasicMaterial({color: 0x000000, transparent: true, opacity: 0}); // invisible
+
+    /* ------------------- layout ------------------- */
+    function validTasks() {
+        return tasks.filter(t => isDate(new Date(t.start)) && isDate(new Date(t.end)) && new Date(t.end) >= new Date(t.start));
+    }
+
+    function computeBounds() {
+        const ts = validTasks();
+        if (!ts.length) {
+            state.timelineStart = addDays(today, -14);
+            state.timelineEnd = addDays(today, 56);
+            return;
+        }
+        let min = Infinity, max = -Infinity;
+        for (const t of ts) {
+            const s = strip(new Date(t.start)).getTime();
+            const e = strip(new Date(t.end)).getTime();
+            min = Math.min(min, s);
+            max = Math.max(max, e);
+        }
+        state.timelineStart = new Date(min - 5 * MS);
+        state.timelineEnd = new Date(max + 10 * MS);
+    }
+
+    function packRows(items) {
+        const rows = [], rowOf = new Map();
+        for (const t of items) {
+            let placed = false;
+            for (let r = 0; r < rows.length; r++) {
+                if (strip(t.start) >= rows[r]) {
+                    rowOf.set(t.id, r);
+                    rows[r] = strip(t.end);
+                    placed = true;
+                    break;
+                }
+            }
+            if (!placed) {
+                rowOf.set(t.id, rows.length);
+                rows.push(strip(t.end));
+            }
+        }
+        return {rowOf, rows: rows.length};
+    }
+
+    function layout() {
+        state.laneMeta = [];
+        let y = 0;
+        for (const b of buckets) {
+            const items = validTasks().filter(t => t.bucket === b.id).map(t => ({
+                ...t,
+                start: new Date(t.start),
+                end: new Date(t.end)
+            })).sort((a, b) => strip(a.start) - strip(b.start));
+            const {rowOf, rows} = packRows(items);
+            for (const t of items) {
+                tasks.find(z => z.id === t.id)._row = rowOf.get(t.id) || 0;
+            }
+            const height = LANE_TOP + rows * ROW_H + (rows - 1) * ROW_GAP + LANE_BOTTOM;
+            state.laneMeta.push({bucketId: b.id, yTop: y, height, rows});
+            y += height;
+        }
+        state.contentH = y || 400;
+    }
+
+    function computeWidth() {
+        const totalDays = Math.max(1, Math.ceil((strip(state.timelineEnd) - strip(state.timelineStart)) / MS));
+        state.contentW = Math.max(1200, totalDays * state.pxPerDay);
+    }
+
+    /* ------------------- draw ------------------- */
+    function clearAll() {
+        gridGroup.clear();
+        laneBg.clear();
+        barsGroup.clear();
+        depsGroup.clear();
+        todayGroup.clear();
+        document.querySelectorAll('.taskLabel, .milestone, .weekend').forEach(e => e.remove());
+    }
+
+    function drawGrid() {
+        const H = state.contentH;
+        // Daily faint lines
+        const totalDays = Math.max(1, Math.ceil((strip(state.timelineEnd) - strip(state.timelineStart)) / MS));
+        for (let i = 0; i <= totalDays; i++) {
+            const d = addDays(state.timelineStart, i);
+            const x = safeX(d);
+            if (x === null) continue;
+            const ln = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(x, 0, 0), new THREE.Vector3(x, H, 0)]), matGrid);
+            gridGroup.add(ln);
+            // weekend shading
+            if (d.getUTCDay() === 0 || d.getUTCDay() === 6) {
+                const div = document.createElement('div');
+                div.className = 'weekend';
+                div.style.left = (x) + 'px';
+                div.style.width = (state.pxPerDay) + 'px';
+                div.style.top = '0px';
+                div.style.height = (H) + 'px';
+                glHost.appendChild(div);
+            }
+        }
+        // Lane alternating background
+        for (const [i, l] of state.laneMeta.entries()) {
+            const color = i % 2 ? '#fbfdff' : '#ffffff';
+            const bg = new THREE.Mesh(new THREE.PlaneGeometry(state.contentW, l.height - 1), new THREE.MeshBasicMaterial({color: new THREE.Color(color)}));
+            bg.position.set(state.contentW / 2, l.yTop + l.height / 2, -0.2);
+            laneBg.add(bg);
+        }
+        // Today line
+        const xt = safeX(today);
+        if (xt !== null) {
+            const ln = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(xt, 0, 0.1), new THREE.Vector3(xt, H, 0.1)]), matToday);
+            todayGroup.add(ln);
+        }
+    }
+
+    function barColors(bucketId) {
+        const b = buckets.find(x => x.id === bucketId);
+        if (b?.id === 'Design') return {bg: 'linear-gradient(#e87070,#d35252)', bd: 'var(--red-bd)'};
+        if (b?.id === 'Procurement') return {bg: 'linear-gradient(#84d07b,#69c265)', bd: 'var(--green-bd)'};
+        return {bg: 'linear-gradient(#65b8ff,#3e9cf2)', bd: 'var(--blue-bd)'};
+    }
+
+    const geomHandle = new THREE.PlaneGeometry(HANDLE_W, HANDLE_H);
+    const barLookup = new Map();
+
+    function drawBars() {
+        barLookup.clear();
+        for (const t of validTasks()) {
+            const lane = state.laneMeta.find(l => l.bucketId === t.bucket) || state.laneMeta[0];
+            if (!lane) continue;
+            const rowY = lane.yTop + LANE_TOP + (t._row || 0) * (ROW_H + ROW_GAP);
+            const s = new Date(t.start), e = new Date(t.end);
+            const x0 = safeX(s), x1 = safeX(e);
+            if (x0 === null || x1 === null) continue;
+            const w = Math.max(6, x1 - x0);
+            const y = rowY + ROW_H / 2;
+
+            const isMilestone = w < 2; // start==end
+            if (isMilestone) {
+                const m = document.createElement('div');
+                m.className = 'milestone';
+                m.style.left = (x0 - 5) + 'px';
+                m.style.top = (y - 5) + 'px';
+                glHost.appendChild(m);
+                continue;
+            }
+
+            // Invisible hit bar
+            const hit = new THREE.Mesh(new THREE.PlaneGeometry(w, ROW_H - 4), matBar);
+            hit.position.set(x0 + w / 2, y, 0);
+            hit.userData = {type: 'bar', id: t.id};
+            barsGroup.add(hit);
+            const left = new THREE.Mesh(geomHandle, matHandle);
+            left.position.set(x0, y, 0.02);
+            left.userData = {type: 'handleL', id: t.id};
+            barsGroup.add(left);
+            const right = new THREE.Mesh(geomHandle, matHandle);
+            right.position.set(x1, y, 0.02);
+            right.userData = {type: 'handleR', id: t.id};
+            barsGroup.add(right);
+
+            // Pretty CSS bar
+            const col = barColors(t.bucket);
+            const el = document.createElement('div');
+            el.className = 'taskLabel';
+            el.style.left = (x0) + 'px';
+            el.style.top = (y - ROW_H / 2 + 2) + 'px';
+            el.style.width = (w) + 'px';
+            el.style.height = (ROW_H - 4) + 'px';
+            el.style.borderRadius = '6px';
+            el.style.background = col.bg;
+            el.style.border = '1px solid ' + col.bd;
+            el.style.boxShadow = 'var(--shadow)';
+            el.textContent = t.title;
+            const perc = document.createElement('div');
+            perc.className = 'perc';
+            perc.textContent = (t.done ?? 0) + '%';
+            el.appendChild(perc);
+            glHost.appendChild(el);
+
+            barLookup.set(t.id, {hit, left, right, el, x0, x1, y});
+        }
+    }
+
+    function drawDeps() {
+        depsGroup.clear();
+        if (!state.showDependencies) return;
+        const mat = new THREE.LineBasicMaterial({color: 0xc9a227, transparent: true, opacity: .9});
+        for (const t of validTasks()) {
+            if (!t.depends || !t.depends.length) continue;
+            const to = barLookup.get(t.id);
+            if (!to) continue;
+            for (const pid of t.depends) {
+                const from = barLookup.get(pid);
+                if (!from) continue;
+                const p0 = new THREE.Vector3(from.x1 + 6, from.y, 0.04);
+                const midX = (from.x1 + to.x0) / 2;
+                const p1 = new THREE.Vector3(midX, from.y, 0.04);
+                const p2 = new THREE.Vector3(midX, to.y, 0.04);
+                const p3 = new THREE.Vector3(to.x0 - 6, to.y, 0.04);
+                const g = new THREE.BufferGeometry().setFromPoints([p0, p1, p2, p3]);
+                depsGroup.add(new THREE.Line(g, mat));
+                // small chevron
+                const head = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(p3.x - 6, p3.y - 3, 0.04), p3, new THREE.Vector3(p3.x - 6, p3.y + 3, 0.04)]);
+                depsGroup.add(new THREE.Line(head, mat));
+            }
+        }
+    }
+
+    function drawHeader() {
+        const head = $('#dateHeader');
+        head.innerHTML = '';
+        const totalDays = Math.max(1, Math.ceil((strip(state.timelineEnd) - strip(state.timelineStart)) / MS));
+        for (let i = 0; i <= totalDays; i++) {
+            const d = addDays(state.timelineStart, i);
+            const x = safeX(d);
+            if (x === null) continue;
+            const lbl = document.createElement('div');
+            lbl.className = 'dateLabel';
+            lbl.style.left = (x + 3) + 'px';
+            const dow = 'SMTWTFS'[d.getUTCDay()]; // small header letter
+            lbl.textContent = `${dow}  ${fmt(d).slice(5)}`;
+            lbl.onclick = (ev) => openPopover(ev.clientX, ev.clientY);
+            head.appendChild(lbl);
+        }
+    }
+
+    function drawLaneChips() {
+        const host = $('#laneChips');
+        host.innerHTML = '';
+        for (const l of state.laneMeta) {
+            const b = buckets.find(x => x.id === l.bucketId);
+            const chip = document.createElement('div');
+            chip.className = 'laneChip';
+            chip.style.top = (RULER_H + l.yTop + 4) + 'px';
+            chip.innerHTML = `<span class="laneStripe" style="background:${b?.stripe || '#8aa2c0'}"></span>${b?.name || l.bucketId}`;
+            host.appendChild(chip);
+        }
+    }
+
+    function setSize() {
+        glHost.style.top = RULER_H + 'px';
+        glHost.style.width = state.contentW + 'px';
+        glHost.style.height = state.contentH + 'px';
+        renderer.setSize(state.contentW, state.contentH);
+        labelRenderer.setSize(state.contentW, state.contentH);
+        camera.left = 0;
+        camera.right = state.contentW;
+        camera.top = state.contentH;
+        camera.bottom = 0;
+        camera.updateProjectionMatrix();
+        const content = $('#content');
+        content.style.width = state.contentW + 'px';
+        content.style.height = (RULER_H + state.contentH) + 'px';
+    }
+
+    function fullLayout() {
+        computeBounds();
+        layout();
+        computeWidth();
+        setSize();
+        clearAll();
+        drawGrid();
+        drawBars();
+        drawDeps();
+        drawHeader();
+        drawLaneChips();
+    }
+
+    function render() {
+        renderer.render(scene, camera);
+        requestAnimationFrame(render);
+    }
+
+    render();
+    window.addEventListener('resize', fullLayout, {passive: true});
+
+    /* ------------------- interactions (drag/resize/pinch) ------------------- */
+    const ray = new THREE.Raycaster(), pt = new THREE.Vector2();
+    let drag = null;
+
+    function pick(e) {
+        const rect = renderer.domElement.getBoundingClientRect();
+        pt.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        pt.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+        ray.setFromCamera(pt, camera);
+        return ray.intersectObjects([barsGroup], true)[0]?.object || null;
+    }
+
+    function screen(e) {
+        const r = renderer.domElement.getBoundingClientRect();
+        return {x: e.clientX - r.left, y: e.clientY - r.top};
+    }
+
+    function laneAtY(y) {
+        return state.laneMeta.find(l => y >= l.yTop && y <= l.yTop + l.height);
+    }
+
+    function xForDate(d) {
+        return ((strip(d) - strip(state.timelineStart)) / MS) * state.pxPerDay;
+    }
+
+    function dateForX(x) {
+        return new Date(strip(state.timelineStart).getTime() + (x / state.pxPerDay) * MS);
+    }
+
+    function snapDate(d, mode) {
+        if (mode === 'none') return strip(d);
+        const dt = strip(d);
+        if (mode === 'week') {
+            let day = dt.getUTCDay();
+            let off = (day - weekStart + 7) % 7;
+            dt.setUTCDate(dt.getUTCDate() - off);
+        }
+        return dt;
+    }
+
+    renderer.domElement.addEventListener('pointerdown', e => {
+        renderer.domElement.setPointerCapture(e.pointerId);
+        const obj = pick(e);
+        const s = screen(e);
+        if (obj) {
+            const {type, id} = obj.userData || {};
+            const t = tasks.find(x => x.id === id);
+            if (!t) return;
+            state.selectedTaskId = id;
+            if (type === 'bar') drag = {
+                k: 'move',
+                id,
+                x0: s.x,
+                y0: s.y,
+                start: new Date(t.start),
+                end: new Date(t.end),
+                bucket: t.bucket
+            };
+            if (type === 'handleL') drag = {k: 'resizeL', id, x0: s.x, start: new Date(t.start)};
+            if (type === 'handleR') drag = {k: 'resizeR', id, x0: s.x, end: new Date(t.end)};
+        } else {
+            state.selectedTaskId = null;
+        }
+    });
+    window.addEventListener('pointermove', e => {
+        if (!drag) return;
+        const s = screen(e);
+        const t = tasks.find(x => x.id === drag.id);
+        if (!t) return;
+        const dx = s.x - drag.x0;
+        if (drag.k === 'move') {
+            const ds = dx / state.pxPerDay;
+            t.start = snapDate(addDays(drag.start, ds), state.snapMode);
+            const dur = Math.max(0, Math.round((strip(drag.end) - strip(drag.start)) / MS));
+            t.end = addDays(t.start, dur);
+            const lane = laneAtY(s.y);
+            if (lane) t.bucket = lane.bucketId;
+        } else if (drag.k === 'resizeL') {
+            let d = dateForX(xForDate(drag.start) + dx);
+            d = snapDate(d, state.snapMode);
+            if (d <= new Date(t.end)) t.start = d;
+        } else {
+            let d = dateForX(xForDate(new Date(t.end)) + dx);
+            d = snapDate(d, state.snapMode);
+            if (d >= new Date(t.start)) t.end = d;
+        }
+        layout();
+        computeWidth();
+        setSize();
+        clearAll();
+        drawGrid();
+        drawBars();
+        drawDeps();
+        drawHeader();
+        drawLaneChips();
+    }, {passive: false});
+    window.addEventListener('pointerup', () => {
+        drag = null;
+    }, {passive: true});
+
+    // pinch zoom
+    let pointers = new Map();
+    let pinch = {active: false, d0: 0, px0: state.pxPerDay};
+    renderer.domElement.addEventListener('pointerdown', e => {
+        pointers.set(e.pointerId, {x: e.clientX, y: e.clientY});
+        if (pointers.size === 2) {
+            const [a, b] = [...pointers.values()];
+            pinch = {active: true, d0: Math.hypot(a.x - b.x, a.y - b.y), px0: state.pxPerDay};
+        }
+    }, {passive: true});
+    renderer.domElement.addEventListener('pointermove', e => {
+        if (!pointers.has(e.pointerId)) return;
+        pointers.set(e.pointerId, {x: e.clientX, y: e.clientY});
+        if (pinch.active && pointers.size === 2) {
+            const [a, b] = [...pointers.values()];
+            const d = Math.hypot(a.x - b.x, a.y - b.y);
+            const scale = clamp(d / Math.max(10, pinch.d0), 0.5, 2);
+            state.pxPerDay = clamp(Math.round(pinch.px0 * scale), 20, 300);
+            $('#zoom').value = state.pxPerDay;
+            computeWidth();
+            setSize();
+            clearAll();
+            drawGrid();
+            drawBars();
+            drawDeps();
+            drawHeader();
+            drawLaneChips();
+        }
+    }, {passive: true});
+    renderer.domElement.addEventListener('pointerup', e => {
+        pointers.delete(e.pointerId);
+        if (pointers.size < 2) pinch.active = false;
+    }, {passive: true});
+    $('#scrollArea').addEventListener('scroll', () => {
+        document.querySelector('#laneChips').style.left = $('#scrollArea').scrollLeft + 'px';
+    }, {passive: true});
+
+    /* ------------------- header popover ------------------- */
+    const pop = $('#popover'), mask = $('#mask');
+
+    function openPopover(x, y) {
+        pop.style.display = 'block';
+        mask.style.display = 'block';
+        const r = pop.getBoundingClientRect();
+        pop.style.left = Math.max(8, Math.min(x - r.width / 2, innerWidth - r.width - 8)) + 'px';
+        pop.style.top = Math.max(8, Math.min(y + 8, innerHeight - r.height - 8)) + 'px';
+        $('#optScale').value = cap(scaleMode);
+        $('#optWeekStart').value = String(weekStart);
+        $('#optTz').value = tzMode;
+        $('#optRange').value = 'Fit to Data';
+        $('#customRange').style.display = 'none';
+    }
+
+    function closePopover() {
+        pop.style.display = 'none';
+        mask.style.display = 'none';
+    }
+
+    $('#closePopover').onclick = closePopover;
+    mask.onclick = closePopover;
+    $('#optScale').onchange = e => {
+        const v = e.target.value.toLowerCase();
+        scaleMode = v;
+        state.gridMode = v;
+        drawHeader();
+        clearAll();
+        drawGrid();
+        drawBars();
+        drawDeps();
+    };
+    $('#optWeekStart').onchange = e => {
+        weekStart = +e.target.value;
+        drawHeader();
+    };
+    $('#optTz').onchange = e => {
+        tzMode = e.target.value;
+        drawHeader();
+        drawBars();
+    };
+    $('#optRange').onchange = e => {
+        const v = e.target.value;
+        if (v === 'Fit to Data') {
+            fullLayout();
+        } else if (v === 'Jump to Today') {
+            const x = safeX(today);
+            $('#scrollArea').scrollLeft = Math.max(0, x - ($('#scrollArea').clientWidth * 0.33));
+        } else {
+            $('#customRange').style.display = 'block';
+            $('#optStart').value = fmt(state.timelineStart);
+            $('#optEnd').value = fmt(state.timelineEnd);
+        }
+    };
+    $('#applyRange').onclick = () => {
+        const s = new Date($('#optStart').value), e = new Date($('#optEnd').value);
+        if (isDate(s) && isDate(e) && s < e) {
+            state.timelineStart = strip(s);
+            state.timelineEnd = strip(e);
+            computeWidth();
+            setSize();
+            clearAll();
+            drawGrid();
+            drawBars();
+            drawDeps();
+            drawHeader();
+        }
+    };
+
+    /* ------------------- panel controls ------------------- */
+    $('#zoom').oninput = e => {
+        state.pxPerDay = +e.target.value;
+        computeWidth();
+        setSize();
+        clearAll();
+        drawGrid();
+        drawBars();
+        drawDeps();
+        drawHeader();
+    };
+    $('#snap').onchange = e => state.snapMode = e.target.value;
+    $('#grid').onchange = e => {
+        state.gridMode = e.target.value;
+        drawHeader();
+        clearAll();
+        drawGrid();
+        drawBars();
+        drawDeps();
+    };
+    $('#fit').onclick = () => fullLayout();
+    $('#todayBtn').onclick = () => {
+        const x = safeX(today);
+        $('#scrollArea').scrollLeft = Math.max(0, x - ($('#scrollArea').clientWidth * 0.33));
+    };
+    $('#toggleDeps').onclick = () => {
+        state.showDependencies = !state.showDependencies;
+        drawDeps();
+    };
+
+    const t_id = $('#t_id'), t_title = $('#t_title'), t_bucket = $('#t_bucket'), t_start = $('#t_start'),
+        t_end = $('#t_end'), t_done = $('#t_done'), t_depends = $('#t_depends');
+
+    function initBucketSelect() {
+        t_bucket.innerHTML = '';
+        for (const b of buckets) {
+            const o = document.createElement('option');
+            o.value = b.id;
+            o.textContent = b.name;
+            t_bucket.appendChild(o);
+        }
+    }
+
+    initBucketSelect();
+    $('#newTask').onclick = () => {
+        t_id.value = '';
+        t_title.value = '';
+        t_bucket.value = buckets[0]?.id;
+        t_start.value = fmt(today);
+        t_end.value = fmt(addDays(today, 5));
+        t_done.value = 0;
+        t_depends.value = '';
+    };
+    $('#saveTask').onclick = () => {
+        const id = (t_id.value || makeId('T')).trim();
+        const idx = tasks.findIndex(x => x.id === id);
+        const s = new Date(t_start.value), e = new Date(t_end.value);
+        if (!isDate(s) || !isDate(e) || e < s) {
+            alert('Invalid start/end');
+            return;
+        }
+        const obj = {
+            id,
+            title: t_title.value || 'Untitled',
+            bucket: t_bucket.value,
+            start: s,
+            end: e,
+            done: clamp(+t_done.value, 0, 100),
+            depends: (t_depends.value || '').split(',').map(x => x.trim()).filter(Boolean)
+        };
+        if (idx >= 0) tasks[idx] = obj; else tasks.push(obj);
+        fullLayout();
+    };
+    $('#deleteTask').onclick = () => {
+        const id = (t_id.value || '').trim();
+        const i = tasks.findIndex(t => t.id === id);
+        if (i >= 0) {
+            tasks.splice(i, 1);
+            fullLayout();
+        }
+    };
+    $('#exportJson').onclick = () => {
+        $('#taskJson').value = JSON.stringify(tasks.map(t => ({
+            ...t,
+            start: fmt(new Date(t.start)),
+            end: fmt(new Date(t.end))
+        })), null, 2);
+        $('#bucketList').value = JSON.stringify(buckets, null, 2);
+    };
+    $('#importJson').onclick = () => {
+        try {
+            const nb = JSON.parse($('#bucketList').value || '[]');
+            if (Array.isArray(nb) && nb.length) buckets = nb;
+            const nt = JSON.parse($('#taskJson').value || '[]');
+            if (Array.isArray(nt) && nt.length) {
+                tasks = nt.map(t => ({
+                    id: String(t.id),
+                    title: String(t.title || 'Untitled'),
+                    bucket: String(t.bucket || buckets[0]?.id),
+                    start: new Date(t.start),
+                    end: new Date(t.end),
+                    done: clamp(+t.done || 0, 0, 100),
+                    depends: Array.isArray(t.depends) ? t.depends : []
+                })).filter(t => isDate(t.start) && isDate(t.end) && t.end >= t.start);
+            }
+            initBucketSelect();
+            fullLayout();
+        } catch (err) {
+            alert('Invalid JSON: ' + err.message);
+        }
+    };
+    $('#addBucket').onclick = () => {
+        const name = prompt('Bucket name?');
+        if (!name) return;
+        const id = makeId('B');
+        buckets.push({id, name, stripe: '#8aa2c0'});
+        initBucketSelect();
+        fullLayout();
+    };
+
+    /* ------------------- header builder ------------------- */
+    function headerBuild() {
+        const head = $('#dateHeader');
+        head.innerHTML = '';
+        const totalDays = Math.max(1, Math.ceil((strip(state.timelineEnd) - strip(state.timelineStart)) / MS));
+        for (let i = 0; i <= totalDays; i++) {
+            const d = addDays(state.timelineStart, i);
+            const x = safeX(d);
+            if (x === null) continue;
+            const lbl = document.createElement('div');
+            lbl.className = 'dateLabel';
+            lbl.style.left = (x + 3) + 'px';
+            const dow = 'SMTWTFS'[d.getUTCDay()];
+            lbl.textContent = `${dow}  ${fmt(d).slice(5)}`;
+            lbl.onclick = (ev) => openPopover(ev.clientX, ev.clientY);
+            head.appendChild(lbl);
+        }
+    }
+
+    fullLayout();
+
+    function cap(s) {
+        return s.charAt(0).toUpperCase() + s.slice(1);
+    }
+</script>
+</body>
+</html>
