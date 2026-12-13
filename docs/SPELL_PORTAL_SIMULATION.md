@@ -6,7 +6,7 @@ To explore without Docker, open the [browser demo](LIVE_DEMO.md). The [language 
 
 ## Launch
 
-Use Docker Desktop with Linux containers, Python 3.13 and the two exact local image IDs listed in [portal_compose.py](../scripts/portal_compose.py). Compose uses `pull_policy=never`. A machine missing either image needs the matching artifacts from the approved build inventory. The source directories are mounted read-only from this checkout. The installed service image supplies the SPELL server, GENERIC DSS and Git. Use a clean project name and port for tests. Keep the companion `openbexi_spell_plugin` checkout next to `openbexi_ide`. On `up`, [the driver builder](../scripts/portal_driver.py) verifies and mounts its integrated GENERIC driver and packet codecs. The simulation uses private worker storage for dictionary and memory report files.
+Use Docker Desktop with Linux containers, Python 3.13 and the two exact local image IDs listed in [portal_compose.py](../scripts/portal_compose.py). Compose uses `pull_policy=never`. Use the [installation guide](INSTALL.md) to download the portal ZIP and load the Docker archive with both runtime images. The source directories are mounted read-only from this checkout. The installed service image supplies the SPELL server, GENERIC DSS and Git. Use a clean project name and port for tests. Keep the companion `openbexi_spell_plugin` checkout next to `openbexi_ide`. On `up`, [the driver builder](../scripts/portal_driver.py) verifies and mounts its integrated GENERIC driver and packet codecs. The simulation uses private worker storage for dictionary and memory report files.
 
 ```powershell
 cd C:\projects\openbexi_ide

@@ -1,5 +1,11 @@
 # OpenBEXI IDE
 
+**[LATEST RELEASE · v1.2.2-rc.2](https://github.com/arcazj/openbexi_ide/releases/tag/v1.2.2-rc.2)** · **[RELEASE NOTES](docs/RELEASE_NOTES.md)** · **[INSTALLATION GUIDE](docs/INSTALL.md)** · **[LIVE DEMO](https://arcazj.github.io/openbexi_ide/)**
+
+**DOWNLOAD APPLICATION** · [Windows x64](https://github.com/arcazj/openbexi_ide/releases/download/v1.2.2-rc.2/OpenBEXI-IDE-1.2.2-rc.2-windows-x64.zip) · [Linux x86-64](https://github.com/arcazj/openbexi_ide/releases/download/v1.2.2-rc.2/OpenBEXI-IDE-1.2.2-rc.2-linux-x86_64.zip) · [SHA-256](https://github.com/arcazj/openbexi_ide/releases/download/v1.2.2-rc.2/SHA256SUMS.txt)
+
+For native SPELL simulation, download both the [portal and Compose launcher](https://github.com/arcazj/openbexi_spell_plugin/releases/download/v0.8.0-rc.3/OpenBEXI-SPELL-Portal-0.8.0-rc.3.zip) and the [Docker images](https://github.com/arcazj/openbexi_spell_plugin/releases/download/v0.8.0-rc.3/OpenBEXI-SPELL-Docker-0.8.0-rc.3-linux-amd64.tar.gz). **Prerelease for local simulation.** Production qualification remains open.
+
 [![LAUNCH LIVE DEMO](docs/screenshots/spell-portal/launch-demo.svg)](https://arcazj.github.io/openbexi_ide/)
 
 **[Open the SPELL portal](https://arcazj.github.io/openbexi_ide/)** · [Demo guide](docs/LIVE_DEMO.md) · [Download the offline ZIP](https://arcazj.github.io/openbexi_ide/OpenBEXI-SPELL-demo.zip) · [SHA-256](https://arcazj.github.io/openbexi_ide/SHA256SUMS.txt)
