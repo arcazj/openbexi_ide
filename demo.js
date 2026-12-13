@@ -85,11 +85,20 @@ function replaySample() {
     const done = tick === 22;
     const phase = done ? "PROMPT" : playing ? "RUNNING" : "PAUSED";
     const traces = checks.filter((x) => x[4] <= tick).map(([channel, comparison, expected, unit, first, last, value]) => {
-      const samples = Array.from({length: Math.min(tick, last) - first + 1}, (_, j) => ({
-        at: run.start + (j + first) * 1000, value: value(first + j), quality: "Demo",
-      }));
+      const samples = Array.from({length: Math.min(tick, last) - first + 1}, (_, j) => {
+        const second = first + j;
+        const fraction = Math.min(second / 18, 1);
+        return {
+          at: run.start + second * 1000, value: value(second), quality: "Demo",
+          phase: second < 18 ? "SLEWING" : second < 20 ? "SETTLING" : "LOCKED",
+          progress: Math.round(100 * fraction), angle: Math.round(350 * fraction) / 10, target: 35,
+        };
+      });
+      const stable = comparison === "==" ? 3 : comparison === "<=" ? 2 : 1;
+      const consecutive = Math.max(0, Math.min(stable, tick - last + stable));
       return {channel, line: lineOf(channel), comparison, expected, unit, samples,
-        count: samples.length, started: samples[0].at, status: tick < last ? "Waiting" : "Matched"};
+        stable, consecutive, count: samples.length, started: samples[0].at,
+        status: tick < last ? "Waiting" : "Matched"};
     });
     set("info", facts({...run, phase, alert: null, reason: "Sample replay"}, false));
     set("status", `<h2>${phase} · Sample replay · ${tick} s</h2>`);
