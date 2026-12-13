@@ -11,10 +11,11 @@ and all five completed gates. The published rc4 prerelease remains available.
 
 ## Downloads
 
-- [Windows x64 offline ZIP](https://github.com/arcazj/openbexi_ide/releases/download/1.0/OpenBEXI-IDE-1.0.0-windows-x64.zip): extract and run `Install.cmd`; includes CPython and desktop dependencies.
-- [Linux amd64 Docker image tar.gz](https://github.com/arcazj/openbexi_ide/releases/download/1.0/openbexi-ide-1.0.0-linux-amd64.tar.gz): load the exact tested image with Docker.
-- [SHA-256 checksums](https://github.com/arcazj/openbexi_ide/releases/download/1.0/SHA256SUMS.txt).
-- [All release assets](https://github.com/arcazj/openbexi_ide/releases/tag/1.0), including the Python wheel and qualification records.
+Use the [archive download instructions](RELEASE_TAGS.md#download-an-archived-file) with the [1.0 release record](https://api.github.com/repos/arcazj/openbexi_ide/releases/414398033). The record includes the Python wheel, qualification evidence and these files.
+
+- `OpenBEXI-IDE-1.0.0-windows-x64.zip` includes CPython and desktop dependencies. Extract the ZIP and run `Install.cmd`.
+- `openbexi-ide-1.0.0-linux-amd64.tar.gz` contains the tested Docker image for Linux amd64.
+- `SHA256SUMS.txt` contains the published checksums.
 
 ## Verification
 
