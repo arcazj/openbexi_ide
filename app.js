@@ -451,12 +451,17 @@ function theme(choice = appearance().theme || (!signed && getLocal("theme.")) ||
 }
 function header() {
   document.title = titles[page] + (page ? " · SPELL portal" : "");
+  const account = publicDemo
+    ? `<a class="button" href="${href()}">All workspaces</a>`
+    : signed
+      ? btn("logout", data.user.id + " · Sign out")
+      : link("", "", "Sign in");
   set(
     "top",
     `<div class="row"><a class="brand" href="${href()}"><i class="orbit"></i> ${page ? "SPELL portal" : "SPELL"}</a><span id="connection">● ${connection}</span></div>
  ${page ? `<strong>${titles[page]}</strong>` : ""}
  <div class="row push"><span id="utc"></span><span class="badge">${env()}</span><span id="themes"></span>
- ${page ? (publicDemo ? `<a class="button" href="./">All workspaces</a>` : signed ? btn("logout", data.user.id + " · Sign out") : link("", "", "Sign in")) : ""}</div>`,
+ ${page ? account : ""}</div>`,
   );
   set(
     "banner",
@@ -503,9 +508,9 @@ function mount() {
   $("modal").replaceChildren();
   header();
   const area = pages[page];
-  if (publicDemo && !Object.hasOwn(pages, page)) pages[""].mount();
-  else if (!page && !publicDemo) portal();
-  else area?.mount();
+  if (publicDemo && !Object.hasOwn(pages, page)) return pages[""].mount();
+  if (!page && !publicDemo) return portal();
+  area?.mount();
 }
 async function synchronize() {
   if (fileMode) return;
