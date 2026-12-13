@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-spell-demo>
+  <head>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href="data:," />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SPELL portal</title>
+    <link rel="stylesheet" href="app.css" />
+    <script defer src="catalog.js"></script>
+    <script defer src="app.js"></script>
+    <script defer src="timeline.js"></script>
+    <script defer src="spell-parser.js"></script>
+    <script defer src="editor.js"></script>
+    <script defer src="workspaces.js"></script>
+    <script defer src="support.js"></script>
+    <link rel="stylesheet" href="demo.css" />
+    <script defer src="demo.js"></script>
+  </head>
+  <body>
+    <header id="top"></header>
+    <div id="banner"></div>
+    <main id="main">
+      <h1>SPELL portal</h1>
+      Connecting…
+    </main>
+    <dialog id="modal" aria-labelledby="question"></dialog>
+    <output id="toast" role="status" hidden></output>
+  </body>
+</html>
