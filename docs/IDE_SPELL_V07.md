@@ -57,7 +57,7 @@ authorities. Restore requires a hash-bound operator receipt, a new directory,
 verified worker shutdown and independent external-effect evidence. It preserves
 uncertain intents, holds nonterminal work, advances the epoch, revokes historical
 Execution approvals and never replays a procedure. Read the exact commands and
-limits in the [SPELL v0.7 recovery guide](https://github.com/arcazj/openbexi_spell_plugin/blob/v0.7/docs/V07_INSTALLATION.md).
+limits in the [SPELL v0.7 recovery guide](https://github.com/arcazj/openbexi_spell_plugin/blob/109a47af47951e2fa54b60cb408a543b117f7f15/docs/V07_INSTALLATION.md).
 
 The Docker desktop runs the Development procedure workspace. Durable shared
 Development, read-only Monitoring and approved Execution use the separately

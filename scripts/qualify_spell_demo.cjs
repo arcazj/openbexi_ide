@@ -1,88 +1,140 @@
 // node scripts/qualify_spell_demo.cjs https://arcazj.github.io/openbexi_ide/ chrome
+// A file:///.../index.html URL exercises an extracted demo ZIP.
 const assert = require("node:assert/strict");
 const { chromium } = require("playwright");
 const [base, channel = "chrome"] = process.argv.slice(2);
-const root = new URL(base);
-assert(root.pathname.endsWith("/"));
-const names = ["timeline", "development", "dss", "executor", "monitor", "admin"];
+const root = new URL(".", base);
+const action = id => '[data-act="' + id + '"]';
 
 async function main() {
   const browser = await chromium.launch({ channel });
   try {
-    const p = await browser.newPage({ viewport: { width: 1380, height: 900 } });
-    p.setDefaultTimeout(9000);
+    const context = await browser.newContext({ viewport: { width: 1440, height: 920 } });
+    context.setDefaultTimeout(12000);
     const faults = [];
-    p.on("request", (req) => {
-      if (req.method() !== "GET" || !req.url().startsWith(base) || /\/api\//.test(req.url()))
+    context.on("request", req => {
+      if (req.method() !== "GET" || !req.url().startsWith(root.href) ||
+          !["document", "script", "stylesheet"].includes(req.resourceType())) {
         faults.push(req.method() + " " + req.url());
-    });
-    p.on("websocket", () => faults.push("Unexpected socket"));
-    p.on("pageerror", (err) => faults.push(err.message));
-    p.on("console", (msg) => { if (msg.type() === "error") faults.push(msg.text()); });
-    const open = async (url) => {
-      const response = await p.goto(url, { waitUntil: "load", timeout: 30000 });
-      assert.equal(response.status(), 200, url);
-      assert.match(await p.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute("content"), /connect-src 'none'/);
-      assert.equal(await p.locator('input[type="password"]').count(), 0);
-      assert(await p.locator("#main").innerText().then((s) => s.trim().length > 40));
-    };
-    await open(base);
-    const urls = await p.locator(".demo-grid a").evaluateAll((links) => links.map((a) => a.href));
-    assert.deepEqual(urls, names.map((name) => base + "?page=" + name));
-    const button = (name) => p.getByRole("button", { name, exact: true });
-    for (const url of urls) {
-      await open(url);
-      const name = new URL(url).searchParams.get("page");
-      assert.equal(await p.locator("#top a.brand").count(), 1);
-      switch (name) {
-        case "timeline":
-          await button("Find next activity").click();
-          await p.locator('[data-act="tableView"]').first().click();
-          assert.match(await p.locator("#main").innerText(), /SAT-A/);
-          break;
-        case "development":
-          assert((await p.locator('[data-act="loadRevision"]').count()) >= 51);
-          await p.locator('[data-act="loadRevision"]').filter({ hasText: "maneuver_checkout" }).first().click();
-          assert(await button("Test").isDisabled());
-          break;
-        case "executor":
-          await button("Step one second").click();
-          assert.match(await p.locator("#status").innerText(), /6 s/);
-          await p.locator(".tlm-pin.acquiring").first().click();
-          assert.match(await p.locator("#trace").innerText(), /PROGRESS/);
-          assert.doesNotMatch(await p.locator("#trace").innerText(), /undefined|NaN/);
-          assert.equal(await p.locator("#trace progress").getAttribute("value"), "33");
-          await button("Run example").click();
-          await button("Pause example").click();
-          await button("Reset").click();
-          break;
-        case "monitor":
-          assert.equal(await p.locator("#controls button").count(), 0);
-          await p.waitForFunction((s) => document.querySelector("#status").textContent !== s,
-            await p.locator("#status").textContent());
-          break;
-        case "dss":
-          await p.waitForFunction((s) => document.querySelector("#tm").textContent !== s,
-            await p.locator("#tm").textContent());
-          await p.locator('[data-act="receipt"]').first().click();
-          assert.match(await p.locator("#receipt").innerText(), /Illustrative receipt/);
-          break;
-        case "admin":
-          await button("Roles").click();
-          await p.locator("#sec-satellite").click();
-          await p.locator("#sec-timeline").click();
-          assert(await p.locator('[data-act="adminSave"]').isDisabled());
-          break;
       }
-      console.log(channel, name, "OK");
+    });
+    context.on("page", p => {
+      p.on("websocket", () => faults.push("Unexpected socket"));
+      p.on("pageerror", err => faults.push(err.message));
+      p.on("console", msg => { if (msg.type() === "error") faults.push(msg.text()); });
+    });
+
+    const home = await context.newPage();
+    await home.goto(base);
+    assert.match(await home.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute("content"),
+      /connect-src 'none'.*form-action 'none'/);
+    await home.locator("#connection", { hasText: "Connected" }).waitFor();
+    assert.equal(await home.innerText("#top .badge"), "DEMO");
+    assert.equal(await home.innerText(".home h1"), "SPELL portal");
+    assert.deepEqual(await home.locator(".home a").allInnerTexts(), ["Timeline", "SPELL Development", "DSS", "Admin"]);
+    assert.match(await home.innerText("#banner"), /openbexi/);
+    const sign = async password => {
+      await home.fill("#login", "openbexi");
+      await home.fill("#password", password);
+      await home.click("#sign button");
+    };
+    await sign("wrong-demo-password");
+    await home.locator("#toast", { hasText: "openbexi" }).waitFor();
+    assert.equal(await home.inputValue("#password"), "");
+    assert.equal(await home.evaluate(() => JSON.stringify(localStorage).includes("wrong-demo-password")), false);
+    await sign("openbexi");
+    await home.waitForSelector(action("logout"));
+    assert.equal(await home.locator(".home a").count(), 4);
+    console.log(channel, "portal login OK");
+
+    // Follow the links produced by the application, including their actual tabs.
+    async function open(link, route) {
+      const [tab] = await Promise.all([context.waitForEvent("page"), link.click()]);
+      await tab.waitForSelector('#top ' + action("logout"));
+      assert.equal(new URL(tab.url()).searchParams.get("page"), route);
+      assert.equal(await tab.innerText("#top .badge"), "DEMO");
+      assert.equal(await tab.locator('input[type="password"],#aiToken:enabled').count(), 0);
+      return tab;
     }
-    await p.setViewportSize({ width: 375, height: 810 });
-    await open(base);
-    assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    const workspace = route => open(home.locator('.home a[href*="page=' + route + '"]'), route);
+    const timeline = await workspace("timeline");
+    const bar = id => timeline.locator('.bar[data-id="' + id + '"]');
+    await bar("demo-4").filter({ hasText: "RUNNING" }).waitFor();
+    await bar("demo-2").filter({ hasText: "Booked" }).waitFor();
+    await bar("demo-0").click();
+    assert.match(await timeline.innerText("#left"), /ASRUN/);
+    await timeline.click("#left " + action("closeLeft"));
+    await bar("demo-1").click();
+    const follow = route => open(timeline.locator('#followLinks a[href*="page=' + route + '"]'), route);
+    const control = await follow("executor");
+    const monitor = await follow("monitor");
+    await monitor.locator("#join", { hasText: "read only" }).waitFor();
+    assert.equal(await monitor.locator("#controls button").count(), 0);
+    const command = name => control.locator('#controls [data-id="' + name + '"]').click();
+    await control.locator('.tlm-pin[data-id$=":TM.AOCS.PROGRESS"]').first().click();
+    const progress = control.locator("#trace progress");
+    assert.equal(await progress.getAttribute("value"), "25");
+    await command("step");
+    await control.waitForSelector('#trace progress[value="30"]');
+    assert.doesNotMatch(await control.innerText("#trace"), /undefined|NaN/);
+    await command("run");
+    await monitor.locator("#status", { hasText: "RUNNING" }).waitFor();
+    await control.waitForFunction(() => document.querySelector("#trace progress").value > 30);
+    await command("pause");
+    await monitor.locator("#status", { hasText: "PAUSED" }).waitFor();
+    await monitor.close();
+    await control.close();
+    await timeline.click("#modal " + action("dismiss"));
+    await timeline.locator('#right ' + action("tree")).click();
+    const procedures = timeline.locator("#procedureList .procedure");
+    assert(await procedures.count() >= 51);
+    await procedures.filter({ hasText: "lrm_logic" }).first().click();
+    await timeline.click(action("preview"));
+    assert.equal(await timeline.innerText("#previewTitle"), "lrm_logic");
+    await timeline.click("#commit");
+    await timeline.locator(".bar", { hasText: "lrm_logic" }).first().waitFor();
+    await timeline.close();
+    console.log(channel, "timeline, sample booking, control, monitor and TLM OK");
+
+    const dev = await workspace("development");
+    assert(await dev.locator(action("loadRevision")).count() >= 51);
+    await dev.locator(action("loadRevision")).filter({ hasText: "maneuver_checkout" }).first().click();
+    assert.match(await dev.inputValue("#editor"), /WaitTLM/);
+    await dev.fill("#editor", "# local example");
+    await dev.locator("summary", { hasText: "Syntax view" }).click();
+    assert.match(await dev.innerText("#highlight"), /local example/);
+    await dev.click(action("offlineSave"));
+    await dev.locator("#toast", { hasText: "this device" }).waitFor();
+    await dev.click(action("save"));
+    await dev.locator("#toast", { hasText: "full installation" }).waitFor();
+    assert(await dev.locator("#askAssistant").isDisabled());
+    await dev.close();
+
+    const dss = await workspace("dss");
+    await dss.locator(action("receipt")).first().waitFor();
+    await dss.waitForFunction(s => document.querySelector("#tm").textContent !== s, await dss.textContent("#tm"));
+    await dss.locator(action("receipt")).first().click();
+    assert.match(await dss.innerText("#receipt"), /simulated/);
+    assert(await dss.locator("#askAssistant").isDisabled());
+    await dss.close();
+
+    const admin = await workspace("admin");
+    await admin.getByRole("button", { name: "Roles", exact: true }).click();
+    await admin.click("#sec-satellite");
+    await admin.click("#sec-timeline");
+    await admin.click(action("adminSave"));
+    await admin.locator("#toast", { hasText: "full installation" }).waitFor();
+    assert(await admin.locator("#askAssistant").isDisabled());
+    await admin.close();
+
+    await home.click(action("logout"));
+    await home.waitForSelector("#sign");
+    await home.setViewportSize({ width: 375, height: 810 });
+    assert(await home.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     assert.deepEqual(faults, []);
-    console.log("Six workspaces, mobile launch page, no server requests or page errors");
+    console.log(channel, "development, DSS, admin, sign-out, mobile OK. No server requests or page errors.");
   } finally {
     await browser.close();
   }
 }
-main().catch((error) => { console.error(error); process.exitCode = 1; });
+main().catch(error => { console.error(error); process.exitCode = 1; });

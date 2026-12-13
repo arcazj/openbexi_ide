@@ -364,7 +364,7 @@ function spellChecks(editor) {
       return;
     }
     const sat = current()?.id, target = current()?.test;
-    const live = authorized() && !localDraft;
+    const live = !publicDemo && authorized() && !localDraft;
     let catalog = spellDefinitions, compiler, note, state = "limited";
     if (live) {
       const [code, names] = await Promise.allSettled([

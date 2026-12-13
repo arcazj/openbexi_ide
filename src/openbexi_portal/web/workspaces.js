@@ -54,7 +54,7 @@ function watchExecution(id) {
 }
 function release() {
   stopWatch();
-  if (!signed || !attached || !held) return;
+  if (fileMode || !signed || !attached || !held) return;
   const payload = {
     id: held.id,
     op: control ? "disconnect" : "leave",
@@ -1119,7 +1119,8 @@ function assistantPanel() {
   ${page === "admin" ? `<label>Describe a change<textarea id="aiRequest" rows="4" maxlength="3000" required></textarea></label>
   <button type="button" data-act="askAssistant" id="askAssistant" class="primary wide">Suggest changes ${adminIcon("M5 12h14m-6-6 6 6-6 6")}</button>` : supportFields()}
   </fieldset>
-  <p class="muted">${page === "admin" ? "Sends your request and editable record values to OpenAI. Password fields stay local." : "Only your question and any attached preview go to OpenAI. Remove sensitive data first."} Your token clears on send.</p>
+  <p class="muted">${publicDemo ? "AI support is available in the full installation." :
+    (page === "admin" ? "Sends your request and editable record values to OpenAI. Password fields stay local." : "Only your question and any attached preview go to OpenAI. Remove sensitive data first.") + " Your token clears on send."}</p>
   <div role="status" id="aiMessage"></div>
   <div id="aiReview" hidden></div>
   </div></details>`;
@@ -1432,6 +1433,7 @@ function editableValues() {
   return fields;
 }
 actions.adminSave = async (action, button) => {
+  if (publicDemo) return toast("Available in the full installation");
   const kind = currentKind,
     before = record,
     setting = settingKey(kind);
@@ -1521,7 +1523,7 @@ function resetAssistant(message = "") {
   $("aiReview").hidden = true;
   $("aiReview").replaceChildren();
   const editable = !!currentKind && currentKind !== "audit";
-  const allow = editable && can("admin");
+  const allow = !publicDemo && editable && can("admin");
   $("aiControls").disabled = !allow;
   $("askAssistant").innerHTML = "Suggest changes " + adminIcon("M5 12h14m-6-6 6 6-6 6");
   $("askAssistant").disabled = !allow;

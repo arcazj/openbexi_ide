@@ -1,6 +1,7 @@
 """Create an isolated, static portal from the bundled simulator fixtures only."""
 
 import argparse
+from hashlib import sha256
 from pathlib import Path
 from shutil import copyfile
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
@@ -19,8 +20,7 @@ def build(target):
     for name in FILES:
         if name != "index.html":
             copyfile(web / name, target / name)
-    for name in ("demo.js", "demo.css"):
-        copyfile(assets / name, target / name)
+    copyfile(assets / "demo.js", target / "demo.js")
     html = (web / "index.html").read_text(encoding="utf8")
     if '<html lang="en">' not in html or "</head>" not in html:
         raise ValueError("Portal template changed")
@@ -37,10 +37,14 @@ def build(target):
     <link rel="icon" href="data:," />""",
     ).replace(
         "</head>",
-        """  <link rel="stylesheet" href="demo.css" />
-    <script defer src="demo.js"></script>
+        """  <script defer src="demo.js"></script>
   </head>""",
     )
+    # Keep the static page and its scripts in sync across Pages deployments.
+    for name in (*FILES, "demo.js"):
+        if name != "index.html":
+            digest = sha256((target / name).read_bytes()).hexdigest()[:12]
+            html = html.replace(f'"{name}"', f'"{name}?v={digest}"')
     (target / "index.html").write_text(html, encoding="utf8", newline="\n")
     (target / ".nojekyll").touch()
 
@@ -48,7 +52,7 @@ def build(target):
 def archive(target, destination):
     """Include only browser files, even if a deployment branch is in use."""
     with ZipFile(destination, "x") as bundle:
-        for name in (*FILES, "demo.js", "demo.css"):
+        for name in (*FILES, "demo.js"):
             bundle.writestr(
                 ZipInfo(name), (target / name).read_bytes(), compress_type=ZIP_DEFLATED
             )
@@ -62,3 +66,7 @@ if __name__ == "__main__":
     build(options.target)
     if options.zip:
         archive(options.target, options.zip)
+        checksum = sha256(options.zip.read_bytes()).hexdigest()
+        (options.target / "SHA256SUMS.txt").write_text(
+            f"{checksum}  {options.zip.name}\n", encoding="utf8", newline="\n"
+        )

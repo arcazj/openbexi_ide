@@ -1,6 +1,6 @@
 # Documentation
 
-- [Live demo](https://arcazj.github.io/openbexi_ide/) · [Browser demo guide](LIVE_DEMO.md) · [Release tags](RELEASE_TAGS.md)
+- [Live demo](https://arcazj.github.io/openbexi_ide/) · [Browser demo guide](LIVE_DEMO.md) · [Version history](RELEASE_TAGS.md)
 - [SPELL portal screenshot walkthrough](../README.md#spell-portal-walkthrough) · [Simulator and operations guide](SPELL_PORTAL_SIMULATION.md) · [Architecture and transport matrix](SPELL_PORTAL_ARCHITECTURE.md) · [Language reference tests](SPELL_LANGUAGE_244.md) · [Language coverage](evidence/spell-portal-coverage-20261213/README.md) · [Release qualification](evidence/spell-compliance-20261213/README.md)
 
 - [Portal redesign and full SPELL v0.8 qualification brief](../prompts/spell-v0.8-portal-redesign-and-qualification.md) · [All project prompts](../prompts/README.md)

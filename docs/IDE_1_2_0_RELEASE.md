@@ -23,8 +23,8 @@ Open `http://127.0.0.1:6080/vnc.html`.
 
 The release includes the desktop image archive, core/host/SDK wheels, Compose
 files, source, evidence, manifests and checksums. See the
-[setup and recovery guide](https://github.com/arcazj/openbexi_ide/blob/v1.2.0/docs/IDE_SPELL_V07.md),
-[exact qualification](https://github.com/arcazj/openbexi_ide/blob/v1.2.0/docs/IDE_SPELL_V07_QUALIFICATION.json)
+[setup and recovery guide](https://github.com/arcazj/openbexi_ide/blob/7585d221a58fcfe178b93046c691ad74a92148e9/docs/IDE_SPELL_V07.md),
+[exact qualification](https://github.com/arcazj/openbexi_ide/blob/7585d221a58fcfe178b93046c691ad74a92148e9/docs/IDE_SPELL_V07_QUALIFICATION.json)
 and [SPELL v0.7 packages](https://github.com/arcazj/openbexi_spell_plugin/releases/tag/v0.7).
 
 The native source wheel stays at its accepted 0.6.0 baseline; the host and DSS
