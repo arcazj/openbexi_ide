@@ -32,15 +32,18 @@ const meta = (pairs) =>
     .map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v ?? "—")}</dd>`)
     .join("")}</dl>`;
 const short = (x) => x?.slice(0, 8) || "—";
+// The static site opts in at build time. A URL parameter cannot switch a live session.
+const publicDemo = document.documentElement.hasAttribute("data-spell-demo");
+const localKey = (key) => (publicDemo ? "spell.preview." : "spell.") + key;
 const getLocal = (key, fallback) => {
   try {
-    return JSON.parse(localStorage.getItem("spell." + key)) ?? fallback;
+    return JSON.parse(localStorage.getItem(localKey(key))) ?? fallback;
   } catch {
     return fallback;
   }
 };
-const putLocal = (key, value) => localStorage.setItem("spell." + key, JSON.stringify(value));
-const fileMode = location.protocol === "file:";
+const putLocal = (key, value) => localStorage.setItem(localKey(key), JSON.stringify(value));
+const fileMode = publicDemo || location.protocol === "file:";
 const query = new URLSearchParams(location.search);
 const [page = "", ref = ""] = fileMode
   ? [query.get("page") || "", query.get("id") || ""]
@@ -76,7 +79,7 @@ const actions = {},
   pages = {};
 let synced = 0,
   reference = 0,
-  connection = fileMode ? "Disconnected" : "Connecting",
+  connection = publicDemo ? "Browser simulation" : fileMode ? "Disconnected" : "Connecting",
   signed = false,
   identity = "",
   timer,
@@ -90,7 +93,7 @@ const can = (...list) => {
 const satBy = (id) => data.satellites.find((s) => s.id === id);
 const revBy = (id) => data.revisions.find((s) => s.id === id);
 const runBy = (id) => data.bookings.find((s) => s.id === id);
-const env = () => (signed ? "SIMULATION" : "OFFLINE DEMO");
+const env = () => (signed ? "SIMULATION" : publicDemo ? "LIVE DEMO" : "OFFLINE DEMO");
 const satOptions = () => data.satellites.map((s) => s.id);
 const shared = (id) => (satBy(id)?.shared ? ' <strong class="warn">SHARED DSS</strong>' : "");
 const active = (r) =>
@@ -433,7 +436,7 @@ function dialog(title, body) {
 function tickClock() {
   const quality = synced
     ? `Synced · ${Math.floor((performance.now() - synced) / 1000)} s ago`
-    : "Local clock · unsynchronized";
+    : publicDemo ? "Browser clock" : "Local clock · unsynchronized";
   set("utc", `<b>${stamp(now())} UTC</b> <small>${quality}</small>`);
   if ($("sampleAge") && currentDSS?.sampled_at)
     $("sampleAge").textContent =
@@ -448,16 +451,23 @@ function theme(choice = appearance().theme || (!signed && getLocal("theme.")) ||
 }
 function header() {
   document.title = titles[page] + (page ? " · SPELL portal" : "");
+  const account = publicDemo
+    ? `<a class="button" href="${href()}">All workspaces</a>`
+    : signed
+      ? btn("logout", data.user.id + " · Sign out")
+      : link("", "", "Sign in");
   set(
     "top",
     `<div class="row"><a class="brand" href="${href()}"><i class="orbit"></i> ${page ? "SPELL portal" : "SPELL"}</a><span id="connection">● ${connection}</span></div>
  ${page ? `<strong>${titles[page]}</strong>` : ""}
  <div class="row push"><span id="utc"></span><span class="badge">${env()}</span><span id="themes"></span>
- ${page ? (signed ? btn("logout", data.user.id + " · Sign out") : link("", "", "Sign in")) : ""}</div>`,
+ ${page ? account : ""}</div>`,
   );
   set(
     "banner",
-    signed
+    publicDemo
+      ? (page ? '<aside class="demo">Sample data · Changes stay in this browser. Server actions are disabled.</aside>' : "")
+      : signed
       ? ""
       : `<aside class="demo">${fileMode ? "Standalone workspace" : connection === "Connected" ? "Sign in to see authorized data" : "No server connection"} · Sample data only. Live actions disabled.</aside>`,
   );
@@ -498,8 +508,9 @@ function mount() {
   $("modal").replaceChildren();
   header();
   const area = pages[page];
-  if (!page) portal();
-  else area?.mount();
+  if (publicDemo && !Object.hasOwn(pages, page)) return pages[""].mount();
+  if (!page && !publicDemo) return portal();
+  area?.mount();
 }
 async function synchronize() {
   if (fileMode) return;

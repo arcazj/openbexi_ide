@@ -1,8 +1,18 @@
 # OpenBEXI IDE
 
+[![LAUNCH LIVE DEMO](docs/screenshots/spell-portal/launch-demo.svg)](https://arcazj.github.io/openbexi_ide/)
+
+**[SPELL portal](https://arcazj.github.io/openbexi_ide/)** · [Timeline](https://arcazj.github.io/openbexi_ide/?page=timeline) · [SPELL Development](https://arcazj.github.io/openbexi_ide/?page=development) · [DSS](https://arcazj.github.io/openbexi_ide/?page=dss) · [Executor](https://arcazj.github.io/openbexi_ide/?page=executor) · [Monitor](https://arcazj.github.io/openbexi_ide/?page=monitor) · [Admin](https://arcazj.github.io/openbexi_ide/?page=admin)
+
+Open **Timeline** to explore two satellites or choose **SPELL Development** to edit one of 51 sample procedures. No installation or sign-in is required. The browser demo uses sample data, keeps drafts locally and cannot send commands.
+
+**[Latest preview · v1.2.2-rc.1](https://github.com/arcazj/openbexi_ide/releases/tag/v1.2.2-rc.1)** · [Companion SPELL release](https://github.com/arcazj/openbexi_spell_plugin/releases/tag/v0.8.0-rc.2) · [Version history](docs/RELEASE_TAGS.md)
+
 OpenBEXI IDE supports local and shared Python development and debugging on CPython 3.13. Its optional SPELL portal lets a team schedule procedures for simulated satellites, follow execution in the source code and replay the results.
 
-[Open the local portal](http://127.0.0.1:19444/workspace/) · [Screenshot walkthrough](#spell-portal-walkthrough) · [Desktop setup](#use-and-develop) · [Windows installation](#windows-installation) · [Architecture](#architecture-reference)
+[Run the local simulator](#sign-in-or-explore-offline) · [Screenshot walkthrough](#spell-portal-walkthrough) · [Desktop setup](#use-and-develop) · [Windows installation](#windows-installation) · [Architecture](docs/SPELL_PORTAL_ARCHITECTURE.md)
+
+![Live demo with links to the timeline, development editor, DSS, executor, monitor and administration](docs/screenshots/spell-portal/live-demo.png)
 
 ## Current status
 
@@ -10,7 +20,7 @@ OpenBEXI IDE supports local and shared Python development and debugging on CPyth
 
 ### Try the SPELL 2.4.4 procedures
 
-Open [Timeline](http://127.0.0.1:19444/workspace/timeline/) and choose **Select procedures**. Search for `checkout` to find the two tests below in **Test**.
+To execute native procedures, [start the local simulator](#sign-in-or-explore-offline). Open [its Timeline](http://127.0.0.1:19444/workspace/timeline/) and choose **Select procedures**. Search for `checkout` to find the two tests below in **Test**.
 
 Sign in to run a procedure. Select **Preview → Start now**, then select the session and choose **Control** for an interactive run.
 
@@ -37,7 +47,9 @@ These screenshots follow procedure selection, scheduling, execution and replay a
 
 ### Sign in or explore offline
 
-With the [local Docker prerequisites](docs/SPELL_PORTAL_SIMULATION.md#launch) installed, start the simulator from the repository root.
+The [live demo](https://arcazj.github.io/openbexi_ide/) includes an interactive replay of `maneuver_checkout`. Choose **Step one second** in the Executor or open Monitor for read-only playback. The [demo ZIP](https://github.com/arcazj/openbexi_ide/releases/download/v1.2.2-rc.1/OpenBEXI-SPELL-demo.zip) also runs offline. Extract the archive and open `index.html`. See the [demo guide](docs/LIVE_DEMO.md) for a guided exercise.
+
+For native execution, keep the two repositories side by side as `openbexi_ide` and `openbexi_spell_plugin`. The local setup requires Python 3.13, Docker with Linux containers and the [two pinned simulation images](docs/SPELL_PORTAL_SIMULATION.md#launch). The demo ZIP contains only browser assets. With the prerequisites installed, start the local simulator from the IDE root.
 
 ```powershell
 .\.venv\Scripts\python.exe scripts\portal_compose.py up
@@ -289,10 +301,10 @@ The existing local desktop at `http://127.0.0.1:6088` uses the v0.7 native basel
 
 ## Windows installation
 
-For a staged Windows wheel, pass its manifest checksum to the online installer from PowerShell. The script creates a CPython 3.13 virtual environment and verifies the bootstrap and desktop wheels. [Installer](install.ps1) · [Installer dependency lock](requirements-windows-installer.lock)
+For a staged Windows wheel, use the SHA-256 digest from its matching trusted build manifest. The [installer](install.ps1) creates a CPython 3.13 virtual environment and verifies the bootstrap and desktop wheels against the [dependency lock](requirements-windows-installer.lock). The browser preview does not require a desktop wheel.
 
 ```powershell
-.\install.ps1 -Python C:\path\to\python.exe -IdeWheel C:\path\to\openbexi_ide-1.2.2-py3-none-any.whl -IdeWheelSha256 1d68d0a13f85a9e64a084757c6be280cdc2feb77d97027df0d98bfc2ebffb58f
+.\install.ps1 -Python C:\path\to\python.exe -IdeWheel C:\path\to\openbexi_ide-1.2.2-py3-none-any.whl -IdeWheelSha256 $trustedWheelSha256
 ```
 
 ## Architecture reference

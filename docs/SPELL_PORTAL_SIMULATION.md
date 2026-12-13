@@ -2,7 +2,7 @@
 
 Use [the portal](http://127.0.0.1:19444/workspace/) for local work. The initial simulator login and password are both `openbexi`. Change the password in **Admin → Users**. Each tester should have a distinct account and browser profile. All tabs for the same browser profile share a session. This deployment serves simulation traffic over loopback HTTP. Keep it on a trusted workstation. Do not publish the port, put a proxy in front of it, or attach real spacecraft.
 
-The [current test results](evidence/spell-closure-20261212/README.md) distinguish the local simulator from release qualification. The [architecture matrix](SPELL_PORTAL_ARCHITECTURE.md) explains remaining differences. The [earlier TLS candidate](SPELL_BROWSER_PORTAL.md) has its own calendar on port 19443.
+To explore without Docker, open the [browser demo](LIVE_DEMO.md). The [language results](evidence/spell-portal-coverage-20261213/README.md) cover the local simulator. The [release tests](evidence/spell-compliance-20261213/README.md) and [architecture matrix](SPELL_PORTAL_ARCHITECTURE.md) explain the remaining gaps. The [earlier TLS candidate](SPELL_BROWSER_PORTAL.md) has its own calendar on port 19443.
 
 ## Launch
 

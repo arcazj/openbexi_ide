@@ -344,7 +344,7 @@ async function follow() {
         stable: 3,
       },
     ] : []);
-    set("join", "Demo only · Sign in to join a session");
+    set("join", publicDemo ? "Select a TLM pin to inspect its sample readings." : "Demo only · Sign in to join a session");
     return;
   }
   if (future(r)) {
@@ -1115,7 +1115,7 @@ function assistantPanel() {
   ${select("aiModel", "Model", models, data.assistant?.defaultModel || "gpt-6.2-sol", 'aria-describedby="aiModelHint"')}
   <p id="aiModelHint" class="muted" aria-live="polite"></p>
   <div class="grid">${select("aiEffort", "Reasoning", [])}${txt("aiBudget", "Max output tokens", 4096, "number", 'min="512" max="16384" required')}</div>
-  ${txt("aiToken", "API token", "", "password", 'autocomplete="off" spellcheck="false" required placeholder="Enter OpenAI API key"')}
+  ${publicDemo ? '<input type="hidden" id="aiToken" disabled>' : txt("aiToken", "API token", "", "password", 'autocomplete="off" spellcheck="false" required placeholder="Enter OpenAI API key"')}
   ${page === "admin" ? `<label>Describe a change<textarea id="aiRequest" rows="4" maxlength="3000" required></textarea></label>
   <button type="button" data-act="askAssistant" id="askAssistant" class="primary wide">Suggest changes ${adminIcon("M5 12h14m-6-6 6 6-6 6")}</button>` : supportFields()}
   </fieldset>
@@ -1315,7 +1315,7 @@ actions.record = (id) => {
   } else if (currentKind === "user") {
     html += `<div class="role-heading"><h3>Roles</h3>${btn("userView", "Manage roles", "plain", "role", !can("admin"))}</div>
   <div class="grid role-choices" id="roleChoices">${roleChoices(r.roles || [], builtin)}</div>
-  ${txt("scope", "Satellite IDs, comma separated", r.satellites?.join(", "))}${txt("credential", "New password", "", "password", 'autocomplete="new-password"')}
+  ${txt("scope", "Satellite IDs, comma separated", r.satellites?.join(", "))}${publicDemo ? "" : txt("credential", "New password", "", "password", 'autocomplete="new-password"')}
   <p>${builtin ? "The built-in administrator must stay enabled. " : ""}Saving revokes all sessions for this account. Administrators have all satellite permissions.</p>
   ${
     id && !r.enabled

@@ -2,7 +2,7 @@
 
 ## Redesigned local simulator
 
-**SPELL v0.8 remains on HOLD.** The [local portal](SPELL_PORTAL_SIMULATION.md) runs three simulated maneuvers and 20 [language exercises](SPELL_LANGUAGE_244.md). The [current evidence](evidence/spell-closure-20261212/README.md) covers the direct native Executor, the language tests, two local recovery rehearsals and the 11 release groups. The [earlier 40-scenario ledger](evidence/spell-maneuvers-20261212/README.md) and the certificate-based candidate below retain their original results.
+**SPELL v0.8 remains on hold.** The [browser demo](LIVE_DEMO.md) includes 51 example procedures. The [local simulator](SPELL_PORTAL_SIMULATION.md) can run them through the native Executor. The [language campaign](evidence/spell-portal-coverage-20261213/README.md) exercised all 763 reference IDs through 141 test procedures and revalidated all 47 inherited reports. The [release campaign](evidence/spell-compliance-20261213/README.md) records four outstanding delivered-worker failures, 37 of 40 deep scenarios passing locally and no approved release groups out of 11. Earlier results below belong to their original builds.
 
 ## December browser portal
 
