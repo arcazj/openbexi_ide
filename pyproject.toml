@@ -25,6 +25,7 @@ openbexi = "openbexi_runtime.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
+openbexi_portal = ["web/*"]
 openbexi_ide = ["licenses/qt_for_python_6_10_3/*"]
 openbexi_runtime = ["procedure_web/*.html", "procedure_web/*.js", "procedure_web/*.css"]
 openbexi_timeline_resolver = ["provenance.json", "assets/*", "upstream/*.html", "upstream/LICENSE", "upstream/css/*", "upstream/json/*", "upstream/scenario/*"]

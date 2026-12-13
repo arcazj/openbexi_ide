@@ -1,0 +1,626 @@
+{
+  "image": "sha256:e8d65625bbf41f64f861ceb4e71cea68f034c6b3492b2c9a4d893ddfdea5715f",
+  "source_commit": "6bb3edb39a56d74976642bce3ea131b18f7212d7",
+  "build_sha256": "722c0b211d096607299d253f101ea674aee92d2076725bc07c9f645a0e540542",
+  "verified_suites": {
+    "context-startup": "898bea317d19762df20a431ca538bc5b97ca62ce89af14ede2a2ab3f9121cb2c",
+    "prompt-startup": "8c83637da84cb800b927a23fb92b81392230b08acf1c0b0bf075f31f22d99353",
+    "data": "aba574a4cd63b6b0f271096e51d0ddabbc161f48176f7ec334a8cec65d07f8a4",
+    "files": "1f55ba8e2501bca5be07a7fb3c1649157f79ccd5b83bf4b4101a797ef9092416",
+    "data-race": "4fc24d98f4850e359862c1a08827ffacf0646cc6d425e693d1b2a9f74e26ea7f",
+    "flow": "2bce6bd7636bc6bbc0d5dddfdda31644d04d8122a8a69c155973c91970c2d80f",
+    "common-silence": "9d31cff44e05e60a3165609b05942050a8624bac49eb77b259af4d765ce0dfd2",
+    "resource": "a79c685651477bed0b6ab1f3961366c6a381bdd81989f4ddc239b19420940cd9",
+    "database-import": "562e5aeb3e642894d0001eaf71875326d6718c9fbf4695f5986e9b8f44584625",
+    "database-values": "cb7f1a322818a5ece07f8d56a165de31f5611a73fedd895e731d288ee8842918",
+    "database-formats": "3a0b5bd6f26b48923c771019fd9d708f0c9900d87ee07b1147edd4215de7667b",
+    "user-database": "867a35cd80803d5e6cd3d9420562423bfc7a3852a50be47d4f70b30f8e72be10",
+    "manoeuvre": "c3fb327a21f40b76a79ed405c481f0f49f445c6db4a09b67f681e7a1120191a5",
+    "dta": "4298c455c9fa6413b90a8a95cf9ba023a4b524324175d0743b1cbac9670adf0b",
+    "ui": "f161f5dae7a2f7893de79c813880b8ecd40440e0cf8c90545dcf620dfd74f0b6",
+    "prompt-timeout": "4380b7d88bbba852fa1493a8c8b28fc2597981df76c07db24494cffff5fabc77",
+    "child-arguments": "03b8eb405bc0ecf072795eaa986098ff133af6f1c2c54796d57f19426f662b4a",
+    "child-start": "cf692515f18229d91a84f54f3928eb7c427110d3bf0d89f8c174e4f5eb61e0b1",
+    "child-policy": "9d5ccd6c0353928285ad0ab6607a0885d3c3d1ec32824868935c90a7921a4bec",
+    "procedure-library": "26f91a58753524f5c42dae83de92236b4ac75a6311c33bc7d86b773d274bf33d",
+    "rng-catalog": "99762af37fa9e2d6535a95895b02237e0bfe429ca7bd4e432acb788432dc97bb",
+    "rng-state": "74433ec5e36499e100ef6c9b4be23f50525b9f13444ea042130b7c713a360b07",
+    "ranging-complete": "0e8d82fc58b1821a213da4818a4c24dfd8dee076996d5a2ff9e469097aec02b9",
+    "memory-complete": "ab1a14daa593f96172c78a3c04f2c42f5b208bc8cdeba681fd966e61e5aab90c",
+    "dta-ipc": "13669ad7820ebbdedd0c7ddc68252c19a28b5a13980edf3a583203449c3c35c3",
+    "time": "9813ca164894d32533632724bca2a653f2f915fc5e539bfe9c44eb612e6ecd59",
+    "common": "3eac6c40cfbde98d273c155576a57125dc9183fccfaa872e02c346bfe6e955ff",
+    "events": "61e1e2bc2ca643403ddee885ae44c219a54b6733b0a388804c7999c0418aeb80",
+    "wait-time": "f69c6aac00fa56e8684abd05871b94e067f7c7946a83605c24c41b168713c572",
+    "command-scheduling": "102d8d5ca3beb18163ae85ef3969092d369d453c3bc0094b81e9fc74e5488ad6",
+    "command-group": "fde95745f2533fcf8bae3cc395c7f6e77649509477200fdbd8d367e9e668898a",
+    "checkpoint": "e7ef6b4e24b5e0df6e586705f9829be4fc5c469b8497cf16d00bddf47b58c730",
+    "checkpoint-expanded": "13ba793359486c6be18b99f10e22dbc3f88bbf5fff378eff29be0cc6bbdf40c8",
+    "checkpoint-ipc": "b10868f2d555f46b9f15d61c4d5573ff496dd067072ad46bd1fce4bd8c8b73de",
+    "identity-errors": "dd6882bfc583c0e789d7923c575583025d02edb09ea9fc8a9f8bfdf489323fcd",
+    "identity-recovery": "c935ef80b3910ec65ccd199a50b0c01381930dbf7d8a790022a858c7236f3149",
+    "child-modes": "c932cea1303f00af5eabb8e2fc99654f3ac5326ad3505a859b0b7d964450ce14",
+    "child-visibility": "f2bb828203d2d5432d0a06ef99256d5ceaa83390073630d74d9b15c206b65a71",
+    "send-complete": "c69b21631672ba9eae2d834b490c80ac1a33f3945903e2d3cf5a548a6131cc12",
+    "send-verify": "e48b3d7ff03d6d26936dba2106cbe7215ef92f2bbd07ed7677a61b8769b52a84",
+    "command-catalog": "fe3c7431e502be97e11d7a34f6f4e621e4e4a90dbfa0890ea84f25ce74a044ae",
+    "gcs-display": "fa5d8aac10c575287cb2467e7e5852ebba65c4df1c85534082db80c2902987dc",
+    "scheduler": "e000abdcc7400dd9bc1c45e15938fe97e2384185e9f6aa70d08ad056fd5a71bb",
+    "wait-controls": "aeefd72de4d7de3889d3eb8ce72df600f554439ca5f20acb0e310e6d8d7788ad",
+    "wait-intervals": "a70355aaf713736f8db8a37d6e9bdab7a4f78af01f44d5d89a9953a259318a53",
+    "proc-metadata": "bc8daeb875041eb9f2312c896fe2cdcd8eccca4506c980bd8416f9f4e43e3f9c",
+    "proc-lifecycle": "2460569d1895fd0b5490a135d7e968ef4b15a4dc71ff8bfb020f2b906a82b78c",
+    "value-units": "3c612ecb7d0c07c796509e6ac76f366f4c391c6d4d3d0b3cf002fd27e4dd73da",
+    "timing": "e2937658d5acac37872149fae2d901a994fbbbc127a80d96ceb036cc6dc4c555"
+  },
+  "complete_sequence_sha256": null,
+  "failed_attempts": [
+    {
+      "suite": "send-verify",
+      "log": "b28fddaac38855041caaeef68adabb30902bac2adf184e3f55d9b5e3e7e29639",
+      "reason": "Raw report failed: retries-override:boundary, ignorecase:positive, ignorecase:boundary, ignorecase:failure, ignorecase:recovery, ignorecase-override:boundary, valueformat:positive, valueformat:boundary, valueformat:failure, valueformat:recovery, valueformat-override:boundary, direct-tc:recovery, composed:positive"
+    },
+    {
+      "suite": "send-verify",
+      "log": "debba976dc92817c7ab28aab0a3251124010628675c75731bacc7bd4c3cfe5c5",
+      "reason": "Raw report failed: retries-override:boundary, ignorecase:positive, ignorecase:boundary, ignorecase:failure, ignorecase:recovery, ignorecase-override:boundary, valueformat:positive, valueformat:boundary, valueformat:failure, valueformat:recovery, valueformat-override:boundary, direct-tc:recovery, composed:positive"
+    }
+  ],
+  "renewed": 23,
+  "total": 47,
+  "counts": {
+    "QUALIFIED": 265,
+    "OPEN": 498
+  },
+  "accepted": false,
+  "reports": {
+    "child_arguments": {
+      "bindings": 12,
+      "renewed": true,
+      "sha256": "585180d1ab07ea13300f4442d741086164f2f66f497f04062ae6630c2f2efa65",
+      "report": ".qualification/language-renewals/bbd994fcd2684b29bdf64f6a20f93368/child_arguments.json",
+      "suites": [
+        "child-arguments"
+      ]
+    },
+    "child_execution": {
+      "bindings": 12,
+      "renewed": true,
+      "sha256": "e43303ca7c288c424351d2efa45f911dbf969ed5653db20aff033ea97697b60b",
+      "report": ".qualification/language-renewals/bbd994fcd2684b29bdf64f6a20f93368/child_execution.json",
+      "suites": [
+        "child-start",
+        "child-modes"
+      ]
+    },
+    "child_policy": {
+      "bindings": 20,
+      "renewed": true,
+      "sha256": "29422a5f85d76623a8e04846b3bf28d3f7f3d8726980342c2cab6b75810d9f24",
+      "report": ".qualification/language-renewals/bbd994fcd2684b29bdf64f6a20f93368/child_policy.json",
+      "suites": [
+        "child-policy",
+        "child-start",
+        "child-modes"
+      ]
+    },
+    "child_returns": {
+      "bindings": 8,
+      "renewed": true,
+      "sha256": "6fba9ab6f16cab31e25222e7d13505d3234fcf06df1debbad69c17c10f9b7732",
+      "report": ".qualification/language-renewals/bbd994fcd2684b29bdf64f6a20f93368/child_returns.json",
+      "suites": [
+        "child-start",
+        "child-modes"
+      ]
+    },
+    "cmd": {
+      "bindings": 84,
+      "renewed": false,
+      "missing_suites": [
+        "cmd"
+      ]
+    },
+    "command_display_composed": {
+      "bindings": 200,
+      "renewed": false,
+      "reviewed_cases": {
+        "command-scheduling": {
+          "sha256": "102d8d5ca3beb18163ae85ef3969092d369d453c3bc0094b81e9fc74e5488ad6",
+          "cases": 30
+        },
+        "command-catalog": {
+          "sha256": "fe3c7431e502be97e11d7a34f6f4e621e4e4a90dbfa0890ea84f25ce74a044ae",
+          "cases": 11
+        },
+        "command-group": {
+          "sha256": "fde95745f2533fcf8bae3cc395c7f6e77649509477200fdbd8d367e9e668898a",
+          "cases": 19
+        },
+        "gcs-display": {
+          "sha256": "fa5d8aac10c575287cb2467e7e5852ebba65c4df1c85534082db80c2902987dc",
+          "cases": 35
+        }
+      },
+      "reason": "FileNotFoundError [Errno 2] No such file or directory: 'C:\\\\obcommand_features\\\\.qualification\\\\command-feature-baseline\\\\f6ca8c8964754931bef70855e7b48471\\\\result.json'"
+    },
+    "common-silence": {
+      "bindings": 16,
+      "renewed": true,
+      "sha256": "9d31cff44e05e60a3165609b05942050a8624bac49eb77b259af4d765ce0dfd2",
+      "report": ".qualification/language-renewals/bbd994fcd2684b29bdf64f6a20f93368/common-silence.json",
+      "suites": [
+        "common-silence"
+      ]
+    },
+    "common": {
+      "bindings": 144,
+      "renewed": true,
+      "sha256": "3eac6c40cfbde98d273c155576a57125dc9183fccfaa872e02c346bfe6e955ff",
+      "report": ".qualification/language-renewals/bbd994fcd2684b29bdf64f6a20f93368/common.json",
+      "suites": [
+        "common"
+      ]
+    },
+    "data-race": {
+      "bindings": 8,
+      "renewed": true,
+      "sha256": "9cc19d1d4394e02227e10383bea8fb937720fc99056157f86753578e16355bbc",
+      "report": ".qualification/language-renewals/bbd994fcd2684b29bdf64f6a20f93368/data-race.json",
+      "suites": [
+        "data-race"
+      ]
+    },
+    "data": {
+      "bindings": 108,
+      "renewed": true,
+      "sha256": "e465eb971e0425ae60dac9a5a652e37f4164325ea50ab4e6db4b8c86913845e0",
+      "report": ".qualification/language-renewals/bbd994fcd2684b29bdf64f6a20f93368/data.json",
+      "suites": [
+        "data"
+      ]
+    },
+    "database_import": {
+      "bindings": 20,
+      "renewed": false,
+      "missing_captures": [
+        {
+          "option": "--baseline",
+          "sha256": "e5bd52b33627aadf3e93bd1b454a31e40b9a13976ab2551715de953504677d8d"
+        }
+      ],
+      "reason": "Missing verified historical captures"
+    },
+    "database_scope": {
+      "bindings": 4,
+      "renewed": true,
+      "sha256": "9d52f94429adac9fa34f2924bcb700133eaac6c299faa17ad122022091ca3be5",
+      "report": ".qualification/language-renewals/bbd994fcd2684b29bdf64f6a20f93368/database_scope.json",
+      "suites": [
+        "database-import"
+      ]
+    },
+    "database_values_composed": {
+      "bindings": 4,
+      "renewed": false,
+      "reason": "FileNotFoundError [Errno 2] No such file or directory: 'C:\\\\obdatabase_formats_impl\\\\.qualification\\\\database-formats\\\\formats\\\\be337257de3e47849dafac51c397048d\\\\result.json'"
+    },
+    "dta": {
+      "bindings": 48,
+      "renewed": true,
+      "sha256": "17a8d6b71af6afb8c360b9b895e86c0a01096eb0103fe160e24d9b1d21416d39",
+      "report": ".qualification/language-renewals/bbd994fcd2684b29bdf64f6a20f93368/dta.json",
+      "suites": [
+        "dta"
+      ]
+    },
+    "events": {
+      "bindings": 8,
+      "renewed": true,
+      "sha256": "d87e3d1be42a2b59690f81831c446b2a3752331d0439fb4a99387ac134b30610",
+      "report": ".qualification/language-renewals/bbd994fcd2684b29bdf64f6a20f93368/events.json",
+      "suites": [
+        "events"
+      ]
+    },
+    "files": {
+      "bindings": 160,
+      "renewed": true,
+      "sha256": "aadf40f7ea02beb3de91c7aa309f384cf560bfbd157c7683fa7dc5935d684619",
+      "report": ".qualification/language-renewals/bbd994fcd2684b29bdf64f6a20f93368/files.json",
+      "suites": [
+        "files"
+      ]
+    },
+    "flow": {
+      "bindings": 92,
+      "renewed": true,
+      "sha256": "30f1f73152034af062fc1317b50e812ab65e3ad2868467f0f0f5d563fdef833b",
+      "report": ".qualification/language-renewals/bbd994fcd2684b29bdf64f6a20f93368/flow.json",
+      "suites": [
+        "flow"
+      ]
+    },
+    "legacy_compare_composed": {
+      "bindings": 4,
+      "renewed": false,
+      "missing_suites": [
+        "legacy-compare"
+      ]
+    },
+    "limit": {
+      "bindings": 72,
+      "renewed": false,
+      "missing_captures": [
+        {
+          "option": "--baseline",
+          "sha256": "098bb25d057cffeb00502e404e6f15764f455bc41af8085274769795b94d4ae9"
+        },
+        {
+          "option": "--numeric_failure",
+          "sha256": "4681c88e4481ecfc6492b94c59969d6474ee9ed3cae73517e90dccab1b5cfeb8"
+        },
+        {
+          "option": "--range_failure",
+          "sha256": "87e58c41bca58db31045d343342797157e822ae5ff0ef6ef662fd11a26180186"
+        },
+        {
+          "option": "--retained_failure",
+          "sha256": "f5cbcd6df056dd0a7f035ad9120b6f3639dbac491919c32a85bf75144cd024b9"
+        },
+        {
+          "option": "--retained_failure",
+          "sha256": "cf2eae38c0d3fce0a168be31e0c75eeaac5534a367316f62332dc76148a640f8"
+        }
+      ],
+      "reason": "Missing verified historical captures",
+      "missing_suites": [
+        "limit",
+        "obs"
+      ]
+    },
+    "notification": {
+      "bindings": 8,
+      "renewed": false,
+      "missing_captures": [
+        {
+          "option": "--baseline",
+          "sha256": "3c4d3f67e84ab6eec21d76c6da1aed1837e40b0a0157bb10ca082d4d12d95b76"
+        }
+      ],
+      "reason": "Missing verified historical captures",
+      "missing_suites": [
+        "notification"
+      ]
+    },
+    "obs": {
+      "bindings": 292,
+      "renewed": false,
+      "missing_suites": [
+        "obs"
+      ]
+    },
+    "predefined_containers": {
+      "bindings": 8,
+      "renewed": false,
+      "reason": "FileNotFoundError [Errno 2] No such file or directory: 'C:\\\\obarguments\\\\.qualification\\\\child-arguments\\\\29fb56b8271a43898db903e925ec3958\\\\result.json'"
+    },
+    "proc_dictionary_composed": {
+      "bindings": 40,
+      "renewed": true,
+      "sha256": "37f94842c53cef1dc09a1573ed2756ea1280bfa4c3fee3e0431cd666b9fd806d",
+      "report": ".qualification/language-renewals/bbd994fcd2684b29bdf64f6a20f93368/proc_dictionary_composed.json",
+      "suites": [
+        "proc-metadata",
+        "proc-lifecycle"
+      ]
+    },
+    "prompt_timeout": {
+      "bindings": 4,
+      "renewed": false,
+      "reason": "ValueError Independent native build evidence required"
+    },
+    "python": {
+      "bindings": 468,
+      "renewed": false,
+      "missing_suites": [
+        "python"
+      ]
+    },
+    "python_sections": {
+      "bindings": 8,
+      "renewed": false,
+      "missing_suites": [
+        "legacy-compare",
+        "python"
+      ]
+    },
+    "resource": {
+      "bindings": 28,
+      "renewed": true,
+      "sha256": "1fd43e40e5d060b974c2f1622a72feefb33afd7614ef7c825c38e12533d5abde",
+      "report": ".qualification/language-renewals/bbd994fcd2684b29bdf64f6a20f93368/resource.json",
+      "suites": [
+        "resource"
+      ]
+    },
+    "rng": {
+      "bindings": 12,
+      "renewed": false,
+      "missing_captures": [
+        {
+          "option": "--baseline",
+          "sha256": "661f83e534acb4707529db8ff8699d20b1815d6cc7b8ee2d45cfe3351fc2c3b9"
+        }
+      ],
+      "reason": "Missing verified historical captures"
+    },
+    "scdb": {
+      "bindings": 8,
+      "renewed": false,
+      "missing_captures": [
+        {
+          "option": "--baseline",
+          "sha256": "21aed6279df4cfdc84f94200724b5d5f4e2d08e0aed2dc6c8718c5c298ce53b2"
+        },
+        {
+          "option": "--checkpoint-gap",
+          "sha256": "4599c36b631af07c552849eb610f16da4ee91cacbabd6765f1704be1bb04d4db"
+        },
+        {
+          "option": "--policy-oracle-correction",
+          "sha256": "ef3a28f18f95e81294d3ee5d43360703f2eed77970bb38dce089517c7d6754c4"
+        }
+      ],
+      "reason": "Missing verified historical captures",
+      "missing_suites": [
+        "scdb"
+      ]
+    },
+    "scheduler": {
+      "bindings": 8,
+      "renewed": true,
+      "sha256": "fb254ad440e5439205ce82ab77c40d5ec44dfcb3c791d6574b19d24cafff7fb3",
+      "report": ".qualification/language-renewals/bbd994fcd2684b29bdf64f6a20f93368/scheduler.json",
+      "suites": [
+        "scheduler"
+      ]
+    },
+    "time": {
+      "bindings": 168,
+      "renewed": true,
+      "sha256": "9813ca164894d32533632724bca2a653f2f915fc5e539bfe9c44eb612e6ecd59",
+      "report": ".qualification/language-renewals/bbd994fcd2684b29bdf64f6a20f93368/time.json",
+      "suites": [
+        "time"
+      ]
+    },
+    "timing": {
+      "bindings": 4,
+      "renewed": true,
+      "sha256": "b645618f96203fbd7b0b6e9ff4456cacccadfc0328b71dc6512fa22cb3c68767",
+      "report": ".qualification/language-renewals/bbd994fcd2684b29bdf64f6a20f93368/timing.json",
+      "suites": [
+        "timing"
+      ]
+    },
+    "ui": {
+      "bindings": 100,
+      "renewed": true,
+      "sha256": "d8153bdc320f21322783ce11453b593cb9a02d9913b18815da764578bc4e73b6",
+      "report": ".qualification/language-renewals/bbd994fcd2684b29bdf64f6a20f93368/ui.json",
+      "suites": [
+        "ui"
+      ]
+    },
+    "user_database": {
+      "bindings": 40,
+      "renewed": false,
+      "missing_captures": [
+        {
+          "option": "--baseline",
+          "sha256": "11f5233e87f34ce48f1128906a5f13251f4ba6c9a232923b6b108a91c4726533"
+        }
+      ],
+      "reason": "Missing verified historical captures"
+    },
+    "v05_command_complete": {
+      "bindings": 76,
+      "renewed": false,
+      "missing_suites": [
+        "cmd",
+        "driver-extension",
+        "legacy-compare",
+        "limit",
+        "limit-features",
+        "notification",
+        "obs",
+        "prompt-complete",
+        "python",
+        "scdb",
+        "telemetry-features",
+        "telemetry-policy"
+      ]
+    },
+    "v05_common_complete": {
+      "bindings": 68,
+      "renewed": false,
+      "missing_suites": [
+        "cmd",
+        "driver-extension",
+        "legacy-compare",
+        "limit",
+        "limit-features",
+        "notification",
+        "obs",
+        "prompt-complete",
+        "python",
+        "scdb",
+        "telemetry-features",
+        "telemetry-policy"
+      ]
+    },
+    "v05_data_complete": {
+      "bindings": 24,
+      "renewed": false,
+      "missing_suites": [
+        "cmd",
+        "driver-extension",
+        "legacy-compare",
+        "limit",
+        "limit-features",
+        "notification",
+        "obs",
+        "prompt-complete",
+        "python",
+        "scdb",
+        "telemetry-features",
+        "telemetry-policy"
+      ]
+    },
+    "v05_database_complete": {
+      "bindings": 48,
+      "renewed": false,
+      "missing_suites": [
+        "cmd",
+        "driver-extension",
+        "legacy-compare",
+        "limit",
+        "limit-features",
+        "notification",
+        "obs",
+        "prompt-complete",
+        "python",
+        "scdb",
+        "telemetry-features",
+        "telemetry-policy"
+      ]
+    },
+    "v05_flow_complete": {
+      "bindings": 60,
+      "renewed": false,
+      "missing_suites": [
+        "cmd",
+        "driver-extension",
+        "legacy-compare",
+        "limit",
+        "limit-features",
+        "notification",
+        "obs",
+        "prompt-complete",
+        "python",
+        "scdb",
+        "telemetry-features",
+        "telemetry-policy"
+      ]
+    },
+    "v05_limit_complete": {
+      "bindings": 208,
+      "renewed": false,
+      "missing_suites": [
+        "cmd",
+        "driver-extension",
+        "legacy-compare",
+        "limit",
+        "limit-features",
+        "notification",
+        "obs",
+        "prompt-complete",
+        "python",
+        "scdb",
+        "telemetry-features",
+        "telemetry-policy"
+      ]
+    },
+    "v05_observation_complete": {
+      "bindings": 64,
+      "renewed": false,
+      "missing_suites": [
+        "cmd",
+        "driver-extension",
+        "legacy-compare",
+        "limit",
+        "limit-features",
+        "notification",
+        "obs",
+        "prompt-complete",
+        "python",
+        "scdb",
+        "telemetry-features",
+        "telemetry-policy"
+      ]
+    },
+    "v05_special_complete": {
+      "bindings": 180,
+      "renewed": false,
+      "missing_suites": [
+        "cmd",
+        "driver-extension",
+        "legacy-compare",
+        "limit",
+        "limit-features",
+        "notification",
+        "obs",
+        "prompt-complete",
+        "python",
+        "scdb",
+        "telemetry-features",
+        "telemetry-policy"
+      ]
+    },
+    "v05_ui_complete": {
+      "bindings": 32,
+      "renewed": false,
+      "missing_suites": [
+        "cmd",
+        "driver-extension",
+        "legacy-compare",
+        "limit",
+        "limit-features",
+        "notification",
+        "obs",
+        "prompt-complete",
+        "python",
+        "scdb",
+        "telemetry-features",
+        "telemetry-policy"
+      ]
+    },
+    "value_units": {
+      "bindings": 8,
+      "renewed": true,
+      "sha256": "8985f755ec70e05f1f65405b7506b62cd6595757ae4fbc47c42296b3ba60d89a",
+      "report": ".qualification/language-renewals/bbd994fcd2684b29bdf64f6a20f93368/value_units.json",
+      "suites": [
+        "value-units"
+      ]
+    },
+    "wait_control": {
+      "bindings": 32,
+      "renewed": true,
+      "sha256": "dfdeb2af6a96a55cbe4b9d34cde697afd38c1b02905a9d3a14bd68654945d911",
+      "report": ".qualification/language-renewals/bbd994fcd2684b29bdf64f6a20f93368/wait_control.json",
+      "suites": [
+        "wait-controls"
+      ]
+    },
+    "wait_interval": {
+      "bindings": 16,
+      "renewed": true,
+      "sha256": "7e7631710699eb84f051d7a070986603ef2ebd010d1e9afa8423b34f69fece42",
+      "report": ".qualification/language-renewals/bbd994fcd2684b29bdf64f6a20f93368/wait_interval.json",
+      "suites": [
+        "wait-intervals"
+      ]
+    },
+    "wait_time": {
+      "bindings": 16,
+      "renewed": true,
+      "sha256": "a2228fc8031d9534ae52b83cd4a8e5e8a27d6308c6a48127f10afd0cd4395bb3",
+      "report": ".qualification/language-renewals/bbd994fcd2684b29bdf64f6a20f93368/wait_time.json",
+      "suites": [
+        "wait-time"
+      ]
+    }
+  }
+}

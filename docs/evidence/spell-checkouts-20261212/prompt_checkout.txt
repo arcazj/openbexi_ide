@@ -1,0 +1,21 @@
+Prompt checkout started. Use the indicated test inputs only.
+PASS P01 OK returned True (bool), expected True
+PASS P02 CANCEL returned False (bool), expected False
+PASS P03 OK_CANCEL returned True (bool), expected True
+PASS P04 OK_CANCEL returned False (bool), expected False
+PASS P05 YES returned True (bool), expected True
+PASS P06 NO returned False (bool), expected False
+PASS P07 YES_NO returned True (bool), expected True
+PASS P08 YES_NO returned False (bool), expected False
+PASS P09 ALPHA returned 'Orbit42' (str), expected 'Orbit42'
+PASS P10 NUM integer returned 42 (int), expected 42
+PASS P11 NUM decimal returned -3.25 (float), expected -3.25
+PASS P12 DATE returned 12-Dec-2026 14:30:00 (TIME), expected 12-Dec-2026 14:30:00
+PASS P13 LIST key returned 'B' (str), expected 'B'
+PASS P14 LIST digit key returned '2' (str), expected '2'
+PASS P15 LIST|NUM returned 1 (int), expected 1
+PASS P16 LIST|ALPHA returned 'Survey' (str), expected 'Survey'
+PASS P17 Timeout=0 returned True (bool), expected True
+PASS P18 Timeout returned True (bool), expected True
+PASS P19 Default returned 'A' (str), expected 'A'
+Prompt checkout: 19/19 passed

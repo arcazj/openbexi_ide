@@ -1,0 +1,61 @@
+{
+  "started": "2026-12-13T12:34:57.773148+00:00",
+  "finished": "2026-12-13T12:35:11.989392+00:00",
+  "worker_image": "sha256:489ff81aaa52ecbf09b4281499ed00f22fdd8b19e51e133a0202f2bbb6a40413",
+  "server_image": "sha256:77579c771e97a6d523ecb8c147270b54cd3bbe1f7e3de473085a051d232b8ca2",
+  "snapshot_sha256": "72f1e5fb5d9ac1187b92441a79bee51ad425bbd7b0343e36abb3c3e1df90b5f1",
+  "ide_client_sha256": "20516b9af75b70231f3adfa45f16fae3c49dcd92f1de133889ae07d4337fc2dc",
+  "execution_id": "004d40f7-9c3f-47d7-b04d-45b1204c4995",
+  "authoritative_native_status": "FINISHED",
+  "observed_checks": 4,
+  "passing_checks": 0,
+  "process_verified": true,
+  "reference_image": "sha256:e8d65625bbf41f64f861ceb4e71cea68f034c6b3492b2c9a4d893ddfdea5715f",
+  "cases": {
+    "named-limit": {
+      "delivered_passed": false,
+      "delivered_error": "DriverException: Unqualified telemetry modifier: Limits ( unknown )",
+      "delivered_source_sha256": "65d1d517fa6bf8be55940c966aef557ad7481528bc658fe1e478e0298029ca85",
+      "reference_suite": "limit-features",
+      "reference_check": "named:positive",
+      "reference_passed": true,
+      "reference_source_sha256": "cc6e067b8eacda51c3eff836c1eb588bb3dc5bb579ed904eda86839b76f56069",
+      "same_source": false,
+      "reference_report_sha256": "5d68f998c5f73b8c06f1aaa0108477cb58e03d08a99238ef7691ccc9ba78a268"
+    },
+    "ranging": {
+      "delivered_passed": false,
+      "delivered_error": "TypeError: bad argument type for built-in operation",
+      "delivered_source_sha256": "6007b85af6bdddb3b8ede2a6aac4c4051ad40af915e55adb162e73b203d89ab0",
+      "reference_suite": "ranging-complete",
+      "reference_check": "dual:positive",
+      "reference_passed": true,
+      "reference_source_sha256": "6007b85af6bdddb3b8ede2a6aac4c4051ad40af915e55adb162e73b203d89ab0",
+      "same_source": true,
+      "reference_report_sha256": "0e8d82fc58b1821a213da4818a4c24dfd8dee076996d5a2ff9e469097aec02b9"
+    },
+    "memory": {
+      "delivered_passed": false,
+      "delivered_error": "DriverException: DSS driver RPC failed ( StatusCode.FAILED_PRECONDITION )",
+      "delivered_source_sha256": "c56b7ddd864ab3320a3b0e67c78a89fd21ce3a910e090adc4127486bdc9ddefd",
+      "reference_suite": "memory-complete",
+      "reference_check": "json-golden",
+      "reference_passed": true,
+      "reference_source_sha256": "c56b7ddd864ab3320a3b0e67c78a89fd21ce3a910e090adc4127486bdc9ddefd",
+      "same_source": true,
+      "reference_report_sha256": "ab1a14daa593f96172c78a3c04f2c42f5b208bc8cdeba681fd966e61e5aab90c"
+    },
+    "scheduled-command": {
+      "delivered_passed": false,
+      "delivered_error": "DriverException: DSS driver RPC failed ( StatusCode.FAILED_PRECONDITION )",
+      "delivered_source_sha256": "ae2e88a6becaca7ebe235fd6e2c9aa0d653a60f2c54f0d7d3b3a0aee3abd4d1b",
+      "reference_suite": "command-scheduling",
+      "reference_check": "Time:positive",
+      "reference_passed": true,
+      "reference_source_sha256": "ae2e88a6becaca7ebe235fd6e2c9aa0d653a60f2c54f0d7d3b3a0aee3abd4d1b",
+      "same_source": true,
+      "reference_report_sha256": "83260fbf9383c28bfff04a943f398ef5bec100c800b5622671007860a946b0d4"
+    }
+  },
+  "procedure_note": "The limit test adds explicit SQLite connection closure at two sites in the current native harness. Its limit calls and assertions are unchanged."
+}

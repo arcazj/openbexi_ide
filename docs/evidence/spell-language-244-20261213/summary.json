@@ -1,0 +1,2403 @@
+{
+  "utc": "2026-12-13T05:09:00.343141+00:00",
+  "subject": {
+    "images": [
+      "sha256:77579c771e97a6d523ecb8c147270b54cd3bbe1f7e3de473085a051d232b8ca2",
+      "sha256:489ff81aaa52ecbf09b4281499ed00f22fdd8b19e51e133a0202f2bbb6a40413",
+      "sha256:77579c771e97a6d523ecb8c147270b54cd3bbe1f7e3de473085a051d232b8ca2"
+    ],
+    "driver": "f6188ba01d06f595406022c83b01254067c8f3e5e65a3f4b64f11b8ba256e39b",
+    "modules": {
+      "__init__.py": "518d05c8560edc51644b437759a76aaf0f6fdee6657b7348a18ede630acce2c3",
+      "__main__.py": "cce02dec8cb7c7b9eeb3b5785a267a74db52294802009f6fa96cb0b6a2dc57d1",
+      "admin_ai.py": "6e7c10a27598a18ec6e9436f2d2f201f349dd554200ba41dabf3ee16a6c8b47e",
+      "blackboard.py": "09d6fe5cb8c7afe6ac92678d2ea53f8d8ece4df8db58c455f848614f799a8c13",
+      "child_sessions.py": "bcc91676a0b931aa604d2b96ceefa4f25f6e627581915c6668a55136e6f6b0ac",
+      "command_plan.py": "a850cd16d0ef328f473a746659e8f5f2b4614070b27c95bc47cccc03012430b6",
+      "context_rpc.py": "6cdf9b435f4e445b89368a8255f8ecad3a749c03c9d00b42eded000946505eb5",
+      "executor_dta.py": "d8a9ea1577396af521104c828a2242850944b58b9c77c7e4b338eacb4cddcf8d",
+      "executor_session.py": "8f5c17ebc974cf6e89783e7c4c041b1c3a262f62fb031d2427ed1988ca7c1c47",
+      "exercises.py": "f87d90c35594a981ff424e0c2395bd56adc08b0bfa8d315ae3efe1e44c47b3c4",
+      "language.py": "06d8a2bd76a394985241608d3f54547910ab0e2cddeb16898e541f5ecd40ef90",
+      "language_cases.py": "a0c16182d43487ba80d9201f82e7191c63a600db31df41706c06abdfe85b32e3",
+      "mission_dss.py": "b286e75efaf4c31af4f51f68035e5e1b68b1c59a8c7b4d22764878e553b4c5e4",
+      "native_driver.py": "48d2f6b0f8f780c2d3dc9305556212d4cceff06fc7e27580281e1f76f1d85ea3",
+      "operations.py": "21ed562569d9cb618ebffc70f278ceeb6fa730c5f01d80809d8e70fdab6d9c8d",
+      "procedures/__init__.py": "88ef7115b102532da90e3d10e1bb3c592c6d941424aa97e520c1648c7ef69ace",
+      "procedures/prompt_checkout.py": "6e611edbe17b3044817f79196e8976c0a3049bf7128d371626cdf864edb110c4",
+      "procedures/telemetry_checkout.py": "66110528daee9525f0ae1719e9fca45a75d0e556658d20c8cf72dd4478be0f1c",
+      "runtime.py": "c4ee60d19b10f25491607cfa48eddf5cdbdb1676803ad19ad139b147555a7dd0",
+      "sim_driver.py": "98b72f0d7de181d72bf2916b8a30a42163287d5b514108a533aa7076dbb464d0",
+      "spool.py": "4db5e0cc11e3a16ef53f561ea650f498382cfdbfb7694a10e44c866569630df5",
+      "storage.py": "8d8cdeebd0a0f2de7a5a179315f9b7cbc4ac94d82d8a6bf1b00b63221f898372",
+      "telemetry.py": "79bf905f25904d979eed7036ae14c23ff118b8c1c7e4ea5d56e13371658352a3",
+      "timeline_feed.py": "b38f1bf80be84bec3a050f1bcf787a9ab2ca49984cac6e7fce32507c911ddaa9",
+      "witness.py": "95e633b3d6513b362fde43044663651830fd6f891311550ce80c2deae1dd749f",
+      "worker.py": "f79781b95408a1ee105c3e6259719f614fdd094f4bd7c6a98d2dd06cdaa39d51"
+    }
+  },
+  "manual_sha256": "ed13fae748997a48d6930ac40a30fb31f8b54119be0005a0431a1920613801c3",
+  "inventory_sha256": "18a022c53f36064d05f934adb1d1e2e2944eb6ce6560ae3973b5bacf3b4b62fa",
+  "inherited_items": 763,
+  "full_compliance": false,
+  "results": {
+    "lrm_logic": {
+      "section": "2.1.8",
+      "pages": "20–21",
+      "items": [
+        "CMP-LRM244-OPERATOR-PYTHON-LEGACY-NOT-EQUAL",
+        "CMP-LRM244-OPERATOR-PYTHON-AND",
+        "CMP-LRM244-OPERATOR-PYTHON-EQUAL",
+        "CMP-LRM244-OPERATOR-PYTHON-NOT",
+        "CMP-LRM244-OPERATOR-PYTHON-NOT-EQUAL"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "912679aefbb245b639b4119fe593577a605f59077a9e53fb1b9a55c121a2d44b",
+      "executed_source_sha256": "ab894b28781776dbd9bed88d9a5f8c6f1235020fa2ed410c28e8dd9c4e6ff0f6",
+      "execution": "05af8f7e-f364-4ac5-99ba-b7deb03d51a3",
+      "revision": "c0a68b32e7cf12345929e07b69a47147f3998537",
+      "state": "FINISHED",
+      "operations": [],
+      "report_sha256": "b667b1b0b020bfa520cdb3f9079c53af3deb935660c58db7d2abec290b1727eb",
+      "passed": true,
+      "elapsed": 5.151,
+      "detail_sha256": "500bb2e6bdeb5596b3f3f1dde747a08c0d43d1f1e35d22898683851f53077a51",
+      "receipt_counts": []
+    },
+    "lrm_operators": {
+      "section": "2.1.8",
+      "pages": "20–21",
+      "items": [
+        "CMP-LRM244-OPERATOR-PYTHON-ADD",
+        "CMP-LRM244-OPERATOR-PYTHON-SUBTRACT",
+        "CMP-LRM244-OPERATOR-PYTHON-MULTIPLY",
+        "CMP-LRM244-OPERATOR-PYTHON-DIVIDE",
+        "CMP-LRM244-OPERATOR-PYTHON-MODULUS",
+        "CMP-LRM244-OPERATOR-PYTHON-POWER",
+        "CMP-LRM244-OPERATOR-PYTHON-BITWISE-AND",
+        "CMP-LRM244-OPERATOR-PYTHON-BITWISE-OR",
+        "CMP-LRM244-OPERATOR-PYTHON-LESS",
+        "CMP-LRM244-OPERATOR-PYTHON-LESS-EQUAL",
+        "CMP-LRM244-OPERATOR-PYTHON-GREATER",
+        "CMP-LRM244-OPERATOR-PYTHON-GREATER-EQUAL",
+        "CMP-LRM244-OPERATOR-PYTHON-OR"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "a75225d1e592927929acbde2e1b6991f272db4b2645d718f7babace004d13b78",
+      "executed_source_sha256": "a75225d1e592927929acbde2e1b6991f272db4b2645d718f7babace004d13b78",
+      "execution": "f5355af4-e609-4532-bcb0-6c109e64b99b",
+      "revision": "70b5f7236ec685407dd267e6c10a811575474bff",
+      "state": "FINISHED",
+      "operations": [],
+      "report_sha256": "5491d8e1de747ab278db5916e967ee81125683a334529de7ae40f0cc8ba47fda",
+      "passed": true,
+      "elapsed": 6.946,
+      "detail_sha256": "d3c80518a51e434ad06cac8a9b864ef550df8ac1906e2d714cb1d28b490fc908",
+      "receipt_counts": []
+    },
+    "lrm_mapping": {
+      "section": "2.1",
+      "pages": "18–25",
+      "items": [
+        "CMP-LRM244-TYPE-DICTIONARY",
+        "CMP-LRM244-SYNTAX-DICTIONARY-LITERAL",
+        "CMP-LRM244-SYNTAX-DICTIONARY-LOOKUP",
+        "CMP-LRM244-METHOD-DICTIONARY-KEYS"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "73c246bdd0a7990758c4fa154e8f94651d6de20cf46de6080bf0481636ff4ca0",
+      "executed_source_sha256": "73c246bdd0a7990758c4fa154e8f94651d6de20cf46de6080bf0481636ff4ca0",
+      "execution": "72113f2e-4abb-4d9c-8b3e-24550ee09514",
+      "revision": "4c514dfd4dd9d0fad940c7a347a7d7385402b64c",
+      "state": "FINISHED",
+      "operations": [],
+      "report_sha256": "04b75206ca9c26105f702bc9b56a73b6fd8bdc9c1e4f566e0f2b8ef34bc29d68",
+      "passed": true,
+      "elapsed": 5.085,
+      "detail_sha256": "ce59500765c3529c39d16c6ca438b324b8be7143c1b1026a9a58ce1656a00409",
+      "receipt_counts": []
+    },
+    "lrm_sequence": {
+      "section": "2.1.9–2.1.12",
+      "pages": "21–25",
+      "items": [
+        "CMP-LRM244-TYPE-LIST",
+        "CMP-LRM244-TYPE-STRING"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "eaf0f598fcf539a8eca31687ec4490102ffdcb424dd047d2d1293f0c23e82242",
+      "executed_source_sha256": "eaf0f598fcf539a8eca31687ec4490102ffdcb424dd047d2d1293f0c23e82242",
+      "execution": "37c0a7cd-ecc0-44ae-b132-76935026addc",
+      "revision": "91f05108c45a6c813f2aaf7edb4af185b945dbab",
+      "state": "FINISHED",
+      "operations": [],
+      "report_sha256": "716ddcc2a7f56b98665c3112b660a627574ebe0ac3b65c06d73e6256032a5f5e",
+      "passed": true,
+      "elapsed": 8.596,
+      "detail_sha256": "17912603b18102feb063bc81e8b082a03dff8eed21db9633f5b1cf916d2c8dba",
+      "receipt_counts": []
+    },
+    "lrm_utc": {
+      "section": "4.1",
+      "pages": "32–35",
+      "items": [
+        "CMP-LRM244-TYPE-TIME"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "af17886a59634405c6f84a875c89a845acd88ca1e40201c0a2b5fbc9f3b9f911",
+      "executed_source_sha256": "af17886a59634405c6f84a875c89a845acd88ca1e40201c0a2b5fbc9f3b9f911",
+      "execution": "0e7a1a56-5ca1-40ae-8938-59a31cb2e7df",
+      "revision": "79fd8845fb881f7cc374ddd63d1c5a04fb3207e5",
+      "state": "FINISHED",
+      "operations": [],
+      "report_sha256": "42aab3d96be86effd21e4d69357cc0435a0fe96fa0e8a9bcadc2b63fdb2553fe",
+      "passed": true,
+      "elapsed": 7.8,
+      "detail_sha256": "f4dd8ae203e907e1bbad7e1414ca97490a43e18a774c48e793d5a55d4a07cd00",
+      "receipt_counts": []
+    },
+    "lrm_formats": {
+      "section": "4.1",
+      "pages": "32–33",
+      "items": [
+        "CMP-LRM244-TYPE-TIME"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "2fbc08762417c51594814058f2d25a8673b6f39ab21bdcce3445c5a8be878312",
+      "executed_source_sha256": "2fbc08762417c51594814058f2d25a8673b6f39ab21bdcce3445c5a8be878312",
+      "execution": "07efe4fd-a585-4871-abc5-9b77730494be",
+      "revision": "409bc229aae6714b618c60f5e15a92994b5f6369",
+      "state": "FINISHED",
+      "operations": [],
+      "report_sha256": "d24bfad873874d3741bceb13f5beafe46d9d720f1ccf1cdf37afb42cc27847f5",
+      "passed": true,
+      "elapsed": 9.753,
+      "detail_sha256": "0ef2ea43d596a2a9b0694c251993f73b61ed63a80271cb2d023c084e170199d9",
+      "receipt_counts": []
+    },
+    "lrm_delta": {
+      "section": "4.1",
+      "pages": "32–33",
+      "items": [
+        "CMP-LRM244-TYPE-TIME"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "cab59f59ed446f8c18db5e81a1df47e7193931ee26d44b10384172c973b14f49",
+      "executed_source_sha256": "cab59f59ed446f8c18db5e81a1df47e7193931ee26d44b10384172c973b14f49",
+      "execution": "03894303-20c0-457f-ad52-db0c1f9e6fbc",
+      "revision": "b55810fed050d487cf1551cb8220ad115684e1f2",
+      "state": "FINISHED",
+      "operations": [],
+      "report_sha256": "837d126149745203f57a575d1a69021e0cfb743d72d28336b33080e6e61d5287",
+      "passed": true,
+      "elapsed": 5.151,
+      "detail_sha256": "76f91d68a5d30cf55ef5ff2cdb72f7217fd1bfffa83d699f8d55e85966a787dc",
+      "receipt_counts": []
+    },
+    "lrm_rollover": {
+      "section": "4.1",
+      "pages": "32–35",
+      "items": [
+        "CMP-LRM244-TYPE-TIME"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "654fabbca11ba615b8b17ae55d1d9577e6dc267a510485a8db6d89fd61fd8b2e",
+      "executed_source_sha256": "654fabbca11ba615b8b17ae55d1d9577e6dc267a510485a8db6d89fd61fd8b2e",
+      "execution": "31161828-8969-4c07-95a4-e7e3c195f5d1",
+      "revision": "5c0ae5a49489e5254357fad5d60f00419da196fd",
+      "state": "FINISHED",
+      "operations": [],
+      "report_sha256": "77b6b6dc8947940815d133e1ef6ba275055a71fdd56cb34c46a86c530a54ec1d",
+      "passed": true,
+      "elapsed": 8.294,
+      "detail_sha256": "e3e48c666f59f37296646fe260c0e1d42fda8aa5fa8fdb00443ec1d09102b978",
+      "receipt_counts": []
+    },
+    "lrm_wait": {
+      "section": "4.6.1",
+      "pages": "56",
+      "items": [
+        "CMP-LRM244-FUNCTION-WAITFOR"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "080d0c23510c8224af7566f0166be41bf6a7b44d07e66291e4a0b0125ec16be3",
+      "executed_source_sha256": "080d0c23510c8224af7566f0166be41bf6a7b44d07e66291e4a0b0125ec16be3",
+      "execution": "53b000e7-d650-4612-8064-67326ee773a1",
+      "revision": "6afeb7d117a1fbd5b4fb16ed0ea90189b1ad653a",
+      "state": "FINISHED",
+      "operations": [],
+      "report_sha256": "18d63b83aff448d44cc790ea65e673018c852574656a531747155250faa51ca4",
+      "passed": true,
+      "elapsed": 12.809,
+      "detail_sha256": "e3ef12e9f52af41e2bcb8abec134a85d6ec9f599e2ef9474a217c932d19ce74f",
+      "receipt_counts": []
+    },
+    "lrm_display": {
+      "section": "4.9",
+      "pages": "68",
+      "items": [
+        "CMP-LRM244-FUNCTION-DISPLAY"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "fd362a401f8fe923c7b90c8a388a1471b11cb27835180ecd10d6b96050ce3aa1",
+      "executed_source_sha256": "fd362a401f8fe923c7b90c8a388a1471b11cb27835180ecd10d6b96050ce3aa1",
+      "execution": "ee78323a-8708-4943-a0f4-cd3dfc0c106b",
+      "revision": "cb022da09f80fb7d585611261b38739490b2446a",
+      "state": "FINISHED",
+      "operations": [],
+      "report_sha256": "e3e42956366e5710f6d9a77f1c5515a3ae2087e22a617e28241a0348ff34b209",
+      "passed": true,
+      "elapsed": 5.57,
+      "detail_sha256": "92d415629585b1042988171832e6ad0b3a9af4e0f0e9654ad42c2e40e064638a",
+      "receipt_counts": []
+    },
+    "lrm_steps": {
+      "section": "4.14.1",
+      "pages": "75–76",
+      "items": [
+        "CMP-LRM244-FUNCTION-CANDIDATE-STEP",
+        "CMP-LRM244-FUNCTION-DISPLAYSTEP"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "2239ec3d48748dd1d7e8566d0f89a6464a8b2b6f7ae9f67c29459d9f5eaca097",
+      "executed_source_sha256": "2239ec3d48748dd1d7e8566d0f89a6464a8b2b6f7ae9f67c29459d9f5eaca097",
+      "execution": "afe784df-5645-4dc6-ac3c-619eaf61beae",
+      "revision": "714a80e0a3b4672011f1787e8e4229e4c96c6298",
+      "state": "FINISHED",
+      "operations": [],
+      "report_sha256": "4b0e5d519a6d065de7c98e431a94a167b380da1b52a507c88b810798781cddb2",
+      "passed": true,
+      "elapsed": 7.291,
+      "detail_sha256": "16b218813bccf7f912d85e18d69fc167ca8f09be5a49562eee1d97d6fe0e78c9",
+      "receipt_counts": []
+    },
+    "lrm_jump": {
+      "section": "4.14.2",
+      "pages": "75–76",
+      "items": [
+        "CMP-LRM244-FUNCTION-CANDIDATE-STEP",
+        "CMP-LRM244-FUNCTION-CANDIDATE-GOTO"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "dfaa460ac6dffe489e9eda0f0ce3a43f5fa9e1088beb71db14577b505c46a420",
+      "executed_source_sha256": "dfaa460ac6dffe489e9eda0f0ce3a43f5fa9e1088beb71db14577b505c46a420",
+      "execution": "c8e36c4e-90c2-4a73-85d8-554cb7d4dd5b",
+      "revision": "715d4108e1676696a4eb5f7cb26c944237a5492f",
+      "state": "FINISHED",
+      "operations": [],
+      "report_sha256": "883d91194318c06012f741d5717dd898bf83a586f0e713c71b7b58f8d3d2cc03",
+      "passed": true,
+      "elapsed": 4.57,
+      "detail_sha256": "0b2791cb4cd537323b87033795fdbe36ee535a427655f3bf0a737b9f15e09035",
+      "receipt_counts": []
+    },
+    "lrm_pause": {
+      "section": "4.14.3",
+      "pages": "76",
+      "items": [
+        "CMP-LRM244-FUNCTION-PAUSE"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "27ca36308dd1674550a5d6b8742f611e0d7921bdb37eec61428a12107348b1e3",
+      "executed_source_sha256": "27ca36308dd1674550a5d6b8742f611e0d7921bdb37eec61428a12107348b1e3",
+      "execution": "47c1ea78-fa98-4a64-8c81-4e5fa243b269",
+      "revision": "b91919fdd02373b85fe190369b8063c0b898c2c4",
+      "state": "FINISHED",
+      "operations": [],
+      "report_sha256": "6c7cb8752fd444666090249aa680b19a713f787e034be12739fc8a83e093b0bd",
+      "passed": true,
+      "elapsed": 7.31,
+      "detail_sha256": "097c3a1c2f9fb1162922c3ec21cac3400a2848253872468b0121d3b1cb92860c",
+      "receipt_counts": []
+    },
+    "lrm_list": {
+      "section": "4.12",
+      "pages": "71",
+      "items": [
+        "CMP-LRM244-FUNCTION-PROMPT",
+        "CMP-LRM244-CONSTANT-PROMPT-TYPE-LIST"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "518d4b7d5e89e53fd5b487cb2c00a5641267a0395002028fea5c909a18edc611",
+      "executed_source_sha256": "518d4b7d5e89e53fd5b487cb2c00a5641267a0395002028fea5c909a18edc611",
+      "execution": "7bcba490-e2af-468d-bdc2-f0263f0684cf",
+      "revision": "b83bf76b62ef523284354f4459f3abd9b798bd24",
+      "state": "FINISHED",
+      "operations": [],
+      "report_sha256": "5b761a1728899f3ac900e9f7bbb9e0dfeb68d8d3cf4349085151c5fa89c358f2",
+      "passed": true,
+      "elapsed": 30.772,
+      "detail_sha256": "5b5d382d0dcc9f1f46fa5669a4b97299051424572f3b9480de1206018ced65b3",
+      "receipt_counts": []
+    },
+    "lrm_index": {
+      "section": "4.12",
+      "pages": "71",
+      "items": [
+        "CMP-LRM244-FUNCTION-PROMPT",
+        "CMP-LRM244-SYNTAX-PROMPT-LIST-NUM"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "adf0d8717285856cc991249ea77e94e0d9a7760c1eedf80e8d1bdfb8ba202f98",
+      "executed_source_sha256": "adf0d8717285856cc991249ea77e94e0d9a7760c1eedf80e8d1bdfb8ba202f98",
+      "execution": "1bf816ba-b2e9-467d-abae-b5a7254d1bc2",
+      "revision": "cc23e5a1ef7ebf000642f7909faec38fa2977378",
+      "state": "FINISHED",
+      "operations": [],
+      "report_sha256": "7f42fa45d24da63a7483586362a1b276233b33b5bd8bf9b7753239978d51f2ea",
+      "passed": true,
+      "elapsed": 7.139,
+      "detail_sha256": "e15ce536c80ae1fc1375207dad2c263ce31e4919d3775d3915b066ac6e2b08e5",
+      "receipt_counts": []
+    },
+    "lrm_value": {
+      "section": "4.12",
+      "pages": "71",
+      "items": [
+        "CMP-LRM244-FUNCTION-PROMPT",
+        "CMP-LRM244-SYNTAX-PROMPT-LIST-ALPHA"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "f48a1c214b429e97ad692ac3bc411b8f0ae7527f29d7863f7a1828049cfd5bbb",
+      "executed_source_sha256": "f48a1c214b429e97ad692ac3bc411b8f0ae7527f29d7863f7a1828049cfd5bbb",
+      "execution": "c57c4fc7-e68c-4d46-9972-fd7645bf1601",
+      "revision": "2ee6c7f16d2616b172328060eafe610397315391",
+      "state": "FINISHED",
+      "operations": [],
+      "report_sha256": "d0ece44fdb399345a735737ec5e6ce648306886119b0245b69df74d76f5fa245",
+      "passed": true,
+      "elapsed": 5.965,
+      "detail_sha256": "06e13fada8976c8654e9e5b18a67d2929cf419a6cdecca5fec2d3abae1b5454e",
+      "receipt_counts": []
+    },
+    "lrm_confirm": {
+      "section": "4.12",
+      "pages": "70–72",
+      "items": [
+        "CMP-LRM244-FUNCTION-PROMPT",
+        "CMP-LRM244-CONSTANT-PROMPT-TYPE-YES-NO",
+        "CMP-LRM244-TYPE-BOOLEAN"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "e97ffe0056938253dba0e316a0b6a2b57bf53e89767d102fbe7b726897de4de8",
+      "executed_source_sha256": "e97ffe0056938253dba0e316a0b6a2b57bf53e89767d102fbe7b726897de4de8",
+      "execution": "2850022a-3146-429d-b4ea-c665c2e9d500",
+      "revision": "813ac92c423a3ca834ff97f81afc28d8afb1bbc6",
+      "state": "FINISHED",
+      "operations": [],
+      "report_sha256": "d4f6d2179f3c22b239ab7028124f190874bf75e383fe0cf81e331c4c5038b350",
+      "passed": true,
+      "elapsed": 6.78,
+      "detail_sha256": "a4e1c5f9142c7f6844c0ffb4d9d40df0710ba4a14965a070a74d7881a33ddf54",
+      "receipt_counts": []
+    },
+    "lrm_decline": {
+      "section": "4.12",
+      "pages": "70–72",
+      "items": [
+        "CMP-LRM244-FUNCTION-PROMPT",
+        "CMP-LRM244-CONSTANT-PROMPT-TYPE-YES-NO",
+        "CMP-LRM244-TYPE-BOOLEAN"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "38db420e23be929ef552a0735d906dbbff96a5336ed67f681de095a5cafb51d7",
+      "executed_source_sha256": "38db420e23be929ef552a0735d906dbbff96a5336ed67f681de095a5cafb51d7",
+      "execution": "9559aac6-43e9-4d6d-a1f2-a17825b99ec0",
+      "revision": "d4baa27e38b6c72e7eb5b5b0399f679664db959a",
+      "state": "FINISHED",
+      "operations": [],
+      "report_sha256": "74943576cb05631fbc776234df47851982b26d9aab4610a439af9188833b500d",
+      "passed": true,
+      "elapsed": 25.017,
+      "detail_sha256": "f288ad5b5d92b61b09d6dfab06d13c2bb288ae9be41f41f38adef95eaa2cdfdd",
+      "receipt_counts": []
+    },
+    "lrm_finish": {
+      "section": "4.14",
+      "pages": "76",
+      "items": [
+        "CMP-LRM244-FUNCTION-FINISH"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "e87b81235fadc408fd681001655495b089abe63557730fd74c1e034d9c424bfd",
+      "executed_source_sha256": "e87b81235fadc408fd681001655495b089abe63557730fd74c1e034d9c424bfd",
+      "execution": "548d0384-e67d-417c-bb3a-8b6d7b7351ea",
+      "revision": "9dbafcf9af02c60fd6e634d7d942fdf5676b4064",
+      "state": "FINISHED",
+      "operations": [],
+      "report_sha256": "6b50690b5dccb72bdd807fa3b88be4fa4e1729a83c741ac68ed8185221a0fd25",
+      "passed": true,
+      "elapsed": 12.849,
+      "detail_sha256": "fbfca3ec1fbd02d1f07971a424312b4157f5e63cac8bd202509ba6223b3155c6",
+      "receipt_counts": []
+    },
+    "lrm_abort": {
+      "section": "4.14",
+      "pages": "76",
+      "items": [
+        "CMP-LRM244-FUNCTION-ABORT"
+      ],
+      "expected": "ABORTED",
+      "source_sha256": "e93f82331d7cd106b6c697b39fb7bd6428f3976ae94e1ab261a9dec4ba783c3e",
+      "executed_source_sha256": "e93f82331d7cd106b6c697b39fb7bd6428f3976ae94e1ab261a9dec4ba783c3e",
+      "execution": "8637c8ea-e0fb-47be-a301-3a301fcdcfad",
+      "revision": "52a96a8c31054996e6c2cbb196f5a10b1d512343",
+      "state": "ABORTED",
+      "operations": [],
+      "report_sha256": "6703c40def622ed3a3e52363f0e9ea63055f72ada950fc37f8e2928fd6a5d434",
+      "passed": true,
+      "elapsed": 17.71,
+      "detail_sha256": "f3b4a33ba5cee21c1375725026dc3e7e26709d489478f8a6d0b5018db729efeb",
+      "receipt_counts": []
+    },
+    "lrm_files": {
+      "section": "4.17",
+      "pages": "90–92",
+      "items": [
+        "CMP-LRM244-TYPE-FILE",
+        "CMP-LRM244-FUNCTION-OPENFILE",
+        "CMP-LRM244-FUNCTION-CLOSEFILE",
+        "CMP-LRM244-FUNCTION-READFILE",
+        "CMP-LRM244-FUNCTION-WRITEFILE",
+        "CMP-LRM244-FUNCTION-DELETEFILE"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "dbe34922c530ef5e700022e400f77300c21feb65d459fea12cdec6091a13566c",
+      "executed_source_sha256": "dbe34922c530ef5e700022e400f77300c21feb65d459fea12cdec6091a13566c",
+      "execution": "3ee3dc9a-026d-4edf-bbad-19fe001abdd5",
+      "revision": "ac169e08f575c1ed1ef9dc01ea64fcfbd1213991",
+      "state": "FINISHED",
+      "operations": [],
+      "report_sha256": "e687913ca655637b02cf8a23af8dade40fb11570616f9c6ca37daf6fa70cfb46",
+      "passed": true,
+      "elapsed": 11.272,
+      "detail_sha256": "051b9dd82db9824eeaaeb696d064022a745e0770ccba2e2521221ee9ddda7b8a",
+      "receipt_counts": []
+    },
+    "lrm_ground": {
+      "section": "4.2, 4.7",
+      "pages": "36–38, 59",
+      "items": [
+        "CMP-LRM244-FUNCTION-SETGROUNDPARAMETER",
+        "CMP-LRM244-FUNCTION-GETTM",
+        "CMP-LRM244-MODIFIER-VALUEFORMAT",
+        "CMP-LRM244-CONSTANT-VALUE-FORMAT-RAW",
+        "CMP-LRM244-MODIFIER-WAIT",
+        "CMP-LRM244-SYNTAX-TM-MNEMONIC",
+        "CMP-LRM244-EXAMPLE-084"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "dde83cab4124e5e4ddcc6685fb67e2725ce91bdcf2d732105229d838a6b4d137",
+      "executed_source_sha256": "dde83cab4124e5e4ddcc6685fb67e2725ce91bdcf2d732105229d838a6b4d137",
+      "execution": "0e060334-6343-4389-b2fb-60eed7cbf064",
+      "revision": "afa41ad76dc531006dac68526932d8b60244e6fb",
+      "state": "FINISHED",
+      "operations": [],
+      "report_sha256": "917309963a3812ef7013bc71fa12cc3f15e5006ae14aee865f78b1043e8ce1e0",
+      "passed": true,
+      "elapsed": 6.207,
+      "detail_sha256": "f836ea1bd1db147c6200fde2ff3ed468ed5c77b5378a606d76fbf025f2ffe9f1",
+      "receipt_counts": []
+    },
+    "lrm_verify": {
+      "section": "4.3",
+      "pages": "39–46",
+      "items": [
+        "CMP-LRM244-FUNCTION-VERIFY",
+        "CMP-LRM244-FUNCTION-CANDIDATE-AND",
+        "CMP-LRM244-FUNCTION-CANDIDATE-OR",
+        "CMP-LRM244-OPERATOR-VERIFY-BW",
+        "CMP-LRM244-OPERATOR-VERIFY-NBW",
+        "CMP-LRM244-OPERATOR-VERIFY-LE",
+        "CMP-LRM244-OPERATOR-VERIFY-GE",
+        "CMP-LRM244-OPERATOR-VERIFY-EQ",
+        "CMP-LRM244-OPERATOR-VERIFY-NEQ",
+        "CMP-LRM244-OPERATOR-VERIFY-GT",
+        "CMP-LRM244-OPERATOR-VERIFY-LT",
+        "CMP-LRM244-SYNTAX-VERIFY-BOOLEAN-TREE",
+        "CMP-LRM244-SYNTAX-VERIFY-BETWEEN",
+        "CMP-LRM244-SYNTAX-VERIFY-CONDITION",
+        "CMP-LRM244-MODIFIER-TOLERANCE",
+        "CMP-LRM244-MODIFIER-RETRIES",
+        "CMP-LRM244-MODIFIER-PROMPTUSER",
+        "CMP-LRM244-MODIFIER-ONFALSE",
+        "CMP-LRM244-MODIFIER-ONFAILURE",
+        "CMP-LRM244-OUTCOME-BOOLEAN-TRUE",
+        "CMP-LRM244-OUTCOME-BOOLEAN-FALSE",
+        "CMP-LRM244-CONSTANT-ACTION-NOACTION"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "947491db9a83ca8e44740d1abb4f73498d84d1b823e6ad70728964e95335697c",
+      "executed_source_sha256": "947491db9a83ca8e44740d1abb4f73498d84d1b823e6ad70728964e95335697c",
+      "execution": "8e50855c-b84a-4202-b6a1-a6e5cf29920b",
+      "revision": "50f037da398e2b7e1dcabb9f388fefcb09bcedcf",
+      "state": "FINISHED",
+      "operations": [],
+      "report_sha256": "069d44ea5048706abc113348da1474acd2405d485d531d001a50b1d4da8fe72e",
+      "passed": true,
+      "elapsed": 7.881,
+      "detail_sha256": "c1dd16a9eb6582b7d09bc9cac31b2515e9dec1ee91a93ff0d741d925d94bd14f",
+      "receipt_counts": []
+    },
+    "lrm_recover": {
+      "section": "3, 4.2",
+      "pages": "26–31, 36–38",
+      "items": [
+        "CMP-LRM244-FUNCTION-GETTM",
+        "CMP-LRM244-TYPE-DRIVEREXCEPTION",
+        "CMP-LRM244-SYNTAX-TRY-EXCEPT-DRIVER",
+        "CMP-LRM244-MODIFIER-HANDLEERROR",
+        "CMP-LRM244-SYNTAX-KEYWORD-MODIFIER",
+        "CMP-LRM244-OUTCOME-OPERATION-FAILURE",
+        "CMP-LRM244-OUTCOME-OPERATION-SUCCESS"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "e60bb20183c00a002bb92a3b13b6530e5fd505f46bcde453adf5f5ea615319fe",
+      "executed_source_sha256": "e60bb20183c00a002bb92a3b13b6530e5fd505f46bcde453adf5f5ea615319fe",
+      "execution": "66cf9af3-f95f-42bf-a9ff-4d9d712b1104",
+      "revision": "b23852a8fd9e3253729a420b988fcd9a07015789",
+      "state": "FINISHED",
+      "operations": [],
+      "report_sha256": "de773eadb2adbecbb41495eeb12563253e610a078919ba15f555ff00e3b1c655",
+      "passed": true,
+      "elapsed": 6.125,
+      "detail_sha256": "e16be488638de22ddba4607732c7e89a036b2e6f64bf2adb57336d03695fc32e",
+      "receipt_counts": []
+    },
+    "lrm_limits": {
+      "section": "4.8",
+      "pages": "59–67",
+      "items": [
+        "CMP-LRM244-FUNCTION-SETLIMITS",
+        "CMP-LRM244-FUNCTION-GETLIMITS",
+        "CMP-LRM244-FUNCTION-RESTORENORMALLIMITS",
+        "CMP-LRM244-MODIFIER-DEFINITION",
+        "CMP-LRM244-MODIFIER-SELECT",
+        "CMP-LRM244-MODIFIER-HIRED",
+        "CMP-LRM244-MODIFIER-HIYEL",
+        "CMP-LRM244-MODIFIER-LORED",
+        "CMP-LRM244-MODIFIER-LOYEL",
+        "CMP-LRM244-CONSTANT-LIMIT-TYPE-HARDSOFT",
+        "CMP-LRM244-TYPE-LIMITDEFINITION"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "6f0312599ac8b253aeb89b5dc415952d1956b93785094843e86094046b5e3947",
+      "executed_source_sha256": "6f0312599ac8b253aeb89b5dc415952d1956b93785094843e86094046b5e3947",
+      "execution": "6e86335c-1265-4cbb-b1f4-20a097e0ce45",
+      "revision": "897b81b20481afc53e4f4847848cf30897e2c0e7",
+      "state": "FINISHED",
+      "operations": [],
+      "report_sha256": "9f89ab61e1151a22a506bb01e55130589121c4bfaa15789f314beab785f62f5d",
+      "passed": true,
+      "elapsed": 6.537,
+      "detail_sha256": "15e36acd0c50957e196203f78ead013a451f7276ed2de956be063e2ef7545888",
+      "receipt_counts": []
+    },
+    "lrm_alarm": {
+      "section": "4.8",
+      "pages": "59–67",
+      "items": [
+        "CMP-LRM244-FUNCTION-ISALARMED",
+        "CMP-LRM244-FUNCTION-DISABLEALARM",
+        "CMP-LRM244-FUNCTION-ENABLEALARM",
+        "CMP-LRM244-MODIFIER-MIDPOINT",
+        "CMP-LRM244-MODIFIER-TOLERANCE",
+        "CMP-LRM244-EXAMPLE-106",
+        "CMP-LRM244-EXAMPLE-107"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "9d1d8cfbe9fc18e88215f44527404591943a2bd3651049a096e3e0e09ec22991",
+      "executed_source_sha256": "9d1d8cfbe9fc18e88215f44527404591943a2bd3651049a096e3e0e09ec22991",
+      "execution": "bb003fb4-ac21-4414-b5eb-0c979f791ab3",
+      "revision": "96fff34378dd7391760c7a321c529bd9cd3bfd72",
+      "state": "FINISHED",
+      "operations": [],
+      "report_sha256": "a6b97aaffca102e24f40a184324a2d4cf60d1f312d0a8b1face8fe25518e5a97",
+      "passed": true,
+      "elapsed": 12.451,
+      "detail_sha256": "82a52e2d9cf4b80f4439c06e6086fb679b0474630f8df621f173a9b8efdc581c",
+      "receipt_counts": []
+    },
+    "lrm_profile": {
+      "section": "4.8",
+      "pages": "59–67",
+      "items": [
+        "CMP-LRM244-FUNCTION-LOADLIMITS",
+        "CMP-LRM244-FUNCTION-RESTORENORMALLIMITS"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "db640095f4bf63be53fc7a8f8c44cc9745bdd08536a0e0c5b3e422203868b4a8",
+      "executed_source_sha256": "db640095f4bf63be53fc7a8f8c44cc9745bdd08536a0e0c5b3e422203868b4a8",
+      "execution": "6ce65820-33a3-4f9a-b4a2-4f0dff5afd4c",
+      "revision": "34768f444915242df8a412298c7856ecd6b61367",
+      "state": "FINISHED",
+      "operations": [],
+      "report_sha256": "5004fb788a91cd07c63c4589725dd8f59ee877b34e25c545b768ef0866a464f1",
+      "passed": true,
+      "elapsed": 7.129,
+      "detail_sha256": "a909a41f65f21226245c1d131d05c002aa86e10680efd8d3bea030a1e875fc8e",
+      "receipt_counts": []
+    },
+    "lrm_event": {
+      "section": "4.9–4.10",
+      "pages": "68–69",
+      "items": [
+        "CMP-LRM244-FUNCTION-EVENT",
+        "CMP-LRM244-FUNCTION-NOTIFY"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "3187b690132fa8e11e12ea4e73d2ec3d398a2b050bc01705fedff002d794924d",
+      "executed_source_sha256": "3187b690132fa8e11e12ea4e73d2ec3d398a2b050bc01705fedff002d794924d",
+      "execution": "ba2eb4af-7495-47cc-888b-84d75e625706",
+      "revision": "0e5f392f7b57e3eed19b1851bf12a2a9b9ffc42d",
+      "state": "FINISHED",
+      "operations": [],
+      "report_sha256": "6ed00da72d085fef2cdf2d710c0be0769d6085b203b3ecaa34c2b20690d2ff58",
+      "passed": true,
+      "elapsed": 7.338,
+      "detail_sha256": "4b6d2839372e5affa997048d529661e7a5e93b0502f76c37913aac034aaad2f6",
+      "receipt_counts": []
+    },
+    "lrm_resources": {
+      "section": "4.11",
+      "pages": "69",
+      "items": [
+        "CMP-LRM244-FUNCTION-GETRESOURCE",
+        "CMP-LRM244-FUNCTION-SETRESOURCE",
+        "CMP-LRM244-EXAMPLE-111",
+        "CMP-LRM244-EXAMPLE-112"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "4e8ea74bbb02f3c1ab6b8b9e9dd0711064f84345c97b966d746ea6a7022b5074",
+      "executed_source_sha256": "4e8ea74bbb02f3c1ab6b8b9e9dd0711064f84345c97b966d746ea6a7022b5074",
+      "execution": "deecedf0-e8d1-40d3-b34e-c923e176041e",
+      "revision": "270d81432d063350c1ebc84a7ee0cceb7de159cb",
+      "state": "FINISHED",
+      "operations": [],
+      "report_sha256": "62c103cd6b67732612c2c8f172de3d9cf8f49959209026a93d002abcfe637cbb",
+      "passed": true,
+      "elapsed": 8.494,
+      "detail_sha256": "a5f87da75786b4b331c091aef2f3e0ffb49309da489124549f4d57c86d786310",
+      "receipt_counts": []
+    },
+    "lrm_displays": {
+      "section": "4.13",
+      "pages": "72–74",
+      "items": [
+        "CMP-LRM244-FUNCTION-OPENDISPLAY",
+        "CMP-LRM244-FUNCTION-CLOSEDISPLAY",
+        "CMP-LRM244-FUNCTION-OPENWORKSPACE",
+        "CMP-LRM244-FUNCTION-PRINTDISPLAY",
+        "CMP-LRM244-FUNCTION-CLOSEWORKSPACE"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "04cf8794e55bc165be86d237f23ec54aef59f48eeb8fc5a200436ef99770a9b4",
+      "executed_source_sha256": "04cf8794e55bc165be86d237f23ec54aef59f48eeb8fc5a200436ef99770a9b4",
+      "execution": "f87ba6ec-5ec8-4339-902f-61299037daee",
+      "revision": "ff1d968fd9e3acce945dd6665ccc92c57938e303",
+      "state": "FINISHED",
+      "operations": [],
+      "report_sha256": "402a81d42b0efd2d501b6d90667752e41535ef848e6e1acf97308ed8eeecb766",
+      "passed": true,
+      "elapsed": 22.635,
+      "detail_sha256": "bf1bc4826497709217fc9143fcaf69cb3560e327836e87d92e7f193f073aab64",
+      "receipt_counts": []
+    },
+    "lrm_actions": {
+      "section": "4.14",
+      "pages": "77",
+      "items": [
+        "CMP-LRM244-FUNCTION-SETUSERACTION",
+        "CMP-LRM244-FUNCTION-ENABLEUSERACTION",
+        "CMP-LRM244-FUNCTION-DISABLEUSERACTION",
+        "CMP-LRM244-FUNCTION-DISMISSUSERACTION"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "cf9423559046ebc77682f6651bd1b2e4ed5eddbec9b05433824902527b4a5962",
+      "executed_source_sha256": "cf9423559046ebc77682f6651bd1b2e4ed5eddbec9b05433824902527b4a5962",
+      "execution": "06a96c69-f477-42e8-a6b5-0f763436f2b7",
+      "revision": "d15d3d56f64a501133b1e3ae0794cbe64bc37d4d",
+      "state": "FINISHED",
+      "operations": [],
+      "report_sha256": "7b091075e546b108333b6d090250164c9390c0e7a35ededdb11ceebc95dd388b",
+      "passed": true,
+      "elapsed": 4.941,
+      "detail_sha256": "aed9495b5fd685307879a3b270cc4151d081362e187688ccaf0ecb559b4d5dfa",
+      "receipt_counts": []
+    },
+    "lrm_types": {
+      "section": "4.15",
+      "pages": "84–85",
+      "items": [
+        "CMP-LRM244-TYPE-DATACONTAINER",
+        "CMP-LRM244-TYPE-VAR",
+        "CMP-LRM244-TYPE-DATA-CONTAINER-LONG",
+        "CMP-LRM244-TYPE-DATA-CONTAINER-FLOAT",
+        "CMP-LRM244-TYPE-DATA-CONTAINER-BOOLEAN",
+        "CMP-LRM244-TYPE-DATA-CONTAINER-STRING",
+        "CMP-LRM244-TYPE-DATA-CONTAINER-RELTIME",
+        "CMP-LRM244-TYPE-DATA-CONTAINER-DATETIME",
+        "CMP-LRM244-MODIFIER-RANGE",
+        "CMP-LRM244-MODIFIER-EXPECTED",
+        "CMP-LRM244-SYNTAX-DATA-CONTAINER-VAR"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "390622728f3e153f680f6e6ff292430a400e139a73021f3070793190b5799df7",
+      "executed_source_sha256": "390622728f3e153f680f6e6ff292430a400e139a73021f3070793190b5799df7",
+      "execution": "21d24409-7a4d-4dce-8fa5-0f0380306f8d",
+      "revision": "69f80f9778a554a2f2666818161188748e8be629",
+      "state": "FINISHED",
+      "operations": [],
+      "report_sha256": "dc993001e237c177510ecfc2abcc1ea75270a3ae802802dff8410ca65cf4cebb",
+      "passed": true,
+      "elapsed": 5.882,
+      "detail_sha256": "0635a1baece84f7cb47cb51066e38d435618b8ddc655f839d7eb13604dbf4266",
+      "receipt_counts": []
+    },
+    "lrm_ranging": {
+      "section": "4.18",
+      "pages": "93–95",
+      "items": [
+        "CMP-LRM244-FUNCTION-GETANTENNANAMES",
+        "CMP-LRM244-FUNCTION-GETBASEBANDNAMES",
+        "CMP-LRM244-FUNCTION-ENABLERANGING",
+        "CMP-LRM244-FUNCTION-STARTRANGING",
+        "CMP-LRM244-FUNCTION-GETRANGINGSTATUS",
+        "CMP-LRM244-FUNCTION-ABORTRANGING",
+        "CMP-LRM244-FUNCTION-DISABLERANGING",
+        "CMP-LRM244-CONSTANT-RANGING-STATE-IDLE",
+        "CMP-LRM244-CONSTANT-RANGING-STATE-RANGING",
+        "CMP-LRM244-EXAMPLE-169"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "9c0c6bb55f391f85b98eac8f9a0c7b301c2aef02d433c8af5b07ef6774f48d1c",
+      "executed_source_sha256": "9c0c6bb55f391f85b98eac8f9a0c7b301c2aef02d433c8af5b07ef6774f48d1c",
+      "execution": "0eace901-140d-42c5-9cc9-36b5d1aafc95",
+      "revision": "cd5c99271b5113747dfc5cc4e237f8f3d695dafd",
+      "state": "FINISHED",
+      "operations": [],
+      "report_sha256": "cf6552f396761a4127e43f1f16070b7836ba03fcb671247061dd80071bf17890",
+      "passed": true,
+      "elapsed": 7.605,
+      "detail_sha256": "b06f531fc2b144f1035fa6d190bf3c92adcbb77a145c1141983448c9ec97d9d1",
+      "receipt_counts": []
+    },
+    "lrm_calibration": {
+      "section": "4.18",
+      "pages": "93–95",
+      "items": [
+        "CMP-LRM244-FUNCTION-SETBASEBANDCONFIG",
+        "CMP-LRM244-FUNCTION-GETBASEBANDCONFIG",
+        "CMP-LRM244-FUNCTION-STARTRANGINGCALIBRATION",
+        "CMP-LRM244-CONSTANT-RANGING-STATE-CALIBRATING"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "e09d7df0f73f9c571c9872694f9b768c8cc2f92305e2ecb3e2fa2bb77cb77435",
+      "executed_source_sha256": "e09d7df0f73f9c571c9872694f9b768c8cc2f92305e2ecb3e2fa2bb77cb77435",
+      "execution": "2c5512ec-f247-4cc7-9ecd-e4f21f0a0eee",
+      "revision": "1f9fac7d658e2424f60057d17036823de61767fe",
+      "state": "FINISHED",
+      "operations": [],
+      "report_sha256": "a68a397ce262238fddab507a071d3dc7304657df065dbaf43fa9be390fa61174",
+      "passed": true,
+      "elapsed": 10.97,
+      "detail_sha256": "8ab12bc573fb9f3b27ef6b734563c909fc458f57730bf8f5e3daa1f81e5d2ba5",
+      "receipt_counts": []
+    },
+    "lrm_shared": {
+      "section": "4.19",
+      "pages": "95–99",
+      "items": [
+        "CMP-LRM244-FUNCTION-ADDSHAREDDATASCOPE",
+        "CMP-LRM244-FUNCTION-SETSHAREDDATA",
+        "CMP-LRM244-FUNCTION-GETSHAREDDATA",
+        "CMP-LRM244-FUNCTION-GETSHAREDDATAKEYS",
+        "CMP-LRM244-FUNCTION-GETSHAREDDATASCOPES",
+        "CMP-LRM244-FUNCTION-CLEARSHAREDDATA",
+        "CMP-LRM244-FUNCTION-CLEARSHAREDDATASCOPES",
+        "CMP-LRM244-MODIFIER-SCOPE",
+        "CMP-LRM244-SYNTAX-SHARED-TEST-AND-SET"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "72ee3cb88f85c6736c71c58d14b0abd1b94c0c698b1f4c09016021168c4f4b7a",
+      "executed_source_sha256": "72ee3cb88f85c6736c71c58d14b0abd1b94c0c698b1f4c09016021168c4f4b7a",
+      "execution": "de537d53-89e0-4245-bd9f-1e74915946ad",
+      "revision": "807515a65fda987def33519cc2a16ddbfdf79dc7",
+      "state": "FINISHED",
+      "operations": [],
+      "report_sha256": "1b451fbd85e274a63cadf731bc6a55cdda2eff507cbefb7bb62b4acc0343ef0f",
+      "passed": true,
+      "elapsed": 9.334,
+      "detail_sha256": "23ab9ef63dfce116c76a4520baff99f56ae173928273ef257eed257d723d2c17",
+      "receipt_counts": []
+    },
+    "lrm_memory": {
+      "section": "4.20",
+      "pages": "100–101",
+      "items": [
+        "CMP-LRM244-FUNCTION-MEMORYLOOKUP",
+        "CMP-LRM244-FUNCTION-CANDIDATE-COMPAREMEMORYIMAGES",
+        "CMP-LRM244-FUNCTION-GENERATEMEMORYREPORT",
+        "CMP-LRM244-MODIFIER-IMAGE",
+        "CMP-LRM244-MODIFIER-DESTINATION",
+        "CMP-LRM244-MODIFIER-SOURCE"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "1bad5593c44b89f07a7d771ddb9e198549cac22e1e2fafa0617f4f74e7572529",
+      "executed_source_sha256": "1bad5593c44b89f07a7d771ddb9e198549cac22e1e2fafa0617f4f74e7572529",
+      "execution": "aa512e29-26a8-4cab-876a-d88b277c076d",
+      "revision": "3ae9b59ace83e27fa24054dd50938139692de083",
+      "state": "FINISHED",
+      "operations": [],
+      "report_sha256": "c914ccaf60dc05959d0e2b1f4a82710ed2f1f7230a675f7fe21c285cd1542565",
+      "passed": true,
+      "elapsed": 6.375,
+      "detail_sha256": "48e0a872fdc0e9ad83d8f77e5bc3cbb301ea86d839c8209b1a62f29ebefc7a08",
+      "receipt_counts": []
+    },
+    "lrm_lookup": {
+      "section": "4.21",
+      "pages": "102–103",
+      "items": [
+        "CMP-LRM244-FUNCTION-TMTCLOOKUP",
+        "CMP-LRM244-MODIFIER-BEGIN",
+        "CMP-LRM244-MODIFIER-END",
+        "CMP-LRM244-MODIFIER-TYPE",
+        "CMP-LRM244-MODIFIER-SOURCE"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "6c2a71b8147b20bf02dfeab2325ad8b797f7f93d97736dbdce7c0bee76627940",
+      "executed_source_sha256": "6c2a71b8147b20bf02dfeab2325ad8b797f7f93d97736dbdce7c0bee76627940",
+      "execution": "0269ee8c-761b-4208-abe7-53c73be883a8",
+      "revision": "b7a29d7ed176ad521be3123b746c755b891c9bb6",
+      "state": "FINISHED",
+      "operations": [],
+      "report_sha256": "8a6c340d4034e40700507fa141debcc76fb186f54962ede2ceeeac23fed25bf0",
+      "passed": true,
+      "elapsed": 4.311,
+      "detail_sha256": "e353d539f715b71834a489003786cb035a0cad2dea5c3899d68bd56e5408e8ce",
+      "receipt_counts": []
+    },
+    "lrm_command": {
+      "section": "4.4–4.5",
+      "pages": "47–55",
+      "items": [
+        "CMP-LRM244-FUNCTION-BUILDTC",
+        "CMP-LRM244-FUNCTION-SEND",
+        "CMP-LRM244-TYPE-TELECOMMANDITEM",
+        "CMP-LRM244-MODIFIER-CONFIRM",
+        "CMP-LRM244-FUNCTION-GETTM"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "7e21756026e64f3146f8569d20601123a17eefa022928fe7a17e1d8b5af09b29",
+      "executed_source_sha256": "7e21756026e64f3146f8569d20601123a17eefa022928fe7a17e1d8b5af09b29",
+      "execution": "b5e60279-d164-4ee9-a270-b2363f385975",
+      "revision": "0866b12f3309a2080a0ebbfe998fc7053d89be84",
+      "state": "FINISHED",
+      "operations": [
+        "2f64e468-d89a-4592-a021-1bd4fef44ba5"
+      ],
+      "report_sha256": "8de8a154bff22fdaee600c5ed6e5975faf63e672d6fcb84467ba89100a728b13",
+      "passed": true,
+      "elapsed": 5.696,
+      "detail_sha256": "bd9eb513bc0e44efd7ca375922dea579d136ee07aeba350bb4288e830375e1de",
+      "receipt_counts": [
+        5
+      ]
+    },
+    "lrm_arguments": {
+      "section": "4.5",
+      "pages": "48–55",
+      "items": [
+        "CMP-LRM244-FUNCTION-SEND",
+        "CMP-LRM244-MODIFIER-VALUETYPE",
+        "CMP-LRM244-MODIFIER-RADIX",
+        "CMP-LRM244-CONSTANT-RADIX-DEC",
+        "CMP-LRM244-SYNTAX-COMMAND-ARGUMENT"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "43c4a4333200e338675513a1466b8712205a05c1bd9064beb0b745a86f897e65",
+      "executed_source_sha256": "43c4a4333200e338675513a1466b8712205a05c1bd9064beb0b745a86f897e65",
+      "execution": "37d61cb7-06f6-48c1-84e8-51c443ef5dc8",
+      "revision": "bd85b04bf8f7987864bafa165da1c1cbc590db07",
+      "state": "FINISHED",
+      "operations": [
+        "ee785327-c0c0-4c64-bf58-73a9fd33296a"
+      ],
+      "report_sha256": "ec89c9b61ff8cf12fb4ce1ae5a18803ca893b981a1c88273a068a5ba61be43a7",
+      "passed": true,
+      "elapsed": 6.194,
+      "detail_sha256": "0e8f4c2f78b40a206fbbe6df3ce6f46b740930dfb5ed694d1d8f483471b2bed6",
+      "receipt_counts": [
+        5
+      ]
+    },
+    "lrm_sequence_tc": {
+      "section": "4.5",
+      "pages": "48–55",
+      "items": [
+        "CMP-LRM244-FUNCTION-SEND",
+        "CMP-LRM244-FUNCTION-GETTM"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "e8c09d2a3f87542c26d4d3d801e1b1d847713900b1d580ddd31c8131041de67d",
+      "executed_source_sha256": "e8c09d2a3f87542c26d4d3d801e1b1d847713900b1d580ddd31c8131041de67d",
+      "execution": "5f4563a5-8ed6-4b1e-941b-67bf62efdae0",
+      "revision": "125981401de3fd29f1d2539b7b8d67ac4b9610de",
+      "state": "FINISHED",
+      "operations": [
+        "9bc9d3c0-111f-43d6-a94f-b58cfcc1d94b",
+        "9b4f523b-d342-4f4c-a476-27f378f8d9de"
+      ],
+      "report_sha256": "5f92a8ac4021e87337d39e2c512432b13e0e956b117a3da8ee0c3fd25e55057c",
+      "passed": true,
+      "elapsed": 5.924,
+      "detail_sha256": "623c2dc249ce8f57d2a0202173d271201c7d51d35a54fea148d1b801ad855632",
+      "receipt_counts": [
+        5,
+        5
+      ]
+    },
+    "lrm_dictionary": {
+      "section": "4.15.5",
+      "pages": "81–83",
+      "items": [
+        "CMP-LRM244-FUNCTION-CREATEDICTIONARY",
+        "CMP-LRM244-FUNCTION-SAVEDICTIONARY",
+        "CMP-LRM244-FUNCTION-LOADDICTIONARY",
+        "CMP-LRM244-SYNTAX-URI-USR",
+        "CMP-LRM244-TYPE-DATABASEDICTIONARY",
+        "CMP-LRM244-EXAMPLE-144"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "c0e65949c9e6a11d2a49d54936e4274cd5000804153c32ce57e9be3d74765fc5",
+      "executed_source_sha256": "c0e65949c9e6a11d2a49d54936e4274cd5000804153c32ce57e9be3d74765fc5",
+      "execution": "4e44b640-64b5-4aa9-9082-e8fe03cef4c6",
+      "revision": "7fa4a46072b10c6a2013bf43fd52d37793c577f2",
+      "state": "FINISHED",
+      "operations": [],
+      "report_sha256": "dd1308997383e011d4227978b43fe20bc08485b5fa6adb258129fe417182b049",
+      "passed": true,
+      "elapsed": 6.224,
+      "detail_sha256": "37053a71029d1ab2ac29cff5cb8a17052d89904948d675302651ba93c0a7c0d0",
+      "receipt_counts": []
+    },
+    "lrm_imports": {
+      "section": "4.15",
+      "pages": "79–83",
+      "items": [
+        "CMP-LRM244-METHOD-DICTIONARY-HAS-KEY",
+        "CMP-LRM244-SYNTAX-INTEGER-OCTAL",
+        "CMP-LRM244-SYNTAX-INTEGER-HEXADECIMAL",
+        "CMP-LRM244-SYNTAX-URI-MMD",
+        "CMP-LRM244-FUNCTION-LOADDICTIONARY"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "e8c7a5853a8d37f5fcabbc37d687640f8dbc0179683634f969b8eb5886f74c51",
+      "executed_source_sha256": "e8c7a5853a8d37f5fcabbc37d687640f8dbc0179683634f969b8eb5886f74c51",
+      "execution": "15d574a6-8ca3-46ec-831d-fdf876722e8c",
+      "revision": "cf0dea8a11384804a7badf8f11578d9b8fe573e0",
+      "state": "FINISHED",
+      "operations": [],
+      "report_sha256": "e5298cf6ed69d74ca24a45c3052a3ab48db17c9784eee550a8a729a67f327d13",
+      "passed": true,
+      "elapsed": 5.985,
+      "detail_sha256": "9b59c5620f390e8aa3143fc688606abd82b6f119904e651cb5ce0ab2eef02575",
+      "receipt_counts": []
+    },
+    "lrm_databases": {
+      "section": "4.15",
+      "pages": "78–81",
+      "items": [
+        "CMP-LRM244-DATABASE-SCDB",
+        "CMP-LRM244-DATABASE-GDB",
+        "CMP-LRM244-METHOD-DICTIONARY-HAS-KEY"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "932646b47c2a918ae29eb1ea76b346d63cc24c401a000538f86397c934bd13ef",
+      "executed_source_sha256": "932646b47c2a918ae29eb1ea76b346d63cc24c401a000538f86397c934bd13ef",
+      "execution": "ad7c4142-5787-4688-8b63-bd1be19c2778",
+      "revision": "592e285f87db8a7e0e36b71a2d0e5531c32c53ef",
+      "state": "FINISHED",
+      "operations": [],
+      "report_sha256": "cba37673971794bf1ec0d880b21f9023930d1d0e65e26aea8480f65e5fea1e5d",
+      "passed": true,
+      "elapsed": 3.899,
+      "detail_sha256": "e43b477c59102cd4d1875cc2e06d53c0e292d0d81ea689933fb2ef2dfa72cf54",
+      "receipt_counts": []
+    },
+    "lrm_metadata": {
+      "section": "4.14, 4.15",
+      "pages": "75, 80–81",
+      "items": [
+        "CMP-LRM244-DATABASE-PROC",
+        "CMP-LRM244-CONSTANT-PROC-KEY-NAME",
+        "CMP-LRM244-CONSTANT-PROC-KEY-PARENT",
+        "CMP-LRM244-CONSTANT-PROC-KEY-STEP",
+        "CMP-LRM244-CONSTANT-PROC-KEY-PREV-STEP",
+        "CMP-LRM244-FUNCTION-DISPLAYSTEP",
+        "CMP-LRM244-FUNCTION-CANDIDATE-STEP"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "c675aa1b9971ab433b08ecd9fec631ab91cd58f6e45417ba61b3d18494fb0d62",
+      "executed_source_sha256": "c675aa1b9971ab433b08ecd9fec631ab91cd58f6e45417ba61b3d18494fb0d62",
+      "execution": "99fb45ac-3282-487d-8f7f-6ce1c4c9ea0a",
+      "revision": "b152494a2851f43d5d69d5480ac7e86c4922e52f",
+      "state": "FINISHED",
+      "operations": [],
+      "report_sha256": "6b42025db74b0dbc97658329994a2e121baa791caeee6e4ff8d8ca9aa63fcc25",
+      "passed": true,
+      "elapsed": 5.17,
+      "detail_sha256": "b71d7b4fcf91f0c73fe931142e77f5913966fde07afa213911962f6e0314066d",
+      "receipt_counts": []
+    },
+    "lrm_defaults": {
+      "section": "3",
+      "pages": "26–31",
+      "items": [
+        "CMP-LRM244-FUNCTION-CHANGELANGUAGECONFIG",
+        "CMP-LRM244-MODIFIER-WAIT",
+        "CMP-LRM244-MODIFIER-NOTIFY",
+        "CMP-LRM244-EXAMPLE-020"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "629505a33502170642d12acba16ec483f2a45ed1b6d121efc37cf4241aae4d26",
+      "executed_source_sha256": "629505a33502170642d12acba16ec483f2a45ed1b6d121efc37cf4241aae4d26",
+      "execution": "979fb071-37dd-492c-9601-7ca45a41efab",
+      "revision": "0eb253aa325d3a42f7aa4a71f631437147eb80d6",
+      "state": "FINISHED",
+      "operations": [],
+      "report_sha256": "7ead89590f6ad0b2d8c07b677527d752cbe3dfcd4ffe109c4e9d2480eae50afc",
+      "passed": true,
+      "elapsed": 3.58,
+      "detail_sha256": "8f56c545b94e02623c8ec35a1013db8e9a681a4d132446d18023e5f6caec0ada",
+      "receipt_counts": []
+    },
+    "lrm_freshness": {
+      "section": "4.2",
+      "pages": "36–38",
+      "items": [
+        "CMP-LRM244-FUNCTION-GETTM",
+        "CMP-LRM244-FUNCTION-SEND",
+        "CMP-LRM244-TYPE-DRIVEREXCEPTION",
+        "CMP-LRM244-MODIFIER-WAIT"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "c0395ae6b00619d5edba8a28f017345d96b0e3b13ba64029269b110048506691",
+      "executed_source_sha256": "c0395ae6b00619d5edba8a28f017345d96b0e3b13ba64029269b110048506691",
+      "execution": "f17643ae-4d03-442b-af4b-3f766474fdb8",
+      "revision": "76b6f2b1744e326b34c8898088e5a991cad41290",
+      "state": "FINISHED",
+      "operations": [
+        "4bb7c972-5272-4cda-bed6-7cd542de2d6b",
+        "67af238c-4ba7-4be9-afd5-9425e8404d67"
+      ],
+      "report_sha256": "999dbdb9609982c304c31d958bf9d520f629e68b664ed9d566652395cddbdb16",
+      "passed": true,
+      "elapsed": 11.937,
+      "detail_sha256": "a25743d239b978f2e42ff68fa435f6232e1afbd13dbaf52d09cdb30f864542cb",
+      "receipt_counts": [
+        5,
+        5
+      ]
+    },
+    "lrm_exports": {
+      "section": "Appendices A–D",
+      "pages": "104–118",
+      "items": [],
+      "expected": "FINISHED",
+      "source_sha256": "af78f71486c6993d0fba1334392e1c80216b9795e5310b7593345d11db01bcac",
+      "executed_source_sha256": "af78f71486c6993d0fba1334392e1c80216b9795e5310b7593345d11db01bcac",
+      "execution": "b11c95b6-9a19-4ff1-a6a2-c2e871b17f53",
+      "revision": "2bc3ad0c6161f19c3ab9df4dbf0eb09cd72d8e18",
+      "state": "FINISHED",
+      "operations": [],
+      "report_sha256": "58c4fae697940700900fb56854a805fae8009b509ddf3a8e5489b86265df8fb3",
+      "passed": true,
+      "elapsed": 4.224,
+      "detail_sha256": "1617784625f10ea1aa2b687db7d58d291d8a2b7f7506775c29ac2cdad28765e1",
+      "receipt_counts": []
+    },
+    "lrm_failure": {
+      "section": "2.1.12",
+      "pages": "24–25",
+      "items": [],
+      "expected": "ERROR",
+      "source_sha256": "036fbca4190426493c79b588214b977c646fd4a7d44f4d5bcaa8447642809206",
+      "executed_source_sha256": "036fbca4190426493c79b588214b977c646fd4a7d44f4d5bcaa8447642809206",
+      "execution": "78515f5a-4ac1-4301-b16c-39728e6a04ae",
+      "revision": "d89dd150e7b430bf2cc81875e3f92c58d7727fd9",
+      "state": "ERROR",
+      "operations": [],
+      "report_sha256": "555b32c5f5bfec9cb19556c5b5e0ec5edad59e00dd252f5780331f9896b2125c",
+      "passed": true,
+      "elapsed": 3.741,
+      "detail_sha256": "158342e09bda5c790e79d6a10aacd6a08892616be09f84fd810f65b1690723fe",
+      "receipt_counts": []
+    },
+    "lrm_suite_python": {
+      "section": "2",
+      "pages": "14–25",
+      "items": [
+        "CMP-LRM244-EXAMPLE-001",
+        "CMP-LRM244-EXAMPLE-002",
+        "CMP-LRM244-EXAMPLE-003",
+        "CMP-LRM244-EXAMPLE-004",
+        "CMP-LRM244-EXAMPLE-005",
+        "CMP-LRM244-EXAMPLE-006",
+        "CMP-LRM244-EXAMPLE-007",
+        "CMP-LRM244-EXAMPLE-008",
+        "CMP-LRM244-EXAMPLE-009",
+        "CMP-LRM244-EXAMPLE-010",
+        "CMP-LRM244-EXAMPLE-011",
+        "CMP-LRM244-EXAMPLE-012",
+        "CMP-LRM244-EXAMPLE-013",
+        "CMP-LRM244-EXAMPLE-014",
+        "CMP-LRM244-EXAMPLE-015",
+        "CMP-LRM244-EXAMPLE-016",
+        "CMP-LRM244-EXAMPLE-017",
+        "CMP-LRM244-EXAMPLE-018",
+        "CMP-LRM244-METHOD-CONVERSION-BIN",
+        "CMP-LRM244-METHOD-CONVERSION-HEX",
+        "CMP-LRM244-METHOD-CONVERSION-OCT",
+        "CMP-LRM244-METHOD-CONVERSION-RANGE",
+        "CMP-LRM244-METHOD-CONVERSION-REPR",
+        "CMP-LRM244-METHOD-CONVERSION-STR",
+        "CMP-LRM244-METHOD-DICTIONARY-HAS-KEY",
+        "CMP-LRM244-METHOD-DICTIONARY-KEYS",
+        "CMP-LRM244-METHOD-MATH-ABS",
+        "CMP-LRM244-METHOD-MATH-ACOS",
+        "CMP-LRM244-METHOD-MATH-ASIN",
+        "CMP-LRM244-METHOD-MATH-ATAN",
+        "CMP-LRM244-METHOD-MATH-CEIL",
+        "CMP-LRM244-METHOD-MATH-COS",
+        "CMP-LRM244-METHOD-MATH-DEGREES",
+        "CMP-LRM244-METHOD-MATH-EXP",
+        "CMP-LRM244-METHOD-MATH-FLOOR",
+        "CMP-LRM244-METHOD-MATH-LOG",
+        "CMP-LRM244-METHOD-MATH-LOG10",
+        "CMP-LRM244-METHOD-MATH-MAX",
+        "CMP-LRM244-METHOD-MATH-MIN",
+        "CMP-LRM244-METHOD-MATH-POW",
+        "CMP-LRM244-METHOD-MATH-RADIANS",
+        "CMP-LRM244-METHOD-MATH-ROUND",
+        "CMP-LRM244-METHOD-MATH-SIN",
+        "CMP-LRM244-METHOD-MATH-SQRT",
+        "CMP-LRM244-METHOD-MATH-TAN",
+        "CMP-LRM244-METHOD-STRING-CAPITALIZE",
+        "CMP-LRM244-METHOD-STRING-CENTER",
+        "CMP-LRM244-METHOD-STRING-ENDSWITH",
+        "CMP-LRM244-METHOD-STRING-FIND",
+        "CMP-LRM244-METHOD-STRING-ISALPHA",
+        "CMP-LRM244-METHOD-STRING-ISDIGIT",
+        "CMP-LRM244-METHOD-STRING-ISLOWER",
+        "CMP-LRM244-METHOD-STRING-ISSPACE",
+        "CMP-LRM244-METHOD-STRING-ISUPPER",
+        "CMP-LRM244-METHOD-STRING-LOWER",
+        "CMP-LRM244-METHOD-STRING-REPLACE",
+        "CMP-LRM244-METHOD-STRING-STARTSWITH",
+        "CMP-LRM244-METHOD-STRING-UPPER",
+        "CMP-LRM244-OPERATOR-PYTHON-ADD",
+        "CMP-LRM244-OPERATOR-PYTHON-AND",
+        "CMP-LRM244-OPERATOR-PYTHON-BITWISE-AND",
+        "CMP-LRM244-OPERATOR-PYTHON-BITWISE-OR",
+        "CMP-LRM244-OPERATOR-PYTHON-DIVIDE",
+        "CMP-LRM244-OPERATOR-PYTHON-EQUAL",
+        "CMP-LRM244-OPERATOR-PYTHON-GREATER",
+        "CMP-LRM244-OPERATOR-PYTHON-GREATER-EQUAL",
+        "CMP-LRM244-OPERATOR-PYTHON-LEGACY-NOT-EQUAL",
+        "CMP-LRM244-OPERATOR-PYTHON-LESS",
+        "CMP-LRM244-OPERATOR-PYTHON-LESS-EQUAL",
+        "CMP-LRM244-OPERATOR-PYTHON-MODULUS",
+        "CMP-LRM244-OPERATOR-PYTHON-MULTIPLY",
+        "CMP-LRM244-OPERATOR-PYTHON-NOT",
+        "CMP-LRM244-OPERATOR-PYTHON-NOT-EQUAL",
+        "CMP-LRM244-OPERATOR-PYTHON-OR",
+        "CMP-LRM244-OPERATOR-PYTHON-POWER",
+        "CMP-LRM244-OPERATOR-PYTHON-SUBTRACT",
+        "CMP-LRM244-OPERATOR-STRING-CONCAT",
+        "CMP-LRM244-SECTION-2-1-001",
+        "CMP-LRM244-SECTION-2-1-1-002",
+        "CMP-LRM244-SECTION-2-1-10-011",
+        "CMP-LRM244-SECTION-2-1-11-012",
+        "CMP-LRM244-SECTION-2-1-12-013",
+        "CMP-LRM244-SECTION-2-1-13-014",
+        "CMP-LRM244-SECTION-2-1-2-003",
+        "CMP-LRM244-SECTION-2-1-3-004",
+        "CMP-LRM244-SECTION-2-1-4-005",
+        "CMP-LRM244-SECTION-2-1-5-006",
+        "CMP-LRM244-SECTION-2-1-6-007",
+        "CMP-LRM244-SECTION-2-1-7-008",
+        "CMP-LRM244-SECTION-2-1-8-009",
+        "CMP-LRM244-SECTION-2-1-9-010",
+        "CMP-LRM244-SYNTAX-BREAK",
+        "CMP-LRM244-SYNTAX-CASE-SENSITIVE-NAMES",
+        "CMP-LRM244-SYNTAX-CONTINUE",
+        "CMP-LRM244-SYNTAX-DICTIONARY-LITERAL",
+        "CMP-LRM244-SYNTAX-DICTIONARY-LOOKUP",
+        "CMP-LRM244-SYNTAX-DOCSTRING-COMMENT",
+        "CMP-LRM244-SYNTAX-DYNAMIC-ASSIGNMENT",
+        "CMP-LRM244-SYNTAX-FOR-IN",
+        "CMP-LRM244-SYNTAX-FUNCTION-DEFINITION",
+        "CMP-LRM244-SYNTAX-IF-ELIF-ELSE",
+        "CMP-LRM244-SYNTAX-IMPORT",
+        "CMP-LRM244-SYNTAX-INDENTED-BLOCK",
+        "CMP-LRM244-SYNTAX-INDEX",
+        "CMP-LRM244-SYNTAX-INTEGER-BINARY",
+        "CMP-LRM244-SYNTAX-INTEGER-HEXADECIMAL",
+        "CMP-LRM244-SYNTAX-INTEGER-OCTAL",
+        "CMP-LRM244-SYNTAX-LINE-COMMENT",
+        "CMP-LRM244-SYNTAX-LIST-LITERAL",
+        "CMP-LRM244-SYNTAX-MULTILINE-BACKSLASH",
+        "CMP-LRM244-SYNTAX-MULTILINE-COMMA",
+        "CMP-LRM244-SYNTAX-MULTILINE-STRING-PLUS",
+        "CMP-LRM244-SYNTAX-MULTIPLE-ASSIGNMENT",
+        "CMP-LRM244-SYNTAX-QUALIFIED-ACCESS",
+        "CMP-LRM244-SYNTAX-SLICE",
+        "CMP-LRM244-SYNTAX-WHILE",
+        "CMP-LRM244-TYPE-BOOLEAN",
+        "CMP-LRM244-TYPE-DICTIONARY",
+        "CMP-LRM244-TYPE-FLOAT",
+        "CMP-LRM244-TYPE-INTEGER",
+        "CMP-LRM244-TYPE-LIST",
+        "CMP-LRM244-TYPE-STRING"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "5593ea430b5eea9c99736cf8885f312aa98fd2561272a7d8d997002b7cf92010",
+      "executed_source_sha256": "5593ea430b5eea9c99736cf8885f312aa98fd2561272a7d8d997002b7cf92010",
+      "execution": "dfbc7a26-7c8c-41f0-91cc-ca27bb54437f",
+      "revision": "4f8a2b71cb80a0be4dd86d6aece1adde5b87685c",
+      "state": "FINISHED",
+      "operations": [],
+      "report_sha256": "86b24414af52f47f65b12f7ff029025962104c014a5b60e3c9a7bc3aff563af7",
+      "passed": true,
+      "elapsed": 3.972,
+      "detail_sha256": "e54f3511b237e66fba80736f60606a9e0b0ba46f2ed748a0ef9280e09e873125",
+      "receipt_counts": []
+    },
+    "lrm_suite_time": {
+      "section": "4.1",
+      "pages": "32–35",
+      "items": [
+        "CMP-LRM244-CONSTANT-TIME-HOUR",
+        "CMP-LRM244-CONSTANT-TIME-MINUTE",
+        "CMP-LRM244-CONSTANT-TIME-NOW",
+        "CMP-LRM244-CONSTANT-TIME-SECOND",
+        "CMP-LRM244-CONSTANT-TIME-TODAY",
+        "CMP-LRM244-CONSTANT-TIME-TOMORROW",
+        "CMP-LRM244-CONSTANT-TIME-YESTERDAY",
+        "CMP-LRM244-EXAMPLE-026",
+        "CMP-LRM244-EXAMPLE-027",
+        "CMP-LRM244-EXAMPLE-028",
+        "CMP-LRM244-EXAMPLE-029",
+        "CMP-LRM244-METHOD-TIME-ABS",
+        "CMP-LRM244-METHOD-TIME-FMT",
+        "CMP-LRM244-METHOD-TIME-HOUR",
+        "CMP-LRM244-METHOD-TIME-ISREL",
+        "CMP-LRM244-METHOD-TIME-JULIANDAY",
+        "CMP-LRM244-METHOD-TIME-MINUTE",
+        "CMP-LRM244-METHOD-TIME-MONTH",
+        "CMP-LRM244-METHOD-TIME-REL",
+        "CMP-LRM244-METHOD-TIME-SECOND",
+        "CMP-LRM244-METHOD-TIME-YEAR",
+        "CMP-LRM244-OPERATOR-TIME-ADD",
+        "CMP-LRM244-OPERATOR-TIME-MULTIPLY",
+        "CMP-LRM244-OPERATOR-TIME-SUBTRACT",
+        "CMP-LRM244-SECTION-4-1-022",
+        "CMP-LRM244-SECTION-4-1-1-023",
+        "CMP-LRM244-SYNTAX-ABSOLUTE-TIME-COLON-DMY",
+        "CMP-LRM244-SYNTAX-ABSOLUTE-TIME-COLON-SLASH",
+        "CMP-LRM244-SYNTAX-ABSOLUTE-TIME-COLON-YMD",
+        "CMP-LRM244-SYNTAX-ABSOLUTE-TIME-DMY",
+        "CMP-LRM244-SYNTAX-ABSOLUTE-TIME-SLASH",
+        "CMP-LRM244-SYNTAX-ABSOLUTE-TIME-YMD",
+        "CMP-LRM244-SYNTAX-RELATIVE-TIME-DAYS",
+        "CMP-LRM244-SYNTAX-RELATIVE-TIME-SECONDS",
+        "CMP-LRM244-SYNTAX-TIME-OUTPUT-DAY",
+        "CMP-LRM244-SYNTAX-TIME-OUTPUT-HOUR",
+        "CMP-LRM244-SYNTAX-TIME-OUTPUT-MINUTE",
+        "CMP-LRM244-SYNTAX-TIME-OUTPUT-MONTH-ABBREVIATED",
+        "CMP-LRM244-SYNTAX-TIME-OUTPUT-MONTH-NUMERIC",
+        "CMP-LRM244-SYNTAX-TIME-OUTPUT-SECOND",
+        "CMP-LRM244-SYNTAX-TIME-OUTPUT-YEAR",
+        "CMP-LRM244-TYPE-TIME"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "18c225d7cce8102df4ee67dded24111b8acb6e027fadeb77ff5cd2e8a59f6dae",
+      "executed_source_sha256": "18c225d7cce8102df4ee67dded24111b8acb6e027fadeb77ff5cd2e8a59f6dae",
+      "execution": "fcc99fdb-92b7-439e-9a80-3a855177a357",
+      "revision": "c130cd2c4e7ad2dda17d0f799e0fd449fd311424",
+      "state": "FINISHED",
+      "operations": [],
+      "report_sha256": "8ca65e98ad553ea4227cab7643ad26dabea4434377d97b6c899ef336275f60cd",
+      "passed": true,
+      "elapsed": 5.977,
+      "detail_sha256": "d5629fb26bf63c076fff6c0b29676045c3e7fa23c26f08751fa76fd33bbbe550",
+      "receipt_counts": []
+    },
+    "lrm_suite_data": {
+      "section": "4.19",
+      "pages": "95–99",
+      "items": [
+        "CMP-LRM244-CONSTANT-SCOPE-GLOBAL",
+        "CMP-LRM244-EXAMPLE-177",
+        "CMP-LRM244-EXAMPLE-178",
+        "CMP-LRM244-EXAMPLE-179",
+        "CMP-LRM244-EXAMPLE-180",
+        "CMP-LRM244-EXAMPLE-181",
+        "CMP-LRM244-EXAMPLE-182",
+        "CMP-LRM244-EXAMPLE-183",
+        "CMP-LRM244-EXAMPLE-184",
+        "CMP-LRM244-EXAMPLE-185",
+        "CMP-LRM244-EXAMPLE-186",
+        "CMP-LRM244-EXAMPLE-187",
+        "CMP-LRM244-EXAMPLE-188",
+        "CMP-LRM244-EXAMPLE-189",
+        "CMP-LRM244-EXAMPLE-190",
+        "CMP-LRM244-FUNCTION-ADDSHAREDDATASCOPE",
+        "CMP-LRM244-FUNCTION-CLEARSHAREDDATA",
+        "CMP-LRM244-FUNCTION-CLEARSHAREDDATASCOPES",
+        "CMP-LRM244-FUNCTION-GETSHAREDDATA",
+        "CMP-LRM244-FUNCTION-GETSHAREDDATAKEYS",
+        "CMP-LRM244-FUNCTION-GETSHAREDDATASCOPES",
+        "CMP-LRM244-FUNCTION-SETSHAREDDATA",
+        "CMP-LRM244-SECTION-4-19-1-130",
+        "CMP-LRM244-SECTION-4-19-2-131",
+        "CMP-LRM244-SECTION-4-19-3-132",
+        "CMP-LRM244-SECTION-4-19-4-133",
+        "CMP-LRM244-SECTION-4-19-5-134",
+        "CMP-LRM244-SYNTAX-SHARED-TEST-AND-SET",
+        "CMP-LRM244-TYPE-PRIMITIVESHAREDVALUE"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "bb09d0f43e4b5a994f36f56cdf193bb6075216fcbfa914f99c8ac9ce8885263d",
+      "executed_source_sha256": "bb09d0f43e4b5a994f36f56cdf193bb6075216fcbfa914f99c8ac9ce8885263d",
+      "execution": "611db6ff-591a-4eac-97df-dc88a8248c6a",
+      "revision": "7f76d8b184587c3d5ae08e4744d6230705d06efb",
+      "state": "FINISHED",
+      "operations": [],
+      "report_sha256": "be92d0d096ce622f993801e34021f635b7ae199de133884f91fd76b02021a47e",
+      "passed": true,
+      "elapsed": 38.181,
+      "detail_sha256": "da2f4bbcddcc48bf8307ae4391bdd924231bc5bbaa3d9c0d8c6ce069f2ebfdf9",
+      "receipt_counts": []
+    },
+    "lrm_suite_files": {
+      "section": "4.17",
+      "pages": "90–92",
+      "items": [
+        "CMP-LRM244-CONSTANT-FILE-MODE-APPEND",
+        "CMP-LRM244-CONSTANT-FILE-MODE-READ",
+        "CMP-LRM244-CONSTANT-FILE-MODE-READ-WRITE",
+        "CMP-LRM244-CONSTANT-FILE-MODE-WRITE",
+        "CMP-LRM244-EXAMPLE-162",
+        "CMP-LRM244-EXAMPLE-163",
+        "CMP-LRM244-EXAMPLE-164",
+        "CMP-LRM244-EXAMPLE-165",
+        "CMP-LRM244-EXAMPLE-166",
+        "CMP-LRM244-EXAMPLE-167",
+        "CMP-LRM244-EXAMPLE-168",
+        "CMP-LRM244-FUNCTION-CANDIDATE-FILE",
+        "CMP-LRM244-FUNCTION-CLOSEFILE",
+        "CMP-LRM244-FUNCTION-DELETEFILE",
+        "CMP-LRM244-FUNCTION-OPENFILE",
+        "CMP-LRM244-FUNCTION-READDIRECTORY",
+        "CMP-LRM244-FUNCTION-READFILE",
+        "CMP-LRM244-FUNCTION-WRITEFILE",
+        "CMP-LRM244-METHOD-FILE-BASENAME",
+        "CMP-LRM244-METHOD-FILE-CANREAD",
+        "CMP-LRM244-METHOD-FILE-CANWRITE",
+        "CMP-LRM244-METHOD-FILE-DIRNAME",
+        "CMP-LRM244-METHOD-FILE-EXISTS",
+        "CMP-LRM244-METHOD-FILE-FILENAME",
+        "CMP-LRM244-METHOD-FILE-ISDIR",
+        "CMP-LRM244-METHOD-FILE-ISFILE",
+        "CMP-LRM244-METHOD-FILE-ISOPEN",
+        "CMP-LRM244-MODIFIER-MODE",
+        "CMP-LRM244-OPERATOR-FILE-PATH-APPEND",
+        "CMP-LRM244-SECTION-4-17-1-116",
+        "CMP-LRM244-SECTION-4-17-115",
+        "CMP-LRM244-SECTION-4-17-2-117",
+        "CMP-LRM244-SECTION-4-17-3-118",
+        "CMP-LRM244-SECTION-4-17-4-119",
+        "CMP-LRM244-SECTION-4-17-5-120",
+        "CMP-LRM244-SECTION-4-17-6-121",
+        "CMP-LRM244-SECTION-4-17-7-122",
+        "CMP-LRM244-SECTION-4-17-8-123",
+        "CMP-LRM244-TYPE-FILE",
+        "CMP-LRM244-TYPE-FILEHANDLE"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "8a5530c31bd212ff907ff6a6c30db90d1db1bf424069667f8c289e854501a1af",
+      "executed_source_sha256": "8a5530c31bd212ff907ff6a6c30db90d1db1bf424069667f8c289e854501a1af",
+      "execution": "d56108f7-7e94-43bf-9222-1c30713b8ea8",
+      "revision": "39f918002a257887cd544cd0a83e00405fd6b142",
+      "state": "FINISHED",
+      "operations": [],
+      "report_sha256": "2f2ca378a2bf760d9008ca71b620fddc2418db91d8838f5b7a44ec1ce42d5128",
+      "passed": true,
+      "elapsed": 16.452,
+      "detail_sha256": "713758712028c531ac82abc341a8d3e161bfe85a5919790d919dc93f2ee4eee7",
+      "receipt_counts": []
+    },
+    "lrm_atomic_block": {
+      "section": "4.5",
+      "pages": "48–55",
+      "items": [
+        "CMP-LRM244-FUNCTION-SEND",
+        "CMP-LRM244-MODIFIER-BLOCK",
+        "CMP-LRM244-KEYWORD-ARGUMENT-GROUP"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "94246d613a96c64f1cfb3b5a97550b0857e7685dca0b248e257d000359f2b625",
+      "executed_source_sha256": "94246d613a96c64f1cfb3b5a97550b0857e7685dca0b248e257d000359f2b625",
+      "execution": "9551db8d-1805-497b-b5f0-f9296eea3233",
+      "revision": "3714e82c1d5b6a6f5fbfff1c1750473c56208004",
+      "state": "FINISHED",
+      "operations": [
+        "37754317-1ed1-444f-9119-50555c304b9f"
+      ],
+      "report_sha256": "94ee2bdac2c397603bfc03cd78856e09a4f2aec784cf5925cae24381e547f391",
+      "passed": true,
+      "elapsed": 5.714,
+      "detail_sha256": "59758ab271fcf9a755158ec8f6ecf5832a88374e8c7e5da916db6f27f8b0dca5",
+      "receipt_counts": [
+        9
+      ]
+    },
+    "lrm_grouped_pair": {
+      "section": "4.5",
+      "pages": "48–55",
+      "items": [
+        "CMP-LRM244-FUNCTION-SEND",
+        "CMP-LRM244-MODIFIER-GROUP",
+        "CMP-LRM244-KEYWORD-ARGUMENT-GROUP"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "2991e5ca1e334f60a7f99b1c5b6261cc35ee1fff23531a6dc4b8655282d5d14e",
+      "executed_source_sha256": "2991e5ca1e334f60a7f99b1c5b6261cc35ee1fff23531a6dc4b8655282d5d14e",
+      "execution": "cd904bcf-ab32-4349-a646-732629e9367d",
+      "revision": "ec293af21d3904007caaf271a66083dedf3b53b0",
+      "state": "FINISHED",
+      "operations": [
+        "11923f74-190c-4398-838c-7dcd434a1179"
+      ],
+      "report_sha256": "2f0be1277508748856e0396d18182dedd4affb1a0df3252eaf0ab363bd508642",
+      "passed": true,
+      "elapsed": 5.597,
+      "detail_sha256": "ec099205f7294bc61f5f53015117d4879cbc6bac568a5d8c931e094bf412e2c0",
+      "receipt_counts": [
+        10
+      ]
+    },
+    "lrm_block_repeat": {
+      "section": "4.5",
+      "pages": "48–55",
+      "items": [
+        "CMP-LRM244-FUNCTION-SEND",
+        "CMP-LRM244-MODIFIER-BLOCK",
+        "CMP-LRM244-KEYWORD-ARGUMENT-GROUP"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "d986f9a364d59c4d791418d955bc349ad6d2a8fde2a1f8ee110f00c12ad963ac",
+      "executed_source_sha256": "d986f9a364d59c4d791418d955bc349ad6d2a8fde2a1f8ee110f00c12ad963ac",
+      "execution": "c94f72ae-1844-4b0c-81bd-547081995444",
+      "revision": "3ebaafa634159ec275cb98692231c61b87323dc7",
+      "state": "FINISHED",
+      "operations": [
+        "450e5187-ed99-458c-a51b-8c681bc386b3"
+      ],
+      "report_sha256": "e12ccc867313c4ffd3d3005375c4a146a5872a4e2c61f55392c2c6717baecdec",
+      "passed": true,
+      "elapsed": 6.443,
+      "detail_sha256": "480913a4108e08374ab4ef1236d19826403ea780d9bbfccc86375d5b8e7892b7",
+      "receipt_counts": [
+        9
+      ]
+    },
+    "lrm_block_recover": {
+      "section": "4.5",
+      "pages": "48–55",
+      "items": [
+        "CMP-LRM244-FUNCTION-SEND",
+        "CMP-LRM244-MODIFIER-BLOCK",
+        "CMP-LRM244-KEYWORD-ARGUMENT-GROUP"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "3fd9049bdc6fffd04a3faaacec4ec2a84c1ed68128b90e46cfde17f739da04c3",
+      "executed_source_sha256": "3fd9049bdc6fffd04a3faaacec4ec2a84c1ed68128b90e46cfde17f739da04c3",
+      "execution": "bb019229-7ae9-4806-b7b7-12b9ae46530f",
+      "revision": "b05c0977a475d206c77a78205635853d0167bc28",
+      "state": "FINISHED",
+      "operations": [
+        "9409d157-987e-45ab-aa34-12191e9607d8"
+      ],
+      "report_sha256": "01bb15d13dbac753991f745b22ccee867292085464cf2f934044d33bffae54fe",
+      "passed": true,
+      "elapsed": 6.479,
+      "detail_sha256": "f40e2f4f768cd9afaabca559f951a95621401be92f1857af3c1c44a083ddf422",
+      "receipt_counts": [
+        9
+      ]
+    },
+    "lrm_load_only": {
+      "section": "4.5",
+      "pages": "48–55",
+      "items": [
+        "CMP-LRM244-FUNCTION-SEND",
+        "CMP-LRM244-MODIFIER-LOADONLY"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "2a09c4054aa44e082f7ab130ae3f7f484890196e0e1e2a9be7960fc4b05e8c31",
+      "executed_source_sha256": "2a09c4054aa44e082f7ab130ae3f7f484890196e0e1e2a9be7960fc4b05e8c31",
+      "execution": "31fc8d70-e448-487e-a70b-02e5b3590d5b",
+      "revision": "9bb1631b63d2ba2b61c2853719c7b8ac3a8c7689",
+      "state": "FINISHED",
+      "operations": [
+        "4462f9ee-693c-436f-a4a1-444b44db6473",
+        "4f5eced9-3e05-4e8b-824d-0742c3367774"
+      ],
+      "report_sha256": "a112906f838b9202cbe9bf7d3a97d9859f476f34912c6937e5fd666e8d1579b4",
+      "passed": true,
+      "elapsed": 8.561,
+      "detail_sha256": "677ca163257af22a243e62c04417ce4376ae6fae0fd4a7447391c52ca1586066",
+      "receipt_counts": [
+        5,
+        2
+      ]
+    },
+    "lrm_time_tag": {
+      "section": "4.5",
+      "pages": "48–55",
+      "items": [
+        "CMP-LRM244-FUNCTION-SEND",
+        "CMP-LRM244-MODIFIER-TIME",
+        "CMP-LRM244-MODIFIER-RELEASETIME"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "48748f4aeae7fd2db858e9d18b523c5cec25f3ec4424164ab00874a2a9e82f5d",
+      "executed_source_sha256": "48748f4aeae7fd2db858e9d18b523c5cec25f3ec4424164ab00874a2a9e82f5d",
+      "execution": "22febb56-2e0b-4c55-84f6-4314d089f63e",
+      "revision": "d8340dad184af115903ffa429b6e2c06c2f5eb7d",
+      "state": "FINISHED",
+      "operations": [
+        "3001ce84-45df-4c92-8dcf-8826a2259725"
+      ],
+      "report_sha256": "8d2ae08eed158f93ae5ac554f34f82f0ac6e6d4a11d47a71ce3e6aeca2af7da9",
+      "passed": true,
+      "elapsed": 6.121,
+      "detail_sha256": "f9e35f1a6d162f1cc8ef825236557ff35d761eedf9a741f9bb230e78c34897bd",
+      "receipt_counts": [
+        5
+      ]
+    },
+    "lrm_child_manual": {
+      "section": "4.16",
+      "pages": "88–89",
+      "items": [
+        "CMP-LRM244-FUNCTION-STARTPROC",
+        "CMP-LRM244-MODIFIER-AUTOMATIC",
+        "CMP-LRM244-MODIFIER-BLOCKING"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "b1c4fea5459962d969b282d457c4b7c5f27a04c7eef0e178bbf21ee87c4facaf",
+      "executed_source_sha256": "b1c4fea5459962d969b282d457c4b7c5f27a04c7eef0e178bbf21ee87c4facaf",
+      "execution": "60ba4583-ae01-4404-9cea-61fb6fa90de4",
+      "revision": "d426a672f87611ed8f37496f1911ffdd4922fb07",
+      "state": "FINISHED",
+      "operations": [],
+      "report_sha256": "fdc0cca5cf62f1f76f152dc112be7c3cb6772c7e96f47b4913b1855f1f8fddb5",
+      "passed": true,
+      "elapsed": 16.291,
+      "detail_sha256": "d064b795429426881d748acc7cc2a7864477bb0916868e4f422fbd358de52dd0",
+      "receipt_counts": []
+    },
+    "lrm_child_async": {
+      "section": "4.16",
+      "pages": "88–89",
+      "items": [
+        "CMP-LRM244-FUNCTION-STARTPROC",
+        "CMP-LRM244-MODIFIER-BLOCKING",
+        "CMP-LRM244-OUTCOME-STARTPROC-TRUE"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "61cd222594cf96b90269070d681ca7572bf01e9773f749288ec874cd5711d704",
+      "executed_source_sha256": "61cd222594cf96b90269070d681ca7572bf01e9773f749288ec874cd5711d704",
+      "execution": "60457e88-575a-4a23-bfe8-2bee52efb83c",
+      "revision": "505ab28e2e6f0c41bb2c018c1c91c8cd6ee67fc6",
+      "state": "FINISHED",
+      "operations": [],
+      "report_sha256": "2ec9e28217ff7b037e5ed73a3acdc3cf8c7e802d06b0429b47dc5106d789b155",
+      "passed": true,
+      "elapsed": 15.084,
+      "detail_sha256": "b825976d55a8a621cacf7564862fc0d4d2a8cfaac961255af5d3b0c4e10fa33b",
+      "receipt_counts": []
+    },
+    "lrm_child_fault": {
+      "section": "4.16",
+      "pages": "88–89",
+      "items": [
+        "CMP-LRM244-FUNCTION-STARTPROC",
+        "CMP-LRM244-MODIFIER-BLOCKING"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "e8ceddddecf7af05a62860b97bffb81f1c4d74cd88f6861e76f39c858dfad645",
+      "executed_source_sha256": "e8ceddddecf7af05a62860b97bffb81f1c4d74cd88f6861e76f39c858dfad645",
+      "execution": "ce17ac0d-1443-462a-b855-54fd753cf1d8",
+      "revision": "8111c736e7d4a8bf48932251d1b98ce9f9a68a23",
+      "state": "FINISHED",
+      "operations": [],
+      "report_sha256": "5485f21845ffead41d309a72b13768d06d6ec1f2863bbb09498295fa0d230cdb",
+      "passed": true,
+      "elapsed": 13.917,
+      "detail_sha256": "aee8f9d42d89197f1c7f341a064ca56e555cc3c131eb7290fc15efaf467cf8b5",
+      "receipt_counts": []
+    },
+    "lrm_child_exec": {
+      "section": "4.16",
+      "pages": "86–89",
+      "items": [
+        "CMP-LRM244-FUNCTION-STARTPROC",
+        "CMP-LRM244-OUTCOME-STARTPROC-TRUE",
+        "CMP-LRM244-MODIFIER-BLOCKING",
+        "CMP-LRM244-SYNTAX-PROCEDURE-ARGUMENT"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "fac8743b9f6fffb9a5d2bd5136ce932950a7d35bf228c21fb5b4b2d777630c49",
+      "executed_source_sha256": "fac8743b9f6fffb9a5d2bd5136ce932950a7d35bf228c21fb5b4b2d777630c49",
+      "execution": "f8a462dd-631a-47c4-8387-815a2dd5389e",
+      "revision": "cd915d7df443f39e738e70ebe8697a54770297ee",
+      "state": "FINISHED",
+      "operations": [],
+      "report_sha256": "44365ac6d6ed1cb7473a35cc17b9408badfef3309426b3827e1ae205bae12c95",
+      "passed": true,
+      "elapsed": 8.202,
+      "detail_sha256": "5c390b653fb8e3f71a8dd8969b7f7bf5884e6c9296a9a2a6c802baecd740a801",
+      "receipt_counts": []
+    },
+    "lrm_child_reopen": {
+      "section": "4.16",
+      "pages": "86–89",
+      "items": [
+        "CMP-LRM244-FUNCTION-STARTPROC",
+        "CMP-LRM244-MODIFIER-VISIBLE"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "1621fac11f7b1cc5af7d644c1e8b104f5091e2d9e53e839772bdb0de9a5586c7",
+      "executed_source_sha256": "1621fac11f7b1cc5af7d644c1e8b104f5091e2d9e53e839772bdb0de9a5586c7",
+      "execution": "3f2ac760-5d8c-4c77-b9dd-fda29f892d27",
+      "revision": "494b98e35b2e566c9733834e7ae5c3e82ccbba54",
+      "state": "FINISHED",
+      "operations": [],
+      "report_sha256": "c9a9c36f113389c4c2633e6a02b191962b97d6a5f41a08cbfbce8e6891ae16b6",
+      "passed": true,
+      "elapsed": 7.806,
+      "detail_sha256": "51518b65a71723f3e20f211954636beb70064e4d36f53f91829cee0835d03b5f",
+      "receipt_counts": []
+    },
+    "lrm_delay_recovery": {
+      "section": "4.5",
+      "pages": "48–55",
+      "items": [
+        "CMP-LRM244-FUNCTION-SEND",
+        "CMP-LRM244-MODIFIER-SENDDELAY"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "d29df12cb1e6d9ea9434e86c627b441fe5d4eafd8d1aadcbcc02bba9b60a7069",
+      "executed_source_sha256": "d29df12cb1e6d9ea9434e86c627b441fe5d4eafd8d1aadcbcc02bba9b60a7069",
+      "execution": "b046e5fd-8041-4f96-9804-224a3f8a5141",
+      "revision": "8975e0c21f3603f2ac0585531e0e38d1b0639f95",
+      "state": "FINISHED",
+      "operations": [
+        "7c8fe322-927f-41e0-81ed-e6714b8fa6d4"
+      ],
+      "report_sha256": "2b4d4f63efad4dc1633afbb0302afda5a5b85e2fc35fc98ddd2dcd985f0909f8",
+      "passed": true,
+      "elapsed": 5.62,
+      "detail_sha256": "218019741099b647e1e854c8d68eb567bad4955f785ee54284cc4cbf8d8532c7",
+      "receipt_counts": [
+        5
+      ]
+    },
+    "lrm_adjust": {
+      "section": "4.8",
+      "pages": "59–67",
+      "items": [
+        "CMP-LRM244-FUNCTION-CANDIDATE-ADJUSTLIMITS",
+        "CMP-LRM244-MODIFIER-TOLERANCE"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "c5a5e0fb7970803ca92fd72cb4201d827c39993bf7bad0db57623bc73dcd7430",
+      "executed_source_sha256": "c5a5e0fb7970803ca92fd72cb4201d827c39993bf7bad0db57623bc73dcd7430",
+      "execution": "e24ca492-0515-4cbc-8e62-7001d7c6b581",
+      "revision": "32603f46e65612112f266b2e09c0c44c10d1a756",
+      "state": "FINISHED",
+      "operations": [],
+      "report_sha256": "f53c9338ef7a4b25d340d5140230b08a613d958dc2cfbccc03d0b3fa0e03d212",
+      "passed": true,
+      "elapsed": 5.726,
+      "detail_sha256": "3a0821b1f7adc24aa38268a526de3ce394e795d104000cb6df302d5304a227d8",
+      "receipt_counts": []
+    },
+    "lrm_child_arguments": {
+      "section": "4.16",
+      "pages": "86–89",
+      "items": [
+        "CMP-LRM244-FUNCTION-STARTPROC"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "f7f0bc30bb5abfe75b06f07cd9c2e3bfdde2bb1403ddfb45683cb8f2ff121308",
+      "executed_source_sha256": "f7f0bc30bb5abfe75b06f07cd9c2e3bfdde2bb1403ddfb45683cb8f2ff121308",
+      "execution": "49fcfa54-92a5-476a-a1a7-409ad1c08c35",
+      "revision": "a7b52e33a8bfa8f8af73bce5d7a7c32c7153046b",
+      "state": "FINISHED",
+      "operations": [],
+      "report_sha256": "c614529bb20db953b30a7aa124893f9429d800f0e01f8cd00fa2e7e8285a86c1",
+      "passed": true,
+      "elapsed": 3.629,
+      "detail_sha256": "c544f0d3b6c726ea2e1c635d1923927a39e09b5c9d3c49401f0514255746bc20",
+      "receipt_counts": []
+    },
+    "lrm_build_recover": {
+      "section": "4.4–4.5",
+      "pages": "47–55",
+      "items": [
+        "CMP-LRM244-FUNCTION-BUILDTC",
+        "CMP-LRM244-SYNTAX-TRY-EXCEPT-DRIVER"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "a4ab153c2177d990db4209dce99ace4c7a717c97c313a294df111a27fbfafbd5",
+      "executed_source_sha256": "a4ab153c2177d990db4209dce99ace4c7a717c97c313a294df111a27fbfafbd5",
+      "execution": "96d77acc-162c-4faf-a49e-b0ca5022dcb1",
+      "revision": "281e6f5bddfb024298fd74abdb9f93168602bfc7",
+      "state": "FINISHED",
+      "operations": [],
+      "report_sha256": "d912cb6859c80911e3bb8c77f49803e8fded51dff78a48228cd4b85eaad768e6",
+      "passed": true,
+      "elapsed": 3.97,
+      "detail_sha256": "6db83d0d2493d7802916b2d888fd2af3ba9a898dd1ff7436bf2ce735c4bde8bd",
+      "receipt_counts": []
+    },
+    "lrm_prompt_text": {
+      "section": "4.12",
+      "pages": "70–72",
+      "items": [
+        "CMP-LRM244-FUNCTION-PROMPT",
+        "CMP-LRM244-CONSTANT-PROMPT-TYPE-ALPHA"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "6f17087c55b48628906bd7038370bbd3d416d8078769f2ce2b0d1d403d916b78",
+      "executed_source_sha256": "6f17087c55b48628906bd7038370bbd3d416d8078769f2ce2b0d1d403d916b78",
+      "execution": "a4f2503c-415b-49b9-8479-e6d21135f991",
+      "revision": "c0f73cd51ee3fff6c36a0cea962a0d21f16e7f32",
+      "state": "FINISHED",
+      "operations": [],
+      "report_sha256": "71acea34a9b017ec8b8323b2185972a2d9e2d707b894f279193fee21c4faa399",
+      "passed": true,
+      "elapsed": 5.894,
+      "detail_sha256": "d91302e6ac3055dce05b4100026354afdadd052667f2f8c0e126b34cd1da42ce",
+      "receipt_counts": []
+    },
+    "lrm_prompt_number": {
+      "section": "4.12",
+      "pages": "70–72",
+      "items": [
+        "CMP-LRM244-FUNCTION-PROMPT",
+        "CMP-LRM244-CONSTANT-PROMPT-TYPE-NUM"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "d1dfd02a4c84689f72bf5b78db1ae66b6395a8e8997d388bed7249557d4ddaa1",
+      "executed_source_sha256": "d1dfd02a4c84689f72bf5b78db1ae66b6395a8e8997d388bed7249557d4ddaa1",
+      "execution": "d0cd6e96-f574-4360-84bb-8a6e7798ff5c",
+      "revision": "6515b8c855c69be84e3f066a74d4c787867b4951",
+      "state": "FINISHED",
+      "operations": [],
+      "report_sha256": "2e82462607634a44e793d880b0484fccdb660ed364ae37a28eea9004216230f8",
+      "passed": true,
+      "elapsed": 6.005,
+      "detail_sha256": "9bb75f7f576438edcc72d81a9e36569a7cd3576302f7f8b7e001d256462163c9",
+      "receipt_counts": []
+    },
+    "lrm_prompt_date": {
+      "section": "4.12",
+      "pages": "70–72",
+      "items": [
+        "CMP-LRM244-FUNCTION-PROMPT",
+        "CMP-LRM244-CONSTANT-PROMPT-TYPE-DATE"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "2e8300e1654cdef97bd5dafd2edc5f2786060ad71f7ecca6f8f76bbc2524e82e",
+      "executed_source_sha256": "2e8300e1654cdef97bd5dafd2edc5f2786060ad71f7ecca6f8f76bbc2524e82e",
+      "execution": "20f37126-8c16-472c-bd96-c8905f8efff4",
+      "revision": "1ebf3b29ae4a9286d01fde95bae8490310eceee9",
+      "state": "FINISHED",
+      "operations": [],
+      "report_sha256": "0ecad3ff23c252b73bf33410af5431aae98393a407c49dbe7e2ed1c0d386f088",
+      "passed": true,
+      "elapsed": 5.715,
+      "detail_sha256": "fdc02ab1d4a8baa430fda26107eee1f5cd1e4d4ff3437ca612ccee8a6a591d02",
+      "receipt_counts": []
+    }
+  },
+  "packages": {
+    "CMD": {
+      "items": 66,
+      "probed": 13,
+      "stale": 66
+    },
+    "COMMON": {
+      "items": 66,
+      "probed": 23,
+      "stale": 66
+    },
+    "DATA": {
+      "items": 94,
+      "probed": 58,
+      "stale": 94
+    },
+    "FILES": {
+      "items": 45,
+      "probed": 44,
+      "stale": 45
+    },
+    "FLOW": {
+      "items": 51,
+      "probed": 16,
+      "stale": 51
+    },
+    "LIMIT": {
+      "items": 70,
+      "probed": 21,
+      "stale": 70
+    },
+    "OBS": {
+      "items": 104,
+      "probed": 18,
+      "stale": 104
+    },
+    "PY": {
+      "items": 122,
+      "probed": 122,
+      "stale": 122
+    },
+    "SPECIAL": {
+      "items": 43,
+      "probed": 19,
+      "stale": 43
+    },
+    "TIME": {
+      "items": 42,
+      "probed": 42,
+      "stale": 42
+    },
+    "UI": {
+      "items": 60,
+      "probed": 16,
+      "stale": 60
+    }
+  },
+  "upstream_accepted": false,
+  "upstream_error": [
+    "ValueError: Evidence input changed: source_port/legacy_compare_syntax.py"
+  ],
+  "reports": 47,
+  "changed_reports": {
+    "conformance/evidence/common.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "source_port/legacy_compare_syntax.py"
+    ],
+    "conformance/evidence/obs.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "source_port/legacy_compare_syntax.py",
+      "src/dss/local.py",
+      "src/dss/server.py"
+    ],
+    "conformance/evidence/events.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "source_port/legacy_compare_syntax.py",
+      "src/dss/local.py",
+      "src/dss/server.py"
+    ],
+    "conformance/evidence/v05_common_complete.json": [
+      "conformance/limit_features_cases.py",
+      "docs/NATIVE_PACKAGE.md",
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "host_runtime/python/children.py",
+      "host_runtime/python/demo_dss.py",
+      "host_runtime/python/native.py",
+      "source_port/legacy_compare_syntax.py",
+      "src/dss/local.py",
+      "src/dss/server.py",
+      "tests/test_rng_state_patch.py"
+    ],
+    "conformance/evidence/child_policy.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "host_runtime/python/children.py",
+      "host_runtime/python/demo_dss.py",
+      "host_runtime/python/native.py",
+      "source_port/legacy_compare_syntax.py"
+    ],
+    "conformance/evidence/files.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "source_port/legacy_compare_syntax.py"
+    ],
+    "conformance/evidence/ui.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "source_port/legacy_compare_syntax.py"
+    ],
+    "conformance/evidence/v05_limit_complete.json": [
+      "conformance/limit_features_cases.py",
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "host_runtime/python/children.py",
+      "host_runtime/python/demo_dss.py",
+      "host_runtime/python/native.py",
+      "source_port/legacy_compare_syntax.py",
+      "src/dss/local.py",
+      "src/dss/server.py"
+    ],
+    "conformance/evidence/v05_observation_complete.json": [
+      "conformance/limit_features_cases.py",
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "host_runtime/python/children.py",
+      "host_runtime/python/demo_dss.py",
+      "host_runtime/python/native.py",
+      "source_port/legacy_compare_syntax.py",
+      "src/dss/local.py",
+      "src/dss/server.py"
+    ],
+    "conformance/evidence/limit.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "source_port/legacy_compare_syntax.py",
+      "src/dss/local.py",
+      "src/dss/server.py"
+    ],
+    "conformance/evidence/command_display_composed.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "host_runtime/python/children.py",
+      "host_runtime/python/demo_dss.py",
+      "host_runtime/python/native.py",
+      "source_port/legacy_compare_syntax.py",
+      "src/dss/local.py",
+      "src/dss/server.py"
+    ],
+    "conformance/evidence/proc_dictionary_composed.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "host_runtime/python/children.py",
+      "host_runtime/python/demo_dss.py",
+      "host_runtime/python/native.py",
+      "source_port/legacy_compare_syntax.py"
+    ],
+    "conformance/evidence/dta.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "source_port/legacy_compare_syntax.py"
+    ],
+    "conformance/evidence/cmd.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "source_port/legacy_compare_syntax.py",
+      "src/dss/local.py",
+      "src/dss/server.py"
+    ],
+    "conformance/evidence/v05_special_complete.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "host_runtime/python/children.py",
+      "host_runtime/python/demo_dss.py",
+      "host_runtime/python/native.py",
+      "source_port/legacy_compare_syntax.py",
+      "src/dss/local.py",
+      "src/dss/server.py",
+      "tests/test_rng_state_patch.py"
+    ],
+    "conformance/evidence/data.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "source_port/legacy_compare_syntax.py"
+    ],
+    "conformance/evidence/time.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "source_port/legacy_compare_syntax.py"
+    ],
+    "conformance/evidence/wait_control.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "host_runtime/python/children.py",
+      "host_runtime/python/demo_dss.py",
+      "host_runtime/python/native.py",
+      "source_port/legacy_compare_syntax.py",
+      "src/dss/local.py",
+      "src/dss/server.py"
+    ],
+    "conformance/evidence/predefined_containers.json": [
+      "docs/NATIVE_PACKAGE.md",
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "host_runtime/python/children.py",
+      "host_runtime/python/demo_dss.py",
+      "host_runtime/python/native.py",
+      "source_port/legacy_compare_syntax.py"
+    ],
+    "conformance/evidence/database_import.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "source_port/legacy_compare_syntax.py"
+    ],
+    "conformance/evidence/scdb.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "source_port/legacy_compare_syntax.py"
+    ],
+    "conformance/evidence/flow.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "source_port/legacy_compare_syntax.py"
+    ],
+    "conformance/evidence/python.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "source_port/legacy_compare_syntax.py"
+    ],
+    "conformance/evidence/common-silence.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "source_port/legacy_compare_syntax.py"
+    ],
+    "conformance/evidence/v05_command_complete.json": [
+      "conformance/limit_features_cases.py",
+      "docs/NATIVE_PACKAGE.md",
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "host_runtime/python/children.py",
+      "host_runtime/python/demo_dss.py",
+      "host_runtime/python/native.py",
+      "source_port/legacy_compare_syntax.py",
+      "src/dss/local.py",
+      "src/dss/server.py"
+    ],
+    "conformance/evidence/wait_time.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "host_runtime/python/children.py",
+      "host_runtime/python/demo_dss.py",
+      "host_runtime/python/native.py",
+      "source_port/legacy_compare_syntax.py"
+    ],
+    "conformance/evidence/wait_interval.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "host_runtime/python/children.py",
+      "host_runtime/python/demo_dss.py",
+      "host_runtime/python/native.py",
+      "source_port/legacy_compare_syntax.py"
+    ],
+    "conformance/evidence/notification.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "source_port/legacy_compare_syntax.py"
+    ],
+    "conformance/evidence/resource.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "host_runtime/python/native.py",
+      "source_port/legacy_compare_syntax.py",
+      "src/dss/local.py",
+      "src/dss/server.py"
+    ],
+    "conformance/evidence/prompt_timeout.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "source_port/legacy_compare_syntax.py"
+    ],
+    "conformance/evidence/v05_database_complete.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "host_runtime/python/children.py",
+      "host_runtime/python/demo_dss.py",
+      "host_runtime/python/native.py",
+      "source_port/legacy_compare_syntax.py",
+      "src/dss/local.py",
+      "src/dss/server.py"
+    ],
+    "conformance/evidence/user_database.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "host_runtime/python/native.py",
+      "source_port/legacy_compare_syntax.py"
+    ],
+    "conformance/evidence/v05_flow_complete.json": [
+      "docs/NATIVE_PACKAGE.md",
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "host_runtime/python/children.py",
+      "host_runtime/python/demo_dss.py",
+      "host_runtime/python/native.py",
+      "source_port/legacy_compare_syntax.py"
+    ],
+    "conformance/evidence/child_execution.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "host_runtime/python/children.py",
+      "host_runtime/python/demo_dss.py",
+      "host_runtime/python/native.py",
+      "source_port/legacy_compare_syntax.py"
+    ],
+    "conformance/evidence/child_arguments.json": [
+      "docs/NATIVE_PACKAGE.md",
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "host_runtime/python/children.py",
+      "host_runtime/python/demo_dss.py",
+      "host_runtime/python/native.py",
+      "source_port/legacy_compare_syntax.py"
+    ],
+    "conformance/evidence/rng.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "host_runtime/python/native.py",
+      "source_port/legacy_compare_syntax.py",
+      "src/dss/local.py",
+      "src/dss/server.py"
+    ],
+    "conformance/evidence/v05_data_complete.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "source_port/legacy_compare_syntax.py"
+    ],
+    "conformance/evidence/v05_ui_complete.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "host_runtime/python/children.py",
+      "host_runtime/python/demo_dss.py",
+      "host_runtime/python/native.py",
+      "source_port/legacy_compare_syntax.py",
+      "src/dss/local.py",
+      "src/dss/server.py"
+    ],
+    "conformance/evidence/database_scope.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "source_port/legacy_compare_syntax.py"
+    ],
+    "conformance/evidence/scheduler.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "source_port/legacy_compare_syntax.py"
+    ],
+    "conformance/evidence/value_units.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "source_port/legacy_compare_syntax.py",
+      "src/dss/local.py",
+      "src/dss/server.py"
+    ],
+    "conformance/evidence/timing.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "source_port/legacy_compare_syntax.py",
+      "src/dss/local.py",
+      "src/dss/server.py"
+    ],
+    "conformance/evidence/legacy_compare_composed.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "source_port/legacy_compare_syntax.py"
+    ],
+    "conformance/evidence/child_returns.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "host_runtime/python/children.py",
+      "host_runtime/python/demo_dss.py",
+      "host_runtime/python/native.py",
+      "source_port/legacy_compare_syntax.py"
+    ],
+    "conformance/evidence/python_sections.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "host_runtime/python/native.py",
+      "source_port/legacy_compare_syntax.py"
+    ],
+    "conformance/evidence/data-race.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "source_port/legacy_compare_syntax.py"
+    ],
+    "conformance/evidence/database_values_composed.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "host_runtime/python/native.py",
+      "source_port/legacy_compare_syntax.py"
+    ]
+  },
+  "affected_count": 763,
+  "probed": 392,
+  "unprobed": 371,
+  "terminal_states": {
+    "FINISHED": 68,
+    "ABORTED": 1,
+    "ERROR": 1
+  },
+  "raw_reports": [
+    {
+      "path": ".qualification/language-next/portal-run/language.json",
+      "sha256": "e0f64d6580b016de225b7bbaa613efad925632a6d6739a56380cc20666995c4b",
+      "failures": {
+        "lrm_imports": "AssertionError: ('227c4f63-4b44-4ba1-8111-f6268677cb90', ('FINISHED', 'ABORTED', 'ERROR', 'Uncertain'), 'Missed', None, 'Window expired')",
+        "lrm_block_repeat": "AssertionError: ('1c5ac8d4-504f-41ce-a99a-922c8278c587', ('FINISHED', 'ABORTED', 'ERROR', 'Uncertain'), 'Missed', None, 'Window expired')"
+      }
+    },
+    {
+      "path": ".qualification/language-next/portal-final/language.json",
+      "sha256": "6e663df99ff8d027875b46ee167725a034c8f746a83ad0ddafbe1bf4286c1a4b",
+      "failures": {
+        "lrm_steps": "AssertionError: ('99f1fef5-c63e-4b52-a31d-16df1da2598f', ('FINISHED', 'ABORTED', 'ERROR', 'Uncertain'), 'Missed', None, 'Window expired')",
+        "lrm_command": "ValueError: Unexpected command count or order"
+      }
+    },
+    {
+      "path": ".qualification/language-next/window-run/language.json",
+      "sha256": "0e3716963b5d7730bbc6fa6a0ecf31ce1d70121e5ec048834ac9b15c0a477005",
+      "failures": {}
+    }
+  ],
+  "receipts": 84,
+  "regressions": {
+    "regression.xml": {
+      "sha256": "3e90a274cee1d0dc6059bb2f6a837014b474a64f51103a9eb9890293a19b2b71",
+      "tests": 160,
+      "additional": 160
+    },
+    "recovery-tests.xml": {
+      "sha256": "1540bb36faa2686ab28e9c0a5745a862243701f3e2d124f90fec98f5d07235a1",
+      "tests": 21,
+      "additional": 9
+    },
+    "renewal.xml": {
+      "sha256": "d479d2b5835d8320d4d27571511808b95c3dd672977d38950fd0cc2c1a09ed7a",
+      "tests": 4,
+      "additional": 4
+    }
+  },
+  "distinct_regressions": 173,
+  "editor": {
+    "offline_sha256": "cceda0534d23c85a29d1d375cc0315da88bacdefd3545ac79ffb9e8112e27784",
+    "css_sha256": "22f92a5ea1b8f8bdffdfe3436501895dbacc874e305a1af80e682ead6a405359",
+    "browser_checks": [
+      "chrome passed 51 bundled, 51 live revisions",
+      "msedge passed 51 bundled, 51 live revisions"
+    ]
+  },
+  "inventory_matrix_sha256": "464f2af225f91fb39f09ef0554848f81a13ca94abf618dc669668c832eb107b5",
+  "reference_attempts": {
+    "build/308d7698d1104f9d9037090935d5c86b/b-build.log": {
+      "sha256": "250288f5b322c03069fed92696d2233a55495972af547150e0a71b89fed84075"
+    },
+    "build/retry-acb83aeabbce4d8e8e5f426b829a134f/retry.log": {
+      "sha256": "586537c315291cd4ef7620e47aac19b3a5e1cd0025c32d54cf8c378bf5471df7"
+    },
+    "reconnect2.log": {
+      "sha256": "63e492d81bb4f92bf916f423a1ccbd58190174a40e572aee9e643121d7d3d741"
+    },
+    "uplink/780cc29459f24c1c88f04ef9c5198eb6/send-verify.log": {
+      "sha256": "b28fddaac38855041caaeef68adabb30902bac2adf184e3f55d9b5e3e7e29639",
+      "result_sha256": "5f798ff156005d33b1f162f9c0dfd5bf761cb2f6abe9d723642b507e35781ccb",
+      "checks": 18,
+      "passed": 5,
+      "boundary_seconds": 3.722,
+      "boundary_error": "UncertainEffect: DSS command may have taken effect; no automatic replay"
+    },
+    "verify-isolated/9c63d8261f9a42248bd278cf60c4e941/send-verify.log": {
+      "sha256": "62a78487344da1a6edc56b88641ac94c22071d6b073f885a87f5dc1f9a01ce47",
+      "result_sha256": "e48b3d7ff03d6d26936dba2106cbe7215ef92f2bbd07ed7677a61b8769b52a84",
+      "checks": 18,
+      "passed": 18,
+      "boundary_seconds": 0.041,
+      "boundary_error": null
+    },
+    "verify-retry/8ab6abdc2c904153a7648c73ff134b15/send-verify.log": {
+      "sha256": "debba976dc92817c7ab28aab0a3251124010628675c75731bacc7bd4c3cfe5c5",
+      "result_sha256": "8353087b5430763258a7fb9f55cd605b362e640ea8dff47ef2fe99012384dfc6",
+      "checks": 18,
+      "passed": 5,
+      "boundary_seconds": 2.871,
+      "boundary_error": "UncertainEffect: DSS command may have taken effect; no automatic replay"
+    }
+  },
+  "renewal_sha256": "c2b541b81153a15ef513b64cbc1f6c1e4033d41a4ad0e2caa5720820f390d25c",
+  "renewed_reports": 17,
+  "reference_rows": {
+    "QUALIFIED": 198,
+    "OPEN": 565
+  },
+  "reference_suites": 39,
+  "reference_cases": 95,
+  "checksums": {
+    "scripts\\renew_language_244.py": "c74509919b711507138b570a0262bf4434e105ff0d1337a6b3e3e3f97988ce48",
+    "scripts\\check_language_244.py": "906e1b8f000128305afe8fa87abd13ab091f706bb666ce614337332fb29a4a27",
+    "scripts\\qualify_language_244.py": "65e8864167e9968aa4a4fbac888d77a7390ed9f66773d0bd9b8406f922f0bed8",
+    "scripts\\language_244_suites.py": "0668c0a5ffcc39056976ab50e87b62148caa9a4580b7c2a212365b33aa963f81",
+    "tests\\test_portal_language_execution.py": "5fab9ecd0317b6b20db3f9e4bd7de942d0924872764a591356c422e1bd0ece77",
+    "tests\\test_language_renewal.py": "1508342682409e3d7b85f40f03286f48b9dd4bd95e705d9c647925713e3d334e",
+    "scripts\\qualify_spell_development.cjs": "923b33c1534ed28deabb3e1a016300cb52ac0a490e3571fa750fe5b5f055dde0"
+  }
+}

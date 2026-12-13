@@ -1,0 +1,430 @@
+{
+  "scope": "Local simulation and diagnostics. Two working trees with uncommitted changes. No publication.",
+  "base_revisions": {
+    "ide": "d349c52d57a79992c6e227a531af54f9c9a603d4",
+    "spell": "6bb3edb39a56d74976642bce3ea131b18f7212d7"
+  },
+  "images": {
+    "compose_gateway": "sha256:77579c771e97a6d523ecb8c147270b54cd3bbe1f7e3de473085a051d232b8ca2",
+    "compose_worker": "sha256:489ff81aaa52ecbf09b4281499ed00f22fdd8b19e51e133a0202f2bbb6a40413",
+    "linux_tests": "sha256:509e910592dedece1d466431dff3decbcca4aca3b827ca99ada8d8ffa55bc9a8"
+  },
+  "source_sha256": {
+    "src/openbexi_portal/__init__.py": "518d05c8560edc51644b437759a76aaf0f6fdee6657b7348a18ede630acce2c3",
+    "src/openbexi_portal/__main__.py": "584e22c32f4a501d21f94e28de96705bdb5dbfdf52f2d99aecf296d074ff542c",
+    "src/openbexi_portal/admin_ai.py": "e1c86ac43c8c4d51b21d028887b93c337e272140bc3fc719f046a7443f8bcb45",
+    "src/openbexi_portal/context_rpc.py": "44620b720bb9a3919204b3dc293ea4acb2a14dcd7368396aa05cc65710204548",
+    "src/openbexi_portal/executor_dta.py": "d8a9ea1577396af521104c828a2242850944b58b9c77c7e4b338eacb4cddcf8d",
+    "src/openbexi_portal/executor_session.py": "7fa6fca3171f6e85b81c18f3fb2ad8886cf7fffef32a71894b4b06b8821ef0ee",
+    "src/openbexi_portal/exercises.py": "689bcaef24798ba196260331a10450b793cf930bd3770ee46a35e79800df2449",
+    "src/openbexi_portal/language.py": "bb10c9c52fa8c4f00a6d9c2e5d369845ea757428d0640090b3cd8a182d61c536",
+    "src/openbexi_portal/language_cases.py": "599695342a3bb796e0184ee4748c737de0cea9890d1cd88f073de5c9280c0678",
+    "src/openbexi_portal/mission_dss.py": "7cc0cce483b0454bf49fdf5a16874245d1bf855d2cbf29f19d0177937327cd9c",
+    "src/openbexi_portal/operations.py": "4b39c1b30f2e91e4fbcf428d474e7c82591e5b52212115bda55a345bc9fd84a5",
+    "src/openbexi_portal/runtime.py": "6d5cf2a428d183588f7ea613131425ab095874bf088ceeb3e97fffe86530e45f",
+    "src/openbexi_portal/sim_driver.py": "258cda785da723a05d8085c371ccdf9d0ae976030dca56aa91ee13414cd59cc1",
+    "src/openbexi_portal/spool.py": "4db5e0cc11e3a16ef53f561ea650f498382cfdbfb7694a10e44c866569630df5",
+    "src/openbexi_portal/storage.py": "593d4a5edb9262306fbb068732e743e04ac08369f35aad01a0570dde4f5a738f",
+    "src/openbexi_portal/telemetry.py": "79bf905f25904d979eed7036ae14c23ff118b8c1c7e4ea5d56e13371658352a3",
+    "src/openbexi_portal/timeline_feed.py": "b38f1bf80be84bec3a050f1bcf787a9ab2ca49984cac6e7fce32507c911ddaa9",
+    "src/openbexi_portal/witness.py": "95e633b3d6513b362fde43044663651830fd6f891311550ce80c2deae1dd749f",
+    "src/openbexi_portal/worker.py": "55a54c645791021788d020f7d6afb992b7bdefab16f6584928c77832cc3d0e49",
+    "scripts/package_spell_offline.py": "acfd81fbd1e507c8760552140f944ad50b077fedd48fd79c97f5e68eac067072",
+    "scripts/portal_compose.py": "d01f33ff93073501b844207aff31a6a677c578fe450d456b1ef8be1b5068753c",
+    "scripts/check_language_244.py": "314011da018c85e9b65e59be515361e30c3e73b480366a774ece53046426a34a",
+    "scripts/qualify_language_244.py": "aee43133028287d0004f50797e8507841e5a2a7069b59da9fc5e2d050c45bd82",
+    "scripts/qualify_portal_recovery.py": "b59a29afd415a70bb5431ba6a3247e0221fa255fcf297d6214340b12abb94ff5",
+    "scripts/qualify_portal_kind.py": "5a49b87328c96a90e40db6ca88a9669848026d285d00e75ab47e923362b614d4",
+    "scripts/portal_storage_probe.py": "6951892682ba48ae07828a41181670d860b29942c5575a1466f6494200d58b88",
+    "scripts/qualify_portal_tls.py": "6ce709dcdf0e04912f8718b751dfa9b3a651cfd77fcca5640e603a6a98c2da90",
+    "scripts/qualify_maneuvers.py": "fe34b51f91a0f66848173b6b0f5e492bcbb0308eefc15e089b960ce5b3d63ed6",
+    "scripts/qualify_redesign.py": "af78a4cc192fc6d4b73587072e0f34284534a8f4ab850262507f7705510d52a3",
+    "scripts/qualify_portal_package.cjs": "b23772d43c1179ee0de8384773f2d7f6d28d6b3023b0adc8ad5291cdcbfddf09",
+    "../openbexi_spell_plugin/server/src/openbexi_spell_server/effects.py": "37025c87d4493e05abe767e2e16b1a6e6c12d409f93d93584cb1038952129e5a",
+    "../openbexi_spell_plugin/server/tests/test_effects.py": "0b240adfcc7aa3bfbd306d1d26089a44c4170def4f1482679c5aba3b3420027e"
+  },
+  "test_suites": {
+    "linux-a/tests.xml": {
+      "tests": 1847,
+      "skipped": 0,
+      "failures": 4,
+      "errors": 0,
+      "passed": 1843,
+      "seconds": 720.4,
+      "failed_tests": [
+        "tests.test_controller_liveness_tls.test_abrupt_loss_is_automatically_fenced_then_requires_explicit_recovery[tls_blackhole]",
+        "tests.test_driver_deadline_heartbeats.test_original_concurrent_deadlines_with_live_heartbeats[burst2]",
+        "tests.test_driver_deadline_heartbeats.test_original_concurrent_deadlines_with_live_heartbeats[burst3]",
+        "tests.test_driver_deadline_heartbeats.test_original_concurrent_deadlines_with_live_heartbeats[barrier]"
+      ],
+      "junit_sha256": "885cb44f65972b116b1b98e35cef6a393c9881e4e19acce29055353f465756d1"
+    },
+    "linux-b/tests.xml": {
+      "tests": 95,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "passed": 95,
+      "seconds": 88.28,
+      "failed_tests": [],
+      "junit_sha256": "c37505267d10a4e0114a0fbb5e1fc0c963a657a29e4eee983618744d93347fb9"
+    },
+    "portal.xml": {
+      "tests": 109,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "passed": 109,
+      "seconds": 138.85,
+      "failed_tests": [],
+      "junit_sha256": "e0b6e69067fab55c97ae270ce4c16598efc1e2515e4c00cae3a4ac2c1375cde3"
+    },
+    "verification.xml": {
+      "tests": 4,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "passed": 4,
+      "seconds": 0.23,
+      "failed_tests": [],
+      "junit_sha256": "96012f3e784085da064b4902ce843a3370b979de9f93308cb54a1e50c79f75de"
+    },
+    "compat/tests.xml": {
+      "tests": 241,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "passed": 241,
+      "seconds": 120.07,
+      "failed_tests": [],
+      "junit_sha256": "283f68b840eb96d1718d808b497e826712c059da91f5c5e9bde6fd3a3c20f9de"
+    },
+    "linux-c/tests.xml": {
+      "tests": 1849,
+      "skipped": 0,
+      "failures": 5,
+      "errors": 0,
+      "passed": 1844,
+      "seconds": 904.96,
+      "failed_tests": [
+        "tests.test_dss_lifecycle.test_one_uncertain_execution_does_not_block_nine_other_grants[stall-RELEASE]",
+        "tests.test_native_driver.test_three_ten_request_bursts_keep_original_receipts_and_no_busy_loss[2]",
+        "tests.test_native_driver.test_three_ten_request_bursts_keep_original_receipts_and_no_busy_loss[3]",
+        "tests.test_native_driver.test_ten_pending_receipts_bound_eleventh_rpc_without_effect[complete]",
+        "tests.test_native_driver.test_ten_pending_receipts_bound_eleventh_rpc_without_effect[handoff-fenced]"
+      ],
+      "junit_sha256": "77d5f27e4342c7a9eb4d94e71f324acc04cb58318e2ab66634311017c2bf49a4"
+    },
+    "linux-d/tests.xml": {
+      "tests": 10,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "passed": 10,
+      "seconds": 26.54,
+      "failed_tests": [],
+      "junit_sha256": "f8a5e3dd121b097e077cb937748b59879d5203fe685dfda238bd98b52c0fdfac"
+    }
+  },
+  "selected_scenarios": {
+    "OPS-01": {
+      "started": "2026-12-13T02:28:28.499439+00:00",
+      "finished": "2026-12-13T02:28:36.590953+00:00",
+      "actual": "Compose gateway and Context restart at a native prompt retained ownership state, job and report.",
+      "status": "BLOCKED"
+    },
+    "OPS-02": {
+      "started": "2026-12-13T02:28:36.591699+00:00",
+      "finished": "2026-12-13T02:28:36.651024+00:00",
+      "actual": "Release manifest and local foundation receipts inventoried. See the eleven-group decision ledger.",
+      "status": "BLOCKED"
+    },
+    "OPS-03": {
+      "started": "2026-12-13T02:28:36.651574+00:00",
+      "finished": "2026-12-13T02:28:46.139921+00:00",
+      "actual": "Two satellite traces with distinct DSS destinations and native worker I/O mounts. Workers have no network.",
+      "status": "BLOCKED"
+    },
+    "OPS-04": {
+      "started": "2026-12-13T02:28:46.140501+00:00",
+      "finished": "2026-12-13T02:28:59.981462+00:00",
+      "actual": "Developer, independent reviewer, scheduler, controller and two monitors followed one pinned revision from DSS test to unattended dispatch, warning, answer and identical ASRUNs.",
+      "status": "PASS"
+    },
+    "RUN-07": {
+      "started": "2026-12-13T02:28:59.982243+00:00",
+      "finished": "2026-12-13T02:29:33.477294+00:00",
+      "actual": "Same native job after three Listener/Context restarts before due, at preparing and paused.",
+      "status": "PASS"
+    },
+    "RUN-04": {
+      "started": "2026-12-13T02:29:33.477939+00:00",
+      "finished": "2026-12-13T02:29:37.385239+00:00",
+      "actual": "Prompt preserved through reconnect, invalid and duplicate answers refused.",
+      "status": "PASS"
+    },
+    "CTRL-01": {
+      "started": "2026-12-13T02:29:37.385852+00:00",
+      "finished": "2026-12-13T02:29:43.297114+00:00",
+      "actual": "Two prompts across two satellite contexts, independently answered.",
+      "status": "PASS"
+    },
+    "CTRL-06": {
+      "started": "2026-12-13T02:29:43.297704+00:00",
+      "finished": "2026-12-13T02:30:23.465519+00:00",
+      "actual": "Two waves of 10 concurrent native procedures. One native launch from 100 competing immediate requests.",
+      "status": "PASS"
+    }
+  },
+  "native_process_snapshots": [
+    {
+      "trace": "compose-a",
+      "native_processes": {
+        "SPELL-Executor": 1,
+        "SPELL-Listener": 0,
+        "SPELL-Context": 0,
+        "spell-host-ipc": 0
+      },
+      "sha256": "5e0fb09491c6c23ecd5a73d5107b302f4218b4be1d80ffd9f884596096fb932b"
+    },
+    {
+      "trace": "compose-b",
+      "native_processes": {
+        "SPELL-Executor": 1,
+        "SPELL-Listener": 0,
+        "SPELL-Context": 0,
+        "spell-host-ipc": 0
+      },
+      "sha256": "681867d94a04d31cd4cedb01d22d86d11f6bd2d203586563a118b4301ac87c4c"
+    },
+    {
+      "trace": "kind-0",
+      "native_processes": {
+        "SPELL-Executor": 1,
+        "SPELL-Listener": 0,
+        "SPELL-Context": 0,
+        "spell-host-ipc": 0
+      },
+      "sha256": "15f8a92af9d214c94592d7e8e23a9da46f2128aabda4965aeb8513c4c5d9e1c6"
+    },
+    {
+      "trace": "kind-1",
+      "native_processes": {
+        "SPELL-Executor": 1,
+        "SPELL-Listener": 0,
+        "SPELL-Context": 0,
+        "spell-host-ipc": 0
+      },
+      "sha256": "288c11cb6e8a6be017231f035242e4a3216e6397ca2c7739d71dda5cf1ac0a3c"
+    }
+  ],
+  "maneuvers": {
+    "time": "2026-12-13T02:32:16.331847+00:00",
+    "runs": [
+      {
+        "id": "50057cd7-3187-4de9-8008-f4cfe7b4cf7b",
+        "satellite": "SAT-A",
+        "name": "maneuver_checkout",
+        "execution": "2ba984c3-3c55-4f64-a4c9-eb5ad7a3c40b",
+        "revision": "253ef48ccd688566ce13f6634ac5eb38d21bd5b8",
+        "endpoint": "dss-a",
+        "commands": 2,
+        "status": "FINISHED",
+        "samples": 82,
+        "checks": [
+          "Read",
+          "Read",
+          "Satisfied",
+          "Satisfied",
+          "Satisfied",
+          "Satisfied",
+          "Read"
+        ]
+      },
+      {
+        "id": "7b2b57d3-054c-46b6-beb2-08ebebbdc2a1",
+        "satellite": "SAT-B",
+        "name": "survey_sweep",
+        "execution": "9e45d5d3-26eb-4013-8813-da04c6882109",
+        "revision": "2ca873fd2361d1957d9a6d39f2aa7c07fe56e127",
+        "endpoint": "dss-b",
+        "commands": 4,
+        "status": "FINISHED",
+        "samples": 85,
+        "checks": [
+          "Read",
+          "Read",
+          "Read",
+          "Satisfied",
+          "Satisfied",
+          "Satisfied",
+          "Satisfied",
+          "Satisfied",
+          "Satisfied",
+          "Satisfied"
+        ]
+      },
+      {
+        "id": "0a8809b8-b3a6-4861-88cc-c43e0792ea95",
+        "satellite": "SAT-A",
+        "name": "lock_recovery",
+        "execution": "a319313a-54e2-4180-8806-5d92184b4cf8",
+        "revision": "17774eebd97b57bd73611f0d4cda2e81a89739fb",
+        "endpoint": "test-dss-a",
+        "commands": 1,
+        "status": "FINISHED",
+        "samples": 27,
+        "checks": [
+          "Read",
+          "Timed out",
+          "Satisfied",
+          "Satisfied",
+          "Read"
+        ]
+      }
+    ],
+    "replay_after_restart": true
+  },
+  "kind_trace": {
+    "runs": [
+      {
+        "satellite": "SAT-A",
+        "booking": "34df2c43-0488-44b3-9ddc-2471ca9026ed",
+        "execution": "37e6a306-3e38-40a6-b3b2-981d15aa200e",
+        "slot": 1,
+        "command": "3d8f62bc-ec0b-4eab-ac28-9873d7ce802f",
+        "result": "SUCCEEDED",
+        "dss": "dss-a",
+        "revision": "33d2ef39e0dd02f62830c85a83b5c8307f3243a8",
+        "samples": 29,
+        "terminal": "FINISHED"
+      },
+      {
+        "satellite": "SAT-B",
+        "booking": "6970e047-e17b-46e6-bc04-117468731c2b",
+        "execution": "f9191e5e-71d8-4990-9b88-e246b37ff327",
+        "slot": 0,
+        "command": "a975dd1d-5290-4308-a669-8632dd00b2ef",
+        "result": "SUCCEEDED",
+        "dss": "dss-b",
+        "revision": "33d2ef39e0dd02f62830c85a83b5c8307f3243a8",
+        "samples": 28,
+        "terminal": "FINISHED"
+      }
+    ],
+    "at": 1797128841072,
+    "namespace": "spell-v08-local-cabfe6cb",
+    "node": "obxqual2211-worker2",
+    "worker_network_denied": true,
+    "portal_network_allowed": true
+  },
+  "kind_recovery": {
+    "before": {
+      "id": "b161fadd-b02a-44cf-b130-441d6b7d511d",
+      "execution": "bc1b9ef2-61c9-47fe-897e-4a48fd80a47f",
+      "epoch": 1,
+      "command": "70cf652d-50ae-4e9a-a43c-58cfaa7c33ff",
+      "state": "PROMPT"
+    },
+    "after": {
+      "id": "b161fadd-b02a-44cf-b130-441d6b7d511d",
+      "execution": "bc1b9ef2-61c9-47fe-897e-4a48fd80a47f",
+      "epoch": 2,
+      "command": "70cf652d-50ae-4e9a-a43c-58cfaa7c33ff",
+      "state": "FINISHED"
+    },
+    "network_cut": true,
+    "fault": "SQLITE_FULL",
+    "integrity": "ok",
+    "continued_writes": true
+  },
+  "compose_recovery": {
+    "booking": "34da52ed-a10e-4af6-a384-acc3d34bccd8",
+    "execution": "875c8990-8f87-423a-b5bd-449259b4c921",
+    "status": "PROMPT",
+    "fault": "SQLITE_FULL",
+    "integrity": "ok",
+    "continued_writes": true,
+    "network_restored": true,
+    "other_satellite_available": true,
+    "controller_epoch": 1,
+    "time": 1797128892.8857584,
+    "final": "FINISHED",
+    "effects": 1
+  },
+  "tls_simulation": {
+    "case": "UI-03",
+    "utc": "2026-12-13T02:35:05.199265+00:00",
+    "profile": "isolated secure simulation",
+    "tls": "TLSv1.3",
+    "wss": 101,
+    "default_denied": true,
+    "rotation": true,
+    "old_session_denied": true,
+    "old_password_denied": true,
+    "unique_required": true,
+    "admin": true,
+    "assets_checked": 5,
+    "log_leak": false
+  },
+  "browser": [
+    {
+      "channel": "chrome",
+      "version": "158.0.8127.108",
+      "routes": [
+        "portal",
+        "timeline",
+        "development",
+        "dss",
+        "admin",
+        "executor",
+        "monitor",
+        "test-timeline"
+      ],
+      "errors": [],
+      "utc": "2026-12-13T02:31:18.643Z"
+    },
+    {
+      "channel": "msedge",
+      "version": "159.0.4402.55",
+      "routes": [
+        "portal",
+        "timeline",
+        "development",
+        "dss",
+        "admin",
+        "executor",
+        "monitor",
+        "test-timeline"
+      ],
+      "errors": [],
+      "utc": "2026-12-13T02:31:21.877Z"
+    }
+  ],
+  "artifacts_sha256": {
+    "openbexi_ide-1.2.2-py3-none-any.whl": "18bbec530c09c26bb03b0de879d439a10619b7be2b3dbe171e7ca8109014767b",
+    "SPELL-portal-offline-v0.8.zip": "20de0bff1438ba3d7f9f48aaddfc435f2be6998ffa0ba24e08d17abbf138b4da"
+  },
+  "language_sha256": "cc5df4d28d3c9ed317b224615e227eb495c75b2062bf8a4b3239863f7ccd45b4",
+  "publication_preflight": {
+    "full_v08_qualified": false,
+    "eligible_for_publication": false,
+    "publication_performed": false,
+    "failures": [
+      "Candidate has tracked or untracked runtime source changes"
+    ]
+  },
+  "release_groups": {
+    "services": false,
+    "native_family": false,
+    "compatibility": false,
+    "driver_faults": false,
+    "ide_browser": false,
+    "compose": false,
+    "kubernetes": false,
+    "recovery": false,
+    "security": false,
+    "ci": false,
+    "packaging": false
+  }
+}

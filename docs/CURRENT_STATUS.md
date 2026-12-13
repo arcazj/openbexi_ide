@@ -1,5 +1,9 @@
 # Current qualification status
 
+## Redesigned local simulator
+
+**SPELL v0.8 remains on HOLD.** The [local portal](SPELL_PORTAL_SIMULATION.md) runs three simulated maneuvers and 20 [language exercises](SPELL_LANGUAGE_244.md). The [current evidence](evidence/spell-closure-20261212/README.md) covers the direct native Executor, the language tests, two local recovery rehearsals and the 11 release groups. The [earlier 40-scenario ledger](evidence/spell-maneuvers-20261212/README.md) and the certificate-based candidate below retain their original results.
+
 ## December browser portal
 
 The local simulator workflow passed on SPELL 0.8.0 at `07fa0bdc` and IDE 1.2.2 at `8180b2a2`. Both workstation browsers exercised native execution, two-seat monitoring, handoff and independent DSS. The full joint release remains on hold. [Operator instructions](SPELL_BROWSER_PORTAL.md)

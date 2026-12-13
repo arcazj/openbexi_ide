@@ -182,7 +182,7 @@ v0.6 remain open; do not infer their completion from the v0.3 host release.
 
 Read these before resuming:
 
-1. This repository's [master prompt](../openbexi_ide_master_prompt.md),
+1. This repository's [master prompt](../prompts/openbexi_ide_master_prompt.md),
    [roadmap](../ROADMAP.md) and [runtime extension contract](RUNTIME_BACKENDS.md).
 2. In the sibling plugin: `openbexi_spell_plugin_master_prompt.md`, `ROADMAP.md`,
    `docs/EXECUTION_TO_V06.md`, `docs/HOST_RUNTIME.md` and

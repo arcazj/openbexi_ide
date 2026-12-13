@@ -1,0 +1,79 @@
+{
+  "run_id": "1016b97a95f44927849155037a0cf558",
+  "first_build": "308d7698d1104f9d9037090935d5c86b",
+  "original_result_sha256": "bdc2a3fdef8b482c0da90ebd748e32b7371bcf9888db4af689167bb2e0f21153",
+  "original_failure_log_sha256": "250288f5b322c03069fed92696d2233a55495972af547150e0a71b89fed84075",
+  "log_sha256": {
+    "a-build.log": "41de1af4721c7ea514c72021f7fede43ab17e20b6f695ae0a4b026890f63e97c",
+    "b-build.log": "cd399a30bde07688f60dae2dbdda394e31a1b338647dad73daae93684bff3922"
+  },
+  "passed": true,
+  "source_snapshot": "source",
+  "inputs_sha256": "96523fa9297b62b09e19c31c53d316c8f67c2159e65198875c331e2cdc5d6b84",
+  "toolchain_image": "sha256:a10d589680d89223e0b7917d6653a808bacf309d84c51bab7d32f31d8147dff0",
+  "build_cache_enabled": false,
+  "native_build_network": "none",
+  "same_build_repackaging": false,
+  "installed_base_image": "sha256:a10d589680d89223e0b7917d6653a808bacf309d84c51bab7d32f31d8147dff0",
+  "checks": {
+    "independent_native_rebuilds": true,
+    "native_artifacts_identical": true,
+    "python_sources_identical": true,
+    "composition_identical": true,
+    "wheel_bytes_identical": true,
+    "fresh_install_and_removal": true
+  },
+  "native_artifacts": {
+    "SPELL-Context": true,
+    "SPELL-ExecutorCmd_v3": true,
+    "SPELL-Executor_v3": true,
+    "SPELL-Listener": true,
+    "SPELL-Service_v3": true,
+    "libspell_executor313.so": true
+  },
+  "pair_sha256": "dc5ec5347c6944368f636b94e90de6aba7eebab7493ec25d70869bd4ea6424c7",
+  "wheels": [
+    {
+      "wheel": "openbexi_spell_source-0.6.0-cp313-cp313-linux_x86_64.whl",
+      "sha256": "0defb63401b2c49a31b7b2ff19d26dbbeb5602f4a2f1f516662a50f6ad447e97",
+      "native_runtime_tests": 23,
+      "context_lifecycle_tests": 10
+    },
+    {
+      "wheel": "openbexi_spell_source-0.6.0-cp313-cp313-linux_x86_64.whl",
+      "sha256": "0defb63401b2c49a31b7b2ff19d26dbbeb5602f4a2f1f516662a50f6ad447e97",
+      "native_runtime_tests": 23,
+      "context_lifecycle_tests": 10
+    }
+  ],
+  "installation_checks": [
+    {
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "wheel_sha256": "0defb63401b2c49a31b7b2ff19d26dbbeb5602f4a2f1f516662a50f6ad447e97",
+      "no_build_tree": true,
+      "uninstall_preserves_plain_python": true
+    },
+    {
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "wheel_sha256": "0defb63401b2c49a31b7b2ff19d26dbbeb5602f4a2f1f516662a50f6ad447e97",
+      "no_build_tree": true,
+      "uninstall_preserves_plain_python": true
+    }
+  ],
+  "comparison_sources": {
+    "lib/SPELL_UTIL/src/SPELLpythonHelper.C": {
+      "ported": "8ff8d0ad9f5059cdad300affb4e646437ec7ce47670184e63d6c0edc7c0547fa",
+      "result": "a83ee15adf8675728ce37ed1de72f69393c67157802edd83349fadfb5e312fab"
+    },
+    "lib/SPELL_EXC/src/SPELLastAnalyzer.C": {
+      "ported": "57c83b92019fb31adfa1e81c670fda3f883b25d0fc6371c0ef7abda063814519",
+      "result": "0c14effbb176a45d6675ff6225838a7f8dc565f09c032ae07ac8ee34ffd8c353"
+    }
+  }
+}

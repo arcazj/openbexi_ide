@@ -1,0 +1,764 @@
+Requirement,Package,Pages,Kind,Native procedures,Observation,Historical inputs
+CMP-LRM244-CONSTANT-RADIX-BIN,CMD,"48, 85, 111",Constant,,Open,Stale or incomplete
+CMP-LRM244-CONSTANT-RADIX-DEC,CMD,"48, 69, 80, 85, 111",Constant,lrm_arguments,Probed,Stale or incomplete
+CMP-LRM244-CONSTANT-RADIX-HEX,CMD,"48, 55, 85, 111",Constant,,Open,Stale or incomplete
+CMP-LRM244-CONSTANT-RADIX-OCT,CMD,"48, 85, 111",Constant,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-057,CMD,47,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-058,CMD,48,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-059,CMD,48,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-060,CMD,49,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-061,CMD,49,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-062,CMD,50,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-063,CMD,50,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-064,CMD,50,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-065,CMD,51,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-066,CMD,51,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-067,CMD,51,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-068,CMD,52,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-069,CMD,52,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-070,CMD,52,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-071,CMD,52,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-072,CMD,53,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-073,CMD,53,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-074,CMD,53,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-075,CMD,54,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-076,CMD,54,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-077,CMD,55,Example,,Open,Stale or incomplete
+CMP-LRM244-FUNCTION-BUILDTC,CMD,"47-48, 51-52, 104",Function,lrm_command lrm_build_recover,Probed,Stale or incomplete
+CMP-LRM244-FUNCTION-SEND,CMD,"48-55, 106",Function,lrm_command lrm_arguments lrm_sequence_tc lrm_freshness,Probed,Stale or incomplete
+CMP-LRM244-KEYWORD-ARGUMENT-ADDINFO,CMD,53,KeywordArgument,,Open,Stale or incomplete
+CMP-LRM244-KEYWORD-ARGUMENT-ARGS,CMD,"48, 51, 55, 89",KeywordArgument,,Open,Stale or incomplete
+CMP-LRM244-KEYWORD-ARGUMENT-COMMAND,CMD,49-55,KeywordArgument,,Open,Stale or incomplete
+CMP-LRM244-KEYWORD-ARGUMENT-GROUP,CMD,51-53,KeywordArgument,,Open,Stale or incomplete
+CMP-LRM244-KEYWORD-ARGUMENT-SEQUENCE,CMD,51,KeywordArgument,,Open,Stale or incomplete
+CMP-LRM244-KEYWORD-ARGUMENT-VERIFY,CMD,54-55,KeywordArgument,,Open,Stale or incomplete
+CMP-LRM244-MODIFIER-ADJLIMITS,CMD,"54, 108, 114",Modifier,,Open,Stale or incomplete
+CMP-LRM244-MODIFIER-BLOCK,CMD,"52, 86, 88-89, 108, 114",Modifier,,Open,Stale or incomplete
+CMP-LRM244-MODIFIER-CONFIRM,CMD,"50-51, 85, 108, 114",Modifier,lrm_command,Probed,Stale or incomplete
+CMP-LRM244-MODIFIER-CONFIRMCRITICAL,CMD,50-51,Modifier,,Open,Stale or incomplete
+CMP-LRM244-MODIFIER-GROUP,CMD,52,Modifier,,Open,Stale or incomplete
+CMP-LRM244-MODIFIER-LOADONLY,CMD,"50, 110",Modifier,,Open,Stale or incomplete
+CMP-LRM244-MODIFIER-RADIX,CMD,"48, 55, 111",Modifier,lrm_arguments,Probed,Stale or incomplete
+CMP-LRM244-MODIFIER-RELEASETIME,CMD,49-50,Modifier,,Open,Stale or incomplete
+CMP-LRM244-MODIFIER-SENDDELAY,CMD,"53, 111",Modifier,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-4-044,CMD,47,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-4-1-045,CMD,48,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-5-046,CMD,48,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-5-1-047,CMD,49,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-5-10-056,CMD,52,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-5-11-057,CMD,53,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-5-12-058,CMD,53,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-5-13-059,CMD,53,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-5-14-060,CMD,54,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-5-15-061,CMD,54,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-5-16-062,CMD,55,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-5-17-063,CMD,55,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-5-2-048,CMD,49,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-5-3-049,CMD,49,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-5-4-050,CMD,50,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-5-5-051,CMD,50,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-5-6-052,CMD,50,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-5-7-053,CMD,51,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-5-8-054,CMD,51,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-5-9-055,CMD,51,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-6-064,CMD,55,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SYNTAX-COMMAND-ARGUMENT,CMD,48,Syntax,lrm_arguments,Probed,Stale or incomplete
+CMP-LRM244-SYNTAX-COMMAND-SEQUENCE,CMD,51-52,Syntax,,Open,Stale or incomplete
+CMP-LRM244-TYPE-TELECOMMANDITEM,CMD,47-48,Type,lrm_command,Probed,Stale or incomplete
+CMP-LRM244-CONSTANT-ACTION-ABORT,COMMON,"28-30, 38, 41, 43, 88, 110-111, 114, 116-117",Constant,,Open,Stale or incomplete
+CMP-LRM244-CONSTANT-ACTION-CANCEL,COMMON,"28-30, 41-43, 55, 70, 111-112, 114, 116-117",Constant,,Open,Stale or incomplete
+CMP-LRM244-CONSTANT-ACTION-HANDLE,COMMON,116,Constant,,Open,Stale or incomplete
+CMP-LRM244-CONSTANT-ACTION-NOACTION,COMMON,"28-30, 41-42, 111, 114, 116-117",Constant,lrm_verify,Probed,Stale or incomplete
+CMP-LRM244-CONSTANT-ACTION-RECHECK,COMMON,"28, 41, 43, 111, 116-117",Constant,,Open,Stale or incomplete
+CMP-LRM244-CONSTANT-ACTION-REPEAT,COMMON,"28, 30, 38, 110-111, 114, 116-117",Constant,,Open,Stale or incomplete
+CMP-LRM244-CONSTANT-ACTION-RESEND,COMMON,"28, 110-111, 116-117",Constant,,Open,Stale or incomplete
+CMP-LRM244-CONSTANT-ACTION-RESUME,COMMON,116,Constant,,Open,Stale or incomplete
+CMP-LRM244-CONSTANT-ACTION-SKIP,COMMON,"28-30, 38, 41-43, 110-111, 114, 116-117",Constant,,Open,Stale or incomplete
+CMP-LRM244-CONSTANT-PRINT-FORMAT-PS,COMMON,74,Constant,,Open,Stale or incomplete
+CMP-LRM244-CONSTANT-PRINT-FORMAT-VECTOR,COMMON,74,Constant,,Open,Stale or incomplete
+CMP-LRM244-CONSTANT-VALUE-FORMAT-ENG,COMMON,"39, 48, 94, 102, 112, 114",Constant,,Open,Stale or incomplete
+CMP-LRM244-CONSTANT-VALUE-FORMAT-RAW,COMMON,"37, 39-40, 44-45, 48, 94, 102, 112",Constant,lrm_ground,Probed,Stale or incomplete
+CMP-LRM244-ERRATUM-HANDLEERROR-DEFAULT,COMMON,"30, 114",SourceErratum,,Open,Stale or incomplete
+CMP-LRM244-ERRATUM-PROMPT-FAILURE-MODIFIERS,COMMON,"111, 116-117",SourceErratum,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-019,COMMON,27,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-020,COMMON,27,Example,lrm_defaults,Probed,Stale or incomplete
+CMP-LRM244-EXAMPLE-021,COMMON,28,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-022,COMMON,28,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-023,COMMON,30,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-024,COMMON,31,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-025,COMMON,31,Example,,Open,Stale or incomplete
+CMP-LRM244-FUNCTION-CHANGELANGUAGECONFIG,COMMON,"27, 104",Function,lrm_defaults,Probed,Stale or incomplete
+CMP-LRM244-MODIFIER-DEFAULT,COMMON,"28, 71-72, 85, 108, 112, 114",Modifier,,Open,Stale or incomplete
+CMP-LRM244-MODIFIER-DELAY,COMMON,"43, 53, 55, 57, 108-109, 111",Modifier,,Open,Stale or incomplete
+CMP-LRM244-MODIFIER-END,COMMON,"23, 76, 100-103, 109",Modifier,lrm_lookup,Probed,Stale or incomplete
+CMP-LRM244-MODIFIER-ERROR,COMMON,"30-31, 60-63, 65, 67, 92, 109, 114, 117",Modifier,,Open,Stale or incomplete
+CMP-LRM244-MODIFIER-FAILURECODE,COMMON,116,Modifier,,Open,Stale or incomplete
+CMP-LRM244-MODIFIER-FORMAT,COMMON,"37, 39-40, 44-45, 48, 57, 74, 85, 94-95, 102, 112, 114",Modifier,,Open,Stale or incomplete
+CMP-LRM244-MODIFIER-HANDLEERROR,COMMON,"30-31, 109, 114, 117",Modifier,lrm_recover,Probed,Stale or incomplete
+CMP-LRM244-MODIFIER-IGNORE,COMMON,"43, 60-63, 65, 67, 109, 114",Modifier,,Open,Stale or incomplete
+CMP-LRM244-MODIFIER-MESSAGE,COMMON,"58-59, 68-72, 110",Modifier,,Open,Stale or incomplete
+CMP-LRM244-MODIFIER-NAME,COMMON,"37, 61-63, 68, 79, 85, 95-97, 100, 102-103, 105, 110",Modifier,,Open,Stale or incomplete
+CMP-LRM244-MODIFIER-NOTIFY,COMMON,"31, 68, 105, 110, 114, 116",Modifier,lrm_defaults,Probed,Stale or incomplete
+CMP-LRM244-MODIFIER-ONFAILURE,COMMON,"28, 30, 42-43, 55, 92, 110, 114, 116-117",Modifier,lrm_verify,Probed,Stale or incomplete
+CMP-LRM244-MODIFIER-ONFALSE,COMMON,"28-30, 41-42, 111, 114, 117",Modifier,lrm_verify,Probed,Stale or incomplete
+CMP-LRM244-MODIFIER-ONTRUE,COMMON,"28-30, 111, 114, 117",Modifier,,Open,Stale or incomplete
+CMP-LRM244-MODIFIER-PROMPTFAILURE,COMMON,"28, 116-117",Modifier,,Open,Stale or incomplete
+CMP-LRM244-MODIFIER-PROMPTUSER,COMMON,"28-30, 42, 55, 111, 114, 117",Modifier,lrm_verify,Probed,Stale or incomplete
+CMP-LRM244-MODIFIER-TIME,COMMON,"32-33, 37-38, 40, 44, 49-50, 53, 55, 57, 71-73, 108, 111-112, 114-115",Modifier,,Open,Stale or incomplete
+CMP-LRM244-MODIFIER-TIMEOUT,COMMON,"37, 40, 44, 53, 55, 57, 71-72, 108, 112, 114-115",Modifier,,Open,Stale or incomplete
+CMP-LRM244-MODIFIER-TOLERANCE,COMMON,"40, 55, 60, 63, 65-66, 110, 112, 114",Modifier,lrm_verify lrm_alarm lrm_adjust,Probed,Stale or incomplete
+CMP-LRM244-MODIFIER-TYPE,COMMON,"48, 60-63, 70-72, 85, 100-103, 112, 114",Modifier,lrm_lookup,Probed,Stale or incomplete
+CMP-LRM244-MODIFIER-UNITS,COMMON,112,Modifier,,Open,Stale or incomplete
+CMP-LRM244-MODIFIER-UNTIL,COMMON,112,Modifier,,Open,Stale or incomplete
+CMP-LRM244-MODIFIER-VALUE,COMMON,"18, 20, 37, 39-40, 44-45, 48, 57, 63, 68-69, 85, 94-97, 102, 108-114, 116",Modifier,,Open,Stale or incomplete
+CMP-LRM244-MODIFIER-VALUEFORMAT,COMMON,"37, 39-40, 44-45, 48, 57, 85, 94-95, 102, 112, 114",Modifier,lrm_ground,Probed,Stale or incomplete
+CMP-LRM244-MODIFIER-VALUETYPE,COMMON,"48, 112",Modifier,lrm_arguments,Probed,Stale or incomplete
+CMP-LRM244-MODIFIER-VERBOSITY,COMMON,31,Modifier,,Open,Stale or incomplete
+CMP-LRM244-MODIFIER-WAIT,COMMON,"27, 36-37, 40, 42, 55-59, 107, 109-110, 112-114",Modifier,lrm_ground lrm_defaults lrm_freshness,Probed,Stale or incomplete
+CMP-LRM244-OUTCOME-BOOLEAN-FALSE,COMMON,"17, 20, 28-30",Outcome,lrm_verify,Probed,Stale or incomplete
+CMP-LRM244-OUTCOME-BOOLEAN-TRUE,COMMON,"17, 20, 28-30",Outcome,lrm_verify,Probed,Stale or incomplete
+CMP-LRM244-OUTCOME-OPERATION-FAILURE,COMMON,"27-28, 30-31",Outcome,lrm_recover,Probed,Stale or incomplete
+CMP-LRM244-OUTCOME-OPERATION-SUCCESS,COMMON,28-30,Outcome,lrm_recover,Probed,Stale or incomplete
+CMP-LRM244-SECTION-3-1-015,COMMON,26,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-3-2-016,COMMON,26,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-3-2-1-017,COMMON,27,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-3-3-018,COMMON,27,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-3-4-019,COMMON,28,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-3-5-020,COMMON,30,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-3-6-021,COMMON,31,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SYNTAX-ACTION-COMBINATION,COMMON,28-30,Syntax,,Open,Stale or incomplete
+CMP-LRM244-SYNTAX-KEYWORD-MODIFIER,COMMON,27,Syntax,lrm_recover,Probed,Stale or incomplete
+CMP-LRM244-SYNTAX-TRY-EXCEPT-DRIVER,COMMON,31,Syntax,lrm_recover lrm_build_recover,Probed,Stale or incomplete
+CMP-LRM244-TYPE-DRIVEREXCEPTION,COMMON,31,Type,lrm_recover lrm_freshness,Probed,Stale or incomplete
+CMP-LRM244-TYPE-HANDLEEXCEPTION,COMMON,116-117,Type,,Open,Stale or incomplete
+CMP-LRM244-CONSTANT-PROC-KEY-ARGS,DATA,81,Constant,,Open,Stale or incomplete
+CMP-LRM244-CONSTANT-PROC-KEY-INPUT-DATA,DATA,"81, 90",Constant,,Open,Stale or incomplete
+CMP-LRM244-CONSTANT-PROC-KEY-NAME,DATA,81,Constant,lrm_metadata,Probed,Stale or incomplete
+CMP-LRM244-CONSTANT-PROC-KEY-OUTPUT-DATA,DATA,"81, 90",Constant,,Open,Stale or incomplete
+CMP-LRM244-CONSTANT-PROC-KEY-PARENT,DATA,81,Constant,lrm_metadata,Probed,Stale or incomplete
+CMP-LRM244-CONSTANT-PROC-KEY-PREV-STEP,DATA,81,Constant,lrm_metadata,Probed,Stale or incomplete
+CMP-LRM244-CONSTANT-PROC-KEY-STEP,DATA,81,Constant,lrm_metadata,Probed,Stale or incomplete
+CMP-LRM244-CONSTANT-PYTHON-SENTINEL-NONE,DATA,85,Constant,,Open,Stale or incomplete
+CMP-LRM244-CONSTANT-RANGING-STATE-CALIBRATING,DATA,95,Constant,lrm_calibration,Probed,Stale or incomplete
+CMP-LRM244-CONSTANT-RANGING-STATE-IDLE,DATA,95,Constant,lrm_ranging,Probed,Stale or incomplete
+CMP-LRM244-CONSTANT-RANGING-STATE-RANGING,DATA,95,Constant,lrm_ranging,Probed,Stale or incomplete
+CMP-LRM244-CONSTANT-SCOPE-GLOBAL,DATA,99,Constant,lrm_suite_data,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-DATA-CONTAINER-ARGS,DATA,"86, 89",DataContainer,,Open,Stale or incomplete
+CMP-LRM244-DATA-CONTAINER-IVARS,DATA,86,DataContainer,,Open,Stale or incomplete
+CMP-LRM244-DATABASE-GDB,DATA,"69, 80",Database,lrm_databases,Probed,Stale or incomplete
+CMP-LRM244-DATABASE-PROC,DATA,"81, 90",Database,lrm_metadata,Probed,Stale or incomplete
+CMP-LRM244-DATABASE-SCDB,DATA,78-79,Database,lrm_databases,Probed,Stale or incomplete
+CMP-LRM244-EXAMPLE-135,DATA,78,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-136,DATA,78,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-137,DATA,79,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-138,DATA,79,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-139,DATA,80,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-140,DATA,80,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-141,DATA,80,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-142,DATA,81,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-143,DATA,81,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-144,DATA,82,Example,lrm_dictionary,Probed,Stale or incomplete
+CMP-LRM244-EXAMPLE-145,DATA,82,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-146,DATA,83,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-147,DATA,83,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-148,DATA,84,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-149,DATA,85,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-150,DATA,85,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-177,DATA,96,Example,lrm_suite_data,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-EXAMPLE-178,DATA,96,Example,lrm_suite_data,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-EXAMPLE-179,DATA,96,Example,lrm_suite_data,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-EXAMPLE-180,DATA,97,Example,lrm_suite_data,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-EXAMPLE-181,DATA,97,Example,lrm_suite_data,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-EXAMPLE-182,DATA,97,Example,lrm_suite_data,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-EXAMPLE-183,DATA,97,Example,lrm_suite_data,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-EXAMPLE-184,DATA,98,Example,lrm_suite_data,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-EXAMPLE-185,DATA,98,Example,lrm_suite_data,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-EXAMPLE-186,DATA,98,Example,lrm_suite_data,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-EXAMPLE-187,DATA,98,Example,lrm_suite_data,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-EXAMPLE-188,DATA,99,Example,lrm_suite_data,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-EXAMPLE-189,DATA,99,Example,lrm_suite_data,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-EXAMPLE-190,DATA,99,Example,lrm_suite_data,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-FUNCTION-ADDSHAREDDATASCOPE,DATA,"97, 104",Function,lrm_shared lrm_suite_data,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-FUNCTION-CANDIDATE-CLEARSHAREDDATASCOPE,DATA,"99, 104",FunctionAliasCandidate,,Open,Stale or incomplete
+CMP-LRM244-FUNCTION-CLEARSHAREDDATA,DATA,"98-99, 104",Function,lrm_shared lrm_suite_data,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-FUNCTION-CLEARSHAREDDATASCOPES,DATA,"99, 104",Function,lrm_shared lrm_suite_data,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-FUNCTION-CREATEDICTIONARY,DATA,"82, 100, 104",Function,lrm_dictionary,Probed,Stale or incomplete
+CMP-LRM244-FUNCTION-GETSHAREDDATA,DATA,"98, 105",Function,lrm_shared lrm_suite_data,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-FUNCTION-GETSHAREDDATAKEYS,DATA,"98, 105",Function,lrm_shared lrm_suite_data,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-FUNCTION-GETSHAREDDATASCOPES,DATA,"98, 105",Function,lrm_shared lrm_suite_data,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-FUNCTION-LOADDICTIONARY,DATA,"79, 81-82, 100, 105",Function,lrm_dictionary lrm_imports,Probed,Stale or incomplete
+CMP-LRM244-FUNCTION-SAVEDICTIONARY,DATA,"82, 100, 106",Function,lrm_dictionary,Probed,Stale or incomplete
+CMP-LRM244-FUNCTION-SETSHAREDDATA,DATA,"96-97, 106",Function,lrm_shared lrm_suite_data,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-MODIFIER-EXPECTED,DATA,"85, 97, 109",Modifier,lrm_types,Probed,Stale or incomplete
+CMP-LRM244-MODIFIER-RANGE,DATA,"84-85, 111",Modifier,lrm_types,Probed,Stale or incomplete
+CMP-LRM244-MODIFIER-SCOPE,DATA,"97-99, 104-105",Modifier,lrm_shared,Probed,Stale or incomplete
+CMP-LRM244-SECTION-1-2-106,DATA,84,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-15-095,DATA,78,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-15-1-096,DATA,78,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-15-2-097,DATA,79,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-15-3-098,DATA,80,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-15-4-099,DATA,80,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-15-5-1-101,DATA,81,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-15-5-100,DATA,81,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-15-5-2-102,DATA,82,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-15-5-3-103,DATA,82,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-15-5-4-104,DATA,82,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-15-6-105,DATA,83,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-18-4-128,DATA,95,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-19-1-130,DATA,96,SourceSection,lrm_suite_data,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SECTION-4-19-129,DATA,95,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-19-2-131,DATA,97,SourceSection,lrm_suite_data,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SECTION-4-19-3-132,DATA,98,SourceSection,lrm_suite_data,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SECTION-4-19-4-133,DATA,98,SourceSection,lrm_suite_data,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SECTION-4-19-5-134,DATA,99,SourceSection,lrm_suite_data,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SYNTAX-DATA-CONTAINER-VAR,DATA,84-85,Syntax,lrm_types,Probed,Stale or incomplete
+CMP-LRM244-SYNTAX-SHARED-TEST-AND-SET,DATA,97,Syntax,lrm_shared lrm_suite_data,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SYNTAX-URI-MMD,DATA,79,Syntax,lrm_imports,Probed,Stale or incomplete
+CMP-LRM244-SYNTAX-URI-USR,DATA,81-82,Syntax,lrm_dictionary,Probed,Stale or incomplete
+CMP-LRM244-TYPE-DATA-CONTAINER-BOOLEAN,DATA,84-85,Type,lrm_types,Probed,Stale or incomplete
+CMP-LRM244-TYPE-DATA-CONTAINER-DATETIME,DATA,84,Type,lrm_types,Probed,Stale or incomplete
+CMP-LRM244-TYPE-DATA-CONTAINER-FLOAT,DATA,84,Type,lrm_types,Probed,Stale or incomplete
+CMP-LRM244-TYPE-DATA-CONTAINER-LONG,DATA,84-85,Type,lrm_types,Probed,Stale or incomplete
+CMP-LRM244-TYPE-DATA-CONTAINER-RELTIME,DATA,84,Type,lrm_types,Probed,Stale or incomplete
+CMP-LRM244-TYPE-DATA-CONTAINER-STRING,DATA,84-85,Type,lrm_types,Probed,Stale or incomplete
+CMP-LRM244-TYPE-DATABASEDICTIONARY,DATA,"78-79, 81-82",Type,lrm_dictionary,Probed,Stale or incomplete
+CMP-LRM244-TYPE-DATACONTAINER,DATA,84-85,Type,lrm_types,Probed,Stale or incomplete
+CMP-LRM244-TYPE-PRIMITIVESHAREDVALUE,DATA,95-96,Type,lrm_suite_data,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-TYPE-VAR,DATA,84-85,Type,lrm_types,Probed,Stale or incomplete
+CMP-LRM244-CONSTANT-FILE-MODE-APPEND,FILES,"90, 110",Constant,lrm_suite_files,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-CONSTANT-FILE-MODE-READ,FILES,"90, 110",Constant,lrm_suite_files,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-CONSTANT-FILE-MODE-READ-WRITE,FILES,"90, 110",Constant,lrm_suite_files,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-CONSTANT-FILE-MODE-WRITE,FILES,"90, 110",Constant,lrm_suite_files,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-EXAMPLE-111,FILES,69,Example,lrm_resources,Probed,Stale or incomplete
+CMP-LRM244-EXAMPLE-112,FILES,69,Example,lrm_resources,Probed,Stale or incomplete
+CMP-LRM244-EXAMPLE-113,FILES,69,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-162,FILES,90,Example,lrm_suite_files,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-EXAMPLE-163,FILES,90,Example,lrm_suite_files,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-EXAMPLE-164,FILES,91,Example,lrm_suite_files,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-EXAMPLE-165,FILES,91,Example,lrm_suite_files,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-EXAMPLE-166,FILES,91,Example,lrm_suite_files,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-EXAMPLE-167,FILES,92,Example,lrm_suite_files,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-EXAMPLE-168,FILES,92,Example,lrm_suite_files,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-FUNCTION-CANDIDATE-FILE,FILES,91-92,Function,lrm_suite_files,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-FUNCTION-CLOSEFILE,FILES,"90, 104",Function,lrm_files lrm_suite_files,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-FUNCTION-DELETEFILE,FILES,"92, 104",Function,lrm_files lrm_suite_files,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-FUNCTION-GETRESOURCE,FILES,"69, 105",Function,lrm_resources,Probed,Stale or incomplete
+CMP-LRM244-FUNCTION-OPENFILE,FILES,"90, 106",Function,lrm_files lrm_suite_files,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-FUNCTION-READDIRECTORY,FILES,"91, 106",Function,lrm_suite_files,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-FUNCTION-READFILE,FILES,"91, 106",Function,lrm_files lrm_suite_files,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-FUNCTION-SETRESOURCE,FILES,"69, 80, 106",Function,lrm_resources,Probed,Stale or incomplete
+CMP-LRM244-FUNCTION-WRITEFILE,FILES,"90-91, 107",Function,lrm_files lrm_suite_files,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-METHOD-FILE-BASENAME,FILES,92,Method,lrm_suite_files,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-METHOD-FILE-CANREAD,FILES,92,Method,lrm_suite_files,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-METHOD-FILE-CANWRITE,FILES,92,Method,lrm_suite_files,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-METHOD-FILE-DIRNAME,FILES,92,Method,lrm_suite_files,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-METHOD-FILE-EXISTS,FILES,92,Method,lrm_suite_files,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-METHOD-FILE-FILENAME,FILES,92,Method,lrm_suite_files,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-METHOD-FILE-ISDIR,FILES,92,Method,lrm_suite_files,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-METHOD-FILE-ISFILE,FILES,92,Method,lrm_suite_files,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-METHOD-FILE-ISOPEN,FILES,92,Method,lrm_suite_files,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-MODIFIER-MODE,FILES,"90, 110",Modifier,lrm_suite_files,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-OPERATOR-FILE-PATH-APPEND,FILES,92,Operator,lrm_suite_files,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SECTION-4-17-1-116,FILES,90,SourceSection,lrm_suite_files,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SECTION-4-17-115,FILES,90,SourceSection,lrm_suite_files,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SECTION-4-17-2-117,FILES,90,SourceSection,lrm_suite_files,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SECTION-4-17-3-118,FILES,90,SourceSection,lrm_suite_files,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SECTION-4-17-4-119,FILES,91,SourceSection,lrm_suite_files,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SECTION-4-17-5-120,FILES,91,SourceSection,lrm_suite_files,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SECTION-4-17-6-121,FILES,91,SourceSection,lrm_suite_files,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SECTION-4-17-7-122,FILES,92,SourceSection,lrm_suite_files,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SECTION-4-17-8-123,FILES,92,SourceSection,lrm_suite_files,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-TYPE-FILE,FILES,91-92,Type,lrm_files lrm_suite_files,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-TYPE-FILEHANDLE,FILES,90-91,Type,lrm_suite_files,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-CONSTANT-EXECUTION-STATE-ABORTED,FLOW,88,Constant,,Open,Stale or incomplete
+CMP-LRM244-CONSTANT-EXECUTION-STATE-ERROR,FLOW,88,Constant,,Open,Stale or incomplete
+CMP-LRM244-CONSTANT-EXECUTION-STATE-FINISHED,FLOW,88,Constant,,Open,Stale or incomplete
+CMP-LRM244-ERRATUM-USER-ACTION-DISABLE,FLOW,77-78,SourceErratum,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-128,FLOW,75,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-129,FLOW,75,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-130,FLOW,76,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-131,FLOW,77,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-132,FLOW,77,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-133,FLOW,77,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-134,FLOW,78,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-151,FLOW,86,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-152,FLOW,87,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-153,FLOW,87,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-154,FLOW,87,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-155,FLOW,87,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-156,FLOW,88,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-157,FLOW,88,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-158,FLOW,88,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-159,FLOW,89,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-160,FLOW,89,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-161,FLOW,89,Example,,Open,Stale or incomplete
+CMP-LRM244-FUNCTION-ABORT,FLOW,"57, 76-77, 93-95, 104",Function,lrm_abort,Probed,Stale or incomplete
+CMP-LRM244-FUNCTION-CANDIDATE-GOTO,FLOW,75,Function,lrm_jump,Probed,Stale or incomplete
+CMP-LRM244-FUNCTION-CANDIDATE-STEP,FLOW,"75, 81",Function,lrm_steps lrm_jump lrm_metadata,Probed,Stale or incomplete
+CMP-LRM244-FUNCTION-DISABLEUSERACTION,FLOW,"77, 104",Function,lrm_actions,Probed,Stale or incomplete
+CMP-LRM244-FUNCTION-DISMISSUSERACTION,FLOW,"77-78, 104",Function,lrm_actions,Probed,Stale or incomplete
+CMP-LRM244-FUNCTION-DISPLAYSTEP,FLOW,"76, 81, 104",Function,lrm_steps lrm_metadata,Probed,Stale or incomplete
+CMP-LRM244-FUNCTION-ENABLEUSERACTION,FLOW,"77, 105",Function,lrm_actions,Probed,Stale or incomplete
+CMP-LRM244-FUNCTION-FINISH,FLOW,"76-77, 105",Function,lrm_finish,Probed,Stale or incomplete
+CMP-LRM244-FUNCTION-PAUSE,FLOW,"76-77, 106",Function,lrm_pause,Probed,Stale or incomplete
+CMP-LRM244-FUNCTION-SETUSERACTION,FLOW,"77, 106",Function,lrm_actions,Probed,Stale or incomplete
+CMP-LRM244-FUNCTION-STARTPROC,FLOW,"86-89, 106",Function,lrm_child_arguments,Invalid arguments only,Stale or incomplete
+CMP-LRM244-MODIFIER-AUTOMATIC,FLOW,"54, 86, 88-89, 108, 114",Modifier,,Open,Stale or incomplete
+CMP-LRM244-MODIFIER-BLOCKING,FLOW,"86, 88-89, 108, 114",Modifier,,Open,Stale or incomplete
+CMP-LRM244-MODIFIER-VISIBLE,FLOW,"86, 88-89, 113-114",Modifier,,Open,Stale or incomplete
+CMP-LRM244-OUTCOME-STARTPROC-TRUE,FLOW,89,Outcome,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-14-090,FLOW,75,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-14-1-091,FLOW,75,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-14-2-092,FLOW,75,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-14-3-093,FLOW,76,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-14-4-094,FLOW,77,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-16-1-1-109,FLOW,86,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-16-1-108,FLOW,86,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-16-1-2-110,FLOW,88,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-16-1-3-111,FLOW,88,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-16-1-4-112,FLOW,88,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-16-1-5-113,FLOW,89,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-16-1-6-114,FLOW,89,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-16-107,FLOW,86,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SYNTAX-PROCEDURE-ARGUMENT,FLOW,89,Syntax,,Open,Stale or incomplete
+CMP-LRM244-CONSTANT-LIMIT-SELECTION-ACTIVE,LIMIT,"59, 62, 64-66",Constant,,Open,Stale or incomplete
+CMP-LRM244-CONSTANT-LIMIT-TYPE-HARDSOFT,LIMIT,"61-62, 66",Constant,lrm_limits,Probed,Stale or incomplete
+CMP-LRM244-CONSTANT-LIMIT-TYPE-SPIKE,LIMIT,"61, 65",Constant,,Open,Stale or incomplete
+CMP-LRM244-CONSTANT-LIMIT-TYPE-STATUS,LIMIT,"61-63, 67",Constant,,Open,Stale or incomplete
+CMP-LRM244-CONSTANT-LIMIT-TYPE-STEP,LIMIT,"61, 66",Constant,,Open,Stale or incomplete
+CMP-LRM244-ERRATUM-ADJUSTLIMITS-NAME,LIMIT,66,SourceErratum,,Open,Stale or incomplete
+CMP-LRM244-ERRATUM-LIMIT-KEY-LOHIGH,LIMIT,61,SourceErratum,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-084,LIMIT,59,Example,lrm_ground,Probed,Stale or incomplete
+CMP-LRM244-EXAMPLE-085,LIMIT,61,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-086,LIMIT,62,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-087,LIMIT,62,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-088,LIMIT,62,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-089,LIMIT,62,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-090,LIMIT,63,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-091,LIMIT,63,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-092,LIMIT,63,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-093,LIMIT,63,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-094,LIMIT,64,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-095,LIMIT,64,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-096,LIMIT,64,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-097,LIMIT,65,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-098,LIMIT,65,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-099,LIMIT,65,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-100,LIMIT,65,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-101,LIMIT,66,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-102,LIMIT,66,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-103,LIMIT,66,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-104,LIMIT,67,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-105,LIMIT,67,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-106,LIMIT,67,Example,lrm_alarm,Probed,Stale or incomplete
+CMP-LRM244-EXAMPLE-107,LIMIT,68,Example,lrm_alarm,Probed,Stale or incomplete
+CMP-LRM244-FUNCTION-CANDIDATE-ADJUSTLIMITS,LIMIT,66-67,Function,lrm_adjust,Probed,Stale or incomplete
+CMP-LRM244-FUNCTION-DISABLEALARM,LIMIT,"59, 66, 104",Function,lrm_alarm,Probed,Stale or incomplete
+CMP-LRM244-FUNCTION-ENABLEALARM,LIMIT,"59, 66, 105",Function,lrm_alarm,Probed,Stale or incomplete
+CMP-LRM244-FUNCTION-GETLIMITS,LIMIT,"59, 61-65, 105",Function,lrm_limits,Probed,Stale or incomplete
+CMP-LRM244-FUNCTION-ISALARMED,LIMIT,"59, 67-68, 105",Function,lrm_alarm,Probed,Stale or incomplete
+CMP-LRM244-FUNCTION-LOADLIMITS,LIMIT,"67, 105",Function,lrm_profile,Probed,Stale or incomplete
+CMP-LRM244-FUNCTION-RESTORENORMALLIMITS,LIMIT,"67, 106",Function,lrm_limits lrm_profile,Probed,Stale or incomplete
+CMP-LRM244-FUNCTION-SETGROUNDPARAMETER,LIMIT,"59, 106",Function,lrm_ground,Probed,Stale or incomplete
+CMP-LRM244-FUNCTION-SETLIMITS,LIMIT,"59, 64-67, 106",Function,lrm_limits,Probed,Stale or incomplete
+CMP-LRM244-MODIFIER-ACTIVE,LIMIT,61-63,Modifier,,Open,Stale or incomplete
+CMP-LRM244-MODIFIER-ALGORITHM,LIMIT,61-63,Modifier,,Open,Stale or incomplete
+CMP-LRM244-MODIFIER-DEFINITION,LIMIT,64-65,Modifier,lrm_limits,Probed,Stale or incomplete
+CMP-LRM244-MODIFIER-DELTA,LIMIT,"60, 63, 65-66",Modifier,,Open,Stale or incomplete
+CMP-LRM244-MODIFIER-HIBOTH,LIMIT,109,Modifier,,Open,Stale or incomplete
+CMP-LRM244-MODIFIER-HIRED,LIMIT,"60-62, 64, 109",Modifier,lrm_limits,Probed,Stale or incomplete
+CMP-LRM244-MODIFIER-HIYEL,LIMIT,"60-62, 64, 109",Modifier,lrm_limits,Probed,Stale or incomplete
+CMP-LRM244-MODIFIER-HYSTERESIS,LIMIT,61-63,Modifier,,Open,Stale or incomplete
+CMP-LRM244-MODIFIER-LIMITS,LIMIT,"54, 59-67, 105-106, 108-110, 112, 114",Modifier,,Open,Stale or incomplete
+CMP-LRM244-MODIFIER-LOBOTH,LIMIT,110,Modifier,,Open,Stale or incomplete
+CMP-LRM244-MODIFIER-LORED,LIMIT,"60-64, 110",Modifier,lrm_limits,Probed,Stale or incomplete
+CMP-LRM244-MODIFIER-LOYEL,LIMIT,"60-62, 64, 110",Modifier,lrm_limits,Probed,Stale or incomplete
+CMP-LRM244-MODIFIER-MIDPOINT,LIMIT,"60, 63, 65-66, 110, 112",Modifier,lrm_alarm,Probed,Stale or incomplete
+CMP-LRM244-MODIFIER-NOMINAL,LIMIT,"60-63, 65, 67",Modifier,,Open,Stale or incomplete
+CMP-LRM244-MODIFIER-SELECT,LIMIT,"59, 61-66",Modifier,lrm_limits,Probed,Stale or incomplete
+CMP-LRM244-MODIFIER-WARNING,LIMIT,"60-63, 65, 67",Modifier,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-7-070,LIMIT,59,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-8-071,LIMIT,59,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-8-1-072,LIMIT,59,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-8-10-081,LIMIT,67,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-8-2-073,LIMIT,60,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-8-3-074,LIMIT,60,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-8-4-075,LIMIT,61,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-8-5-076,LIMIT,64,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-8-6-077,LIMIT,66,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-8-7-078,LIMIT,66,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-8-8-079,LIMIT,67,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-8-9-080,LIMIT,67,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SYNTAX-URI-LIMITS,LIMIT,67,Syntax,,Open,Stale or incomplete
+CMP-LRM244-TYPE-LIMITDEFINITION,LIMIT,59-65,Type,lrm_limits,Probed,Stale or incomplete
+CMP-LRM244-CONSTANT-LIMIT-SELECTION-ALL,OBS,"44, 59, 61, 65, 94, 109-111, 114",Constant,,Open,Stale or incomplete
+CMP-LRM244-CONTROL-WAITFOR-INTERRUPT,OBS,57,Control,,Open,Stale or incomplete
+CMP-LRM244-CONTROL-WAITFOR-SKIP,OBS,57,Control,,Open,Stale or incomplete
+CMP-LRM244-CONTROL-WAITFOR-STEP,OBS,57,Control,,Open,Stale or incomplete
+CMP-LRM244-ERRATUM-VERIFY-FALSE-ACTION-MODIFIER,OBS,42-43,SourceErratum,,Open,Stale or incomplete
+CMP-LRM244-ERRATUM-VERIFY-ONFALSE-DEFAULT,OBS,"41, 114",SourceErratum,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-030,OBS,36,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-031,OBS,37,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-032,OBS,37,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-033,OBS,37,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-034,OBS,38,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-035,OBS,39,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-036,OBS,40,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-037,OBS,40,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-038,OBS,40,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-039,OBS,41,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-040,OBS,41,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-041,OBS,41,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-042,OBS,42,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-043,OBS,42,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-044,OBS,42,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-045,OBS,43,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-046,OBS,43,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-047,OBS,44,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-048,OBS,44,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-049,OBS,44,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-050,OBS,45,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-051,OBS,45,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-052,OBS,45,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-053,OBS,46,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-054,OBS,46,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-055,OBS,47,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-056,OBS,47,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-078,OBS,56,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-079,OBS,56,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-080,OBS,57,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-081,OBS,57,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-082,OBS,58,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-083,OBS,59,Example,,Open,Stale or incomplete
+CMP-LRM244-FUNCTION-CANDIDATE-AND,OBS,46-47,Function,lrm_verify,Probed,Stale or incomplete
+CMP-LRM244-FUNCTION-CANDIDATE-OR,OBS,46-47,Function,lrm_verify,Probed,Stale or incomplete
+CMP-LRM244-FUNCTION-GETTM,OBS,"27, 36-39, 45-46, 59, 95, 105",Function,lrm_ground lrm_recover lrm_command lrm_sequence_tc lrm_freshness,Probed,Stale or incomplete
+CMP-LRM244-FUNCTION-VERIFY,OBS,"39-47, 54, 56-57, 66, 107",Function,lrm_verify,Probed,Stale or incomplete
+CMP-LRM244-FUNCTION-WAITFOR,OBS,"55-59, 107",Function,lrm_wait,Probed,Stale or incomplete
+CMP-LRM244-METHOD-TELEMETRY-ITEM-DESCRIPTION,OBS,37,Method,,Open,Stale or incomplete
+CMP-LRM244-METHOD-TELEMETRY-ITEM-ENG,OBS,37,Method,,Open,Stale or incomplete
+CMP-LRM244-METHOD-TELEMETRY-ITEM-FULLNAME,OBS,37,Method,,Open,Stale or incomplete
+CMP-LRM244-METHOD-TELEMETRY-ITEM-NAME,OBS,37,Method,,Open,Stale or incomplete
+CMP-LRM244-METHOD-TELEMETRY-ITEM-RAW,OBS,37-38,Method,,Open,Stale or incomplete
+CMP-LRM244-METHOD-TELEMETRY-ITEM-REFRESH,OBS,38,Method,,Open,Stale or incomplete
+CMP-LRM244-METHOD-TELEMETRY-ITEM-STATUS,OBS,38,Method,,Open,Stale or incomplete
+CMP-LRM244-METHOD-TELEMETRY-ITEM-TIME,OBS,37-38,Method,,Open,Stale or incomplete
+CMP-LRM244-MODIFIER-EXTENDED,OBS,"37-38, 45-46, 109",Modifier,,Open,Stale or incomplete
+CMP-LRM244-MODIFIER-IGNORECASE,OBS,"43, 109, 114",Modifier,,Open,Stale or incomplete
+CMP-LRM244-MODIFIER-INTERVAL,OBS,"58-59, 109",Modifier,,Open,Stale or incomplete
+CMP-LRM244-MODIFIER-RETRIES,OBS,"42, 111, 114",Modifier,lrm_verify,Probed,Stale or incomplete
+CMP-LRM244-OPERATOR-VERIFY-BW,OBS,"39, 45",Operator,lrm_verify,Probed,Stale or incomplete
+CMP-LRM244-OPERATOR-VERIFY-EQ,OBS,39,Operator,lrm_verify,Probed,Stale or incomplete
+CMP-LRM244-OPERATOR-VERIFY-GE,OBS,39,Operator,lrm_verify,Probed,Stale or incomplete
+CMP-LRM244-OPERATOR-VERIFY-GT,OBS,39,Operator,lrm_verify,Probed,Stale or incomplete
+CMP-LRM244-OPERATOR-VERIFY-LE,OBS,39,Operator,lrm_verify,Probed,Stale or incomplete
+CMP-LRM244-OPERATOR-VERIFY-LT,OBS,39,Operator,lrm_verify,Probed,Stale or incomplete
+CMP-LRM244-OPERATOR-VERIFY-NBW,OBS,39,Operator,lrm_verify,Probed,Stale or incomplete
+CMP-LRM244-OPERATOR-VERIFY-NEQ,OBS,39,Operator,lrm_verify,Probed,Stale or incomplete
+CMP-LRM244-OUTCOME-VERIFY-FAIL,OBS,40-44,Outcome,,Open,Stale or incomplete
+CMP-LRM244-OUTCOME-VERIFY-PASS,OBS,43-44,Outcome,,Open,Stale or incomplete
+CMP-LRM244-OUTCOME-WAIT-ABORT,OBS,57,Outcome,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-2-024,OBS,36,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-2-1-025,OBS,36,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-2-2-026,OBS,37,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-2-3-027,OBS,37,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-2-4-028,OBS,38,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-2-5-029,OBS,38,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-3-030,OBS,39,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-3-1-031,OBS,39,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-3-10-040,OBS,44,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-3-11-041,OBS,45,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-3-12-042,OBS,45,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-3-13-043,OBS,46,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-3-2-032,OBS,40,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-3-3-033,OBS,40,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-3-4-034,OBS,40,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-3-5-035,OBS,41,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-3-6-036,OBS,42,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-3-7-037,OBS,43,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-3-8-038,OBS,43,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-3-9-039,OBS,43,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-6-1-065,OBS,56,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-6-2-066,OBS,56,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-6-3-067,OBS,56,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-6-4-068,OBS,57,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-6-5-069,OBS,58,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-STATE-WAITFOR-INTERRUPTED,OBS,57,State,,Open,Stale or incomplete
+CMP-LRM244-STATE-WAITFOR-PAUSE,OBS,57,State,,Open,Stale or incomplete
+CMP-LRM244-STATE-WAITFOR-WAITING,OBS,58,State,,Open,Stale or incomplete
+CMP-LRM244-SYNTAX-TM-DESCRIBED-MNEMONIC,OBS,36,Syntax,,Open,Stale or incomplete
+CMP-LRM244-SYNTAX-TM-MNEMONIC,OBS,36,Syntax,lrm_ground,Probed,Stale or incomplete
+CMP-LRM244-SYNTAX-VERIFY-BETWEEN,OBS,39,Syntax,lrm_verify,Probed,Stale or incomplete
+CMP-LRM244-SYNTAX-VERIFY-BOOLEAN-TREE,OBS,46-47,Syntax,lrm_verify,Probed,Stale or incomplete
+CMP-LRM244-SYNTAX-VERIFY-CONDITION,OBS,39,Syntax,lrm_verify,Probed,Stale or incomplete
+CMP-LRM244-SYNTAX-VERIFY-CONDITION-LIST,OBS,44-45,Syntax,,Open,Stale or incomplete
+CMP-LRM244-TYPE-TELEMETRY-EXPRESSION,OBS,46-47,Type,,Open,Stale or incomplete
+CMP-LRM244-TYPE-TELEMETRYITEM,OBS,37-38,Type,,Open,Stale or incomplete
+CMP-LRM244-TYPE-VERIFYRESULT,OBS,43-44,Type,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-001,PY,14,Example,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-EXAMPLE-002,PY,15,Example,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-EXAMPLE-003,PY,15,Example,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-EXAMPLE-004,PY,16,Example,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-EXAMPLE-005,PY,16,Example,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-EXAMPLE-006,PY,16,Example,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-EXAMPLE-007,PY,17,Example,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-EXAMPLE-008,PY,18,Example,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-EXAMPLE-009,PY,20,Example,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-EXAMPLE-010,PY,21,Example,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-EXAMPLE-011,PY,21,Example,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-EXAMPLE-012,PY,21,Example,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-EXAMPLE-013,PY,22,Example,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-EXAMPLE-014,PY,23,Example,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-EXAMPLE-015,PY,23,Example,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-EXAMPLE-016,PY,24,Example,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-EXAMPLE-017,PY,24,Example,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-EXAMPLE-018,PY,25,Example,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-METHOD-CONVERSION-BIN,PY,"21, 28-30",Method,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-METHOD-CONVERSION-HEX,PY,21,Method,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-METHOD-CONVERSION-OCT,PY,21,Method,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-METHOD-CONVERSION-RANGE,PY,"22-23, 33",Method,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-METHOD-CONVERSION-REPR,PY,34,Method,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-METHOD-CONVERSION-STR,PY,"21-24, 26, 30, 32-34",Method,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-METHOD-DICTIONARY-HAS-KEY,PY,79,Method,lrm_imports lrm_databases lrm_suite_python,Migration suite plus native source or database test,Stale or incomplete
+CMP-LRM244-METHOD-DICTIONARY-KEYS,PY,23,Method,lrm_mapping lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-METHOD-MATH-ABS,PY,19,Method,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-METHOD-MATH-ACOS,PY,19,Method,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-METHOD-MATH-ASIN,PY,19,Method,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-METHOD-MATH-ATAN,PY,19,Method,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-METHOD-MATH-CEIL,PY,19,Method,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-METHOD-MATH-COS,PY,19,Method,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-METHOD-MATH-DEGREES,PY,19,Method,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-METHOD-MATH-EXP,PY,19,Method,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-METHOD-MATH-FLOOR,PY,19,Method,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-METHOD-MATH-LOG,PY,19,Method,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-METHOD-MATH-LOG10,PY,19,Method,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-METHOD-MATH-MAX,PY,19,Method,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-METHOD-MATH-MIN,PY,19,Method,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-METHOD-MATH-POW,PY,19,Method,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-METHOD-MATH-RADIANS,PY,19,Method,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-METHOD-MATH-ROUND,PY,19,Method,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-METHOD-MATH-SIN,PY,19,Method,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-METHOD-MATH-SQRT,PY,19,Method,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-METHOD-MATH-TAN,PY,19,Method,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-METHOD-STRING-CAPITALIZE,PY,22,Method,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-METHOD-STRING-CENTER,PY,22,Method,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-METHOD-STRING-ENDSWITH,PY,22,Method,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-METHOD-STRING-FIND,PY,22,Method,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-METHOD-STRING-ISALPHA,PY,22,Method,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-METHOD-STRING-ISDIGIT,PY,22,Method,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-METHOD-STRING-ISLOWER,PY,22,Method,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-METHOD-STRING-ISSPACE,PY,22,Method,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-METHOD-STRING-ISUPPER,PY,22,Method,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-METHOD-STRING-LOWER,PY,22,Method,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-METHOD-STRING-REPLACE,PY,22,Method,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-METHOD-STRING-STARTSWITH,PY,22,Method,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-METHOD-STRING-UPPER,PY,22,Method,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-OPERATOR-PYTHON-ADD,PY,19,Operator,lrm_operators lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-OPERATOR-PYTHON-AND,PY,20,Operator,lrm_logic lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-OPERATOR-PYTHON-BITWISE-AND,PY,19,Operator,lrm_operators lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-OPERATOR-PYTHON-BITWISE-OR,PY,19,Operator,lrm_operators lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-OPERATOR-PYTHON-DIVIDE,PY,18,Operator,lrm_operators lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-OPERATOR-PYTHON-EQUAL,PY,20,Operator,lrm_logic lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-OPERATOR-PYTHON-GREATER,PY,20,Operator,lrm_operators lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-OPERATOR-PYTHON-GREATER-EQUAL,PY,20,Operator,lrm_operators lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-OPERATOR-PYTHON-LEGACY-NOT-EQUAL,PY,21,Operator,lrm_logic lrm_suite_python,Migration suite plus native source or database test,Stale or incomplete
+CMP-LRM244-OPERATOR-PYTHON-LESS,PY,20,Operator,lrm_operators lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-OPERATOR-PYTHON-LESS-EQUAL,PY,20,Operator,lrm_operators lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-OPERATOR-PYTHON-MODULUS,PY,18,Operator,lrm_operators lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-OPERATOR-PYTHON-MULTIPLY,PY,18,Operator,lrm_operators lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-OPERATOR-PYTHON-NOT,PY,20,Operator,lrm_logic lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-OPERATOR-PYTHON-NOT-EQUAL,PY,20,Operator,lrm_logic lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-OPERATOR-PYTHON-OR,PY,20,Operator,lrm_operators lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-OPERATOR-PYTHON-POWER,PY,18,Operator,lrm_operators lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-OPERATOR-PYTHON-SUBTRACT,PY,19,Operator,lrm_operators lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-OPERATOR-STRING-CONCAT,PY,21,Operator,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SECTION-2-1-001,PY,14,SourceSection,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SECTION-2-1-1-002,PY,14,SourceSection,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SECTION-2-1-10-011,PY,22,SourceSection,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SECTION-2-1-11-012,PY,22,SourceSection,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SECTION-2-1-12-013,PY,23,SourceSection,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SECTION-2-1-13-014,PY,25,SourceSection,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SECTION-2-1-2-003,PY,14,SourceSection,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SECTION-2-1-3-004,PY,16,SourceSection,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SECTION-2-1-4-005,PY,16,SourceSection,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SECTION-2-1-5-006,PY,17,SourceSection,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SECTION-2-1-6-007,PY,18,SourceSection,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SECTION-2-1-7-008,PY,18,SourceSection,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SECTION-2-1-8-009,PY,20,SourceSection,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SECTION-2-1-9-010,PY,21,SourceSection,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SYNTAX-BREAK,PY,23,Syntax,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SYNTAX-CASE-SENSITIVE-NAMES,PY,18,Syntax,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SYNTAX-CONTINUE,PY,23,Syntax,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SYNTAX-DICTIONARY-LITERAL,PY,17-18,Syntax,lrm_mapping lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SYNTAX-DICTIONARY-LOOKUP,PY,18,Syntax,lrm_mapping lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SYNTAX-DOCSTRING-COMMENT,PY,16,Syntax,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SYNTAX-DYNAMIC-ASSIGNMENT,PY,16-17,Syntax,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SYNTAX-FOR-IN,PY,22-23,Syntax,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SYNTAX-FUNCTION-DEFINITION,PY,23-24,Syntax,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SYNTAX-IF-ELIF-ELSE,PY,22,Syntax,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SYNTAX-IMPORT,PY,25,Syntax,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SYNTAX-INDENTED-BLOCK,PY,14,Syntax,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SYNTAX-INDEX,PY,"18, 21",Syntax,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SYNTAX-INTEGER-BINARY,PY,83-84,Syntax,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SYNTAX-INTEGER-HEXADECIMAL,PY,83,Syntax,lrm_imports lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SYNTAX-INTEGER-OCTAL,PY,83,Syntax,lrm_imports lrm_suite_python,Migration suite plus native source or database test,Stale or incomplete
+CMP-LRM244-SYNTAX-LINE-COMMENT,PY,16,Syntax,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SYNTAX-LIST-LITERAL,PY,17-18,Syntax,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SYNTAX-MULTILINE-BACKSLASH,PY,"14, 16",Syntax,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SYNTAX-MULTILINE-COMMA,PY,15,Syntax,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SYNTAX-MULTILINE-STRING-PLUS,PY,14-15,Syntax,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SYNTAX-MULTIPLE-ASSIGNMENT,PY,24,Syntax,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SYNTAX-QUALIFIED-ACCESS,PY,25,Syntax,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SYNTAX-SLICE,PY,21,Syntax,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SYNTAX-WHILE,PY,22-23,Syntax,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-TYPE-BOOLEAN,PY,"17, 20",Type,lrm_confirm lrm_decline lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-TYPE-DICTIONARY,PY,17-18,Type,lrm_mapping lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-TYPE-FLOAT,PY,17,Type,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-TYPE-INTEGER,PY,17,Type,lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-TYPE-LIST,PY,17-18,Type,lrm_sequence lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-TYPE-STRING,PY,"17, 21-22",Type,lrm_sequence lrm_suite_python,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-EXAMPLE-169,SPECIAL,93,Example,lrm_ranging,Probed,Stale or incomplete
+CMP-LRM244-EXAMPLE-170,SPECIAL,94,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-171,SPECIAL,94,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-172,SPECIAL,94,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-173,SPECIAL,94,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-174,SPECIAL,95,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-175,SPECIAL,95,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-176,SPECIAL,95,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-191,SPECIAL,100,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-192,SPECIAL,101,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-193,SPECIAL,101,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-194,SPECIAL,102,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-195,SPECIAL,103,Example,,Open,Stale or incomplete
+CMP-LRM244-FUNCTION-ABORTRANGING,SPECIAL,"93-95, 104",Function,lrm_ranging,Probed,Stale or incomplete
+CMP-LRM244-FUNCTION-CANDIDATE-COMPAREMEMORYIMAGES,SPECIAL,"101, 104, 108-109, 111-112",FunctionAliasCandidate,lrm_memory,Probed,Stale or incomplete
+CMP-LRM244-FUNCTION-COMPAREMEMORYIMAGE,SPECIAL,"101, 104",Function,,Open,Stale or incomplete
+CMP-LRM244-FUNCTION-DISABLERANGING,SPECIAL,"93, 104",Function,lrm_ranging,Probed,Stale or incomplete
+CMP-LRM244-FUNCTION-ENABLERANGING,SPECIAL,"93, 105",Function,lrm_ranging,Probed,Stale or incomplete
+CMP-LRM244-FUNCTION-GENERATEMEMORYREPORT,SPECIAL,"100-101, 105",Function,lrm_memory,Probed,Stale or incomplete
+CMP-LRM244-FUNCTION-GETANTENNANAMES,SPECIAL,"95, 105",Function,lrm_ranging,Probed,Stale or incomplete
+CMP-LRM244-FUNCTION-GETBASEBANDCONFIG,SPECIAL,"94-95, 105",Function,lrm_calibration,Probed,Stale or incomplete
+CMP-LRM244-FUNCTION-GETBASEBANDNAMES,SPECIAL,"95, 105",Function,lrm_ranging,Probed,Stale or incomplete
+CMP-LRM244-FUNCTION-GETRANGINGSTATUS,SPECIAL,"95, 105",Function,lrm_ranging,Probed,Stale or incomplete
+CMP-LRM244-FUNCTION-MEMORYLOOKUP,SPECIAL,"101-102, 105",Function,lrm_memory,Probed,Stale or incomplete
+CMP-LRM244-FUNCTION-SETBASEBANDCONFIG,SPECIAL,"94-95, 106",Function,lrm_calibration,Probed,Stale or incomplete
+CMP-LRM244-FUNCTION-STARTRANGING,SPECIAL,"93-95, 106",Function,lrm_ranging,Probed,Stale or incomplete
+CMP-LRM244-FUNCTION-STARTRANGINGCALIBRATION,SPECIAL,"95, 106",Function,lrm_calibration,Probed,Stale or incomplete
+CMP-LRM244-FUNCTION-TMTCLOOKUP,SPECIAL,"102-103, 106",Function,lrm_lookup,Probed,Stale or incomplete
+CMP-LRM244-MODIFIER-BEGIN,SPECIAL,"100-103, 108",Modifier,lrm_lookup,Probed,Stale or incomplete
+CMP-LRM244-MODIFIER-DESTINATION,SPECIAL,100,Modifier,lrm_memory,Probed,Stale or incomplete
+CMP-LRM244-MODIFIER-IMAGE,SPECIAL,"100-102, 104, 108-109, 111-112",Modifier,lrm_memory,Probed,Stale or incomplete
+CMP-LRM244-MODIFIER-SOURCE,SPECIAL,"100-103, 111",Modifier,lrm_memory lrm_lookup,Probed,Stale or incomplete
+CMP-LRM244-SECTION-4-18-1-125,SPECIAL,93,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-18-124,SPECIAL,93,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-18-2-126,SPECIAL,93,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-18-3-127,SPECIAL,94,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-20-1-136,SPECIAL,100,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-20-135,SPECIAL,100,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-20-2-137,SPECIAL,101,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-20-3-138,SPECIAL,101,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-21-1-140,SPECIAL,102,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-21-139,SPECIAL,102,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SYNTAX-URI-MEM,SPECIAL,100,Syntax,,Open,Stale or incomplete
+CMP-LRM244-CONSTANT-TIME-HOUR,TIME,"33, 35, 58-59, 73",Constant,lrm_suite_time,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-CONSTANT-TIME-MINUTE,TIME,"33, 37, 43, 49-50, 53, 58-59, 72",Constant,lrm_suite_time,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-CONSTANT-TIME-NOW,TIME,"33, 35, 49-50, 62",Constant,lrm_suite_time,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-CONSTANT-TIME-SECOND,TIME,"33, 35, 55-56, 59",Constant,lrm_suite_time,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-CONSTANT-TIME-TODAY,TIME,"33, 35",Constant,lrm_suite_time,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-CONSTANT-TIME-TOMORROW,TIME,33,Constant,lrm_suite_time,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-CONSTANT-TIME-YESTERDAY,TIME,33,Constant,lrm_suite_time,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-EXAMPLE-026,TIME,33,Example,lrm_suite_time,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-EXAMPLE-027,TIME,33,Example,lrm_suite_time,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-EXAMPLE-028,TIME,34,Example,lrm_suite_time,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-EXAMPLE-029,TIME,35,Example,lrm_suite_time,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-METHOD-TIME-ABS,TIME,34-35,Method,lrm_suite_time,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-METHOD-TIME-FMT,TIME,34,Method,lrm_suite_time,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-METHOD-TIME-HOUR,TIME,34-35,Method,lrm_suite_time,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-METHOD-TIME-ISREL,TIME,34,Method,lrm_suite_time,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-METHOD-TIME-JULIANDAY,TIME,34-35,Method,lrm_suite_time,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-METHOD-TIME-MINUTE,TIME,34-35,Method,lrm_suite_time,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-METHOD-TIME-MONTH,TIME,34-35,Method,lrm_suite_time,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-METHOD-TIME-REL,TIME,34-35,Method,lrm_suite_time,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-METHOD-TIME-SECOND,TIME,34-35,Method,lrm_suite_time,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-METHOD-TIME-YEAR,TIME,34-35,Method,lrm_suite_time,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-OPERATOR-TIME-ADD,TIME,34-35,Operator,lrm_suite_time,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-OPERATOR-TIME-MULTIPLY,TIME,34-35,Operator,lrm_suite_time,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-OPERATOR-TIME-SUBTRACT,TIME,34-35,Operator,lrm_suite_time,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SECTION-4-1-022,TIME,32,SourceSection,lrm_suite_time,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SECTION-4-1-1-023,TIME,34,SourceSection,lrm_suite_time,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SYNTAX-ABSOLUTE-TIME-COLON-DMY,TIME,32,Syntax,lrm_suite_time,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SYNTAX-ABSOLUTE-TIME-COLON-SLASH,TIME,32,Syntax,lrm_suite_time,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SYNTAX-ABSOLUTE-TIME-COLON-YMD,TIME,32,Syntax,lrm_suite_time,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SYNTAX-ABSOLUTE-TIME-DMY,TIME,32,Syntax,lrm_suite_time,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SYNTAX-ABSOLUTE-TIME-SLASH,TIME,32,Syntax,lrm_suite_time,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SYNTAX-ABSOLUTE-TIME-YMD,TIME,32,Syntax,lrm_suite_time,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SYNTAX-RELATIVE-TIME-DAYS,TIME,32-33,Syntax,lrm_suite_time,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SYNTAX-RELATIVE-TIME-SECONDS,TIME,32,Syntax,lrm_suite_time,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SYNTAX-TIME-OUTPUT-DAY,TIME,35,Syntax,lrm_suite_time,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SYNTAX-TIME-OUTPUT-HOUR,TIME,35,Syntax,lrm_suite_time,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SYNTAX-TIME-OUTPUT-MINUTE,TIME,35,Syntax,lrm_suite_time,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SYNTAX-TIME-OUTPUT-MONTH-ABBREVIATED,TIME,35,Syntax,lrm_suite_time,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SYNTAX-TIME-OUTPUT-MONTH-NUMERIC,TIME,35,Syntax,lrm_suite_time,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SYNTAX-TIME-OUTPUT-SECOND,TIME,35,Syntax,lrm_suite_time,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-SYNTAX-TIME-OUTPUT-YEAR,TIME,35,Syntax,lrm_suite_time,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-TYPE-TIME,TIME,32-35,Type,lrm_utc lrm_formats lrm_delta lrm_rollover lrm_suite_time,Four dimensions exercised,Stale or incomplete
+CMP-LRM244-CONSTANT-ITEM-STATUS-ITEM-FAILED,UI,68,Constant,,Open,Stale or incomplete
+CMP-LRM244-CONSTANT-ITEM-STATUS-ITEM-PROGRESS,UI,68,Constant,,Open,Stale or incomplete
+CMP-LRM244-CONSTANT-ITEM-STATUS-ITEM-SUCCESS,UI,68,Constant,,Open,Stale or incomplete
+CMP-LRM244-CONSTANT-PROMPT-TYPE-ALPHA,UI,"70-71, 112",Constant,lrm_prompt_text,Probed,Stale or incomplete
+CMP-LRM244-CONSTANT-PROMPT-TYPE-CANCEL,UI,"28-30, 41-43, 55, 70, 111-112, 114, 116-117",Constant,,Open,Stale or incomplete
+CMP-LRM244-CONSTANT-PROMPT-TYPE-DATE,UI,"70, 84",Constant,lrm_prompt_date,Probed,Stale or incomplete
+CMP-LRM244-CONSTANT-PROMPT-TYPE-LIST,UI,"70-72, 112",Constant,lrm_list,Probed,Stale or incomplete
+CMP-LRM244-CONSTANT-PROMPT-TYPE-NO,UI,"28-30, 33, 35, 38, 41-42, 45, 49-50, 62, 70, 111-112, 114, 116-117",Constant,,Open,Stale or incomplete
+CMP-LRM244-CONSTANT-PROMPT-TYPE-NUM,UI,"70-71, 109-110, 112",Constant,lrm_prompt_number,Probed,Stale or incomplete
+CMP-LRM244-CONSTANT-PROMPT-TYPE-OK,UI,"38, 70, 112, 114",Constant,,Open,Stale or incomplete
+CMP-LRM244-CONSTANT-PROMPT-TYPE-OK-CANCEL,UI,"70, 112",Constant,,Open,Stale or incomplete
+CMP-LRM244-CONSTANT-PROMPT-TYPE-YES,UI,"33, 70, 112",Constant,,Open,Stale or incomplete
+CMP-LRM244-CONSTANT-PROMPT-TYPE-YES-NO,UI,"70, 112",Constant,lrm_confirm lrm_decline,Probed,Stale or incomplete
+CMP-LRM244-CONSTANT-RANGING-STATE-ERROR,UI,"68-69, 88, 95, 111",Constant,,Open,Stale or incomplete
+CMP-LRM244-CONSTANT-SEVERITY-ERROR,UI,"68-69, 88, 95, 111",Constant,,Open,Stale or incomplete
+CMP-LRM244-CONSTANT-SEVERITY-INFORMATION,UI,"68, 111, 114",Constant,,Open,Stale or incomplete
+CMP-LRM244-CONSTANT-SEVERITY-WARNING,UI,"68-69, 77, 111",Constant,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-108,UI,68,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-109,UI,68,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-110,UI,69,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-114,UI,70,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-115,UI,71,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-116,UI,71,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-117,UI,71,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-118,UI,72,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-119,UI,72,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-120,UI,73,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-121,UI,73,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-122,UI,73,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-123,UI,73,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-124,UI,74,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-125,UI,74,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-126,UI,74,Example,,Open,Stale or incomplete
+CMP-LRM244-EXAMPLE-127,UI,74,Example,,Open,Stale or incomplete
+CMP-LRM244-FUNCTION-CLOSEDISPLAY,UI,"74, 104",Function,lrm_displays,Probed,Stale or incomplete
+CMP-LRM244-FUNCTION-CLOSEWORKSPACE,UI,"74, 104",Function,lrm_displays,Probed,Stale or incomplete
+CMP-LRM244-FUNCTION-DISPLAY,UI,"33, 41, 68, 72-74, 76, 78, 81, 104",Function,lrm_display,Probed,Stale or incomplete
+CMP-LRM244-FUNCTION-EVENT,UI,"68-69, 105",Function,lrm_event,Probed,Stale or incomplete
+CMP-LRM244-FUNCTION-NOTIFY,UI,"31, 68, 105",Function,lrm_event,Probed,Stale or incomplete
+CMP-LRM244-FUNCTION-OPENDISPLAY,UI,"72-74, 106",Function,lrm_displays,Probed,Stale or incomplete
+CMP-LRM244-FUNCTION-OPENWORKSPACE,UI,"72-73, 106",Function,lrm_displays,Probed,Stale or incomplete
+CMP-LRM244-FUNCTION-PRINTDISPLAY,UI,"74, 106",Function,lrm_displays,Probed,Stale or incomplete
+CMP-LRM244-FUNCTION-PROMPT,UI,"28-30, 42, 55, 70-72, 106",Function,lrm_list lrm_index lrm_value lrm_confirm lrm_decline lrm_prompt_text lrm_prompt_number lrm_prompt_date,Probed,Stale or incomplete
+CMP-LRM244-MODIFIER-HOST,UI,"73-74, 109",Modifier,,Open,Stale or incomplete
+CMP-LRM244-MODIFIER-MONITOR,UI,"73, 110",Modifier,,Open,Stale or incomplete
+CMP-LRM244-MODIFIER-PRINTER,UI,"74, 111",Modifier,,Open,Stale or incomplete
+CMP-LRM244-MODIFIER-REUSE,UI,73,Modifier,,Open,Stale or incomplete
+CMP-LRM244-MODIFIER-SEVERITY,UI,"68-69, 77, 111, 114",Modifier,,Open,Stale or incomplete
+CMP-LRM244-OUTCOME-PROMPT-TIMEOUT,UI,71-72,Outcome,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-10-083,UI,68,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-11-084,UI,69,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-12-085,UI,70,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-13-086,UI,72,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-13-1-087,UI,72,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-13-2-088,UI,74,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-13-3-089,UI,74,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SECTION-4-9-082,UI,68,SourceSection,,Open,Stale or incomplete
+CMP-LRM244-SYNTAX-PROMPT-LIST-ALPHA,UI,"70, 112",Syntax,lrm_value,Probed,Stale or incomplete
+CMP-LRM244-SYNTAX-PROMPT-LIST-NUM,UI,"70, 112",Syntax,lrm_index,Probed,Stale or incomplete
+CMP-LRM244-TYPE-PROMPTRESULT,UI,70-72,Type,,Open,Stale or incomplete

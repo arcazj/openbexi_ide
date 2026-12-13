@@ -1,0 +1,12 @@
+{
+  "channel": "msedge",
+  "version": "159.0.4402.55",
+  "execution": "3cb6edcc-1495-4665-8270-a957c6eeff0c",
+  "state": "FINISHED",
+  "actions": [
+    "interrupt",
+    "skip_wait",
+    "run"
+  ],
+  "errors": []
+}

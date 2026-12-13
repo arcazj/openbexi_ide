@@ -1,0 +1,12 @@
+{
+  "channel": "chrome",
+  "version": "158.0.8127.108",
+  "execution": "32d26fce-0a03-46e5-b18c-15bedaf54032",
+  "state": "FINISHED",
+  "actions": [
+    "interrupt",
+    "skip_wait",
+    "run"
+  ],
+  "errors": []
+}

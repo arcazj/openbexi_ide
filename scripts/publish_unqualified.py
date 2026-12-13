@@ -83,7 +83,8 @@ def publish():
     manifest = {'repository':REPO,'tag':TAG,'commit':sha,'tree':run('git','rev-parse','HEAD^{tree}'),'python':sys.version,'qualification':'UNQUALIFIED','full_qualification_passed':False,'focused_test_exit_code':test.returncode,'wheel_install_and_cli_help':'passed','native_images_built':False,'offline_desktop_bundles_built':False,'scope':'Source archives and Python wheels only; no native/full desktop joint acceptance.'}
     (OUT/'release-manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
     (OUT/'UNQUALIFIED_RELEASE.md').write_text((ROOT/'docs/UNQUALIFIED_RELEASE.md').read_text())
-    (OUT/'prompt4v0.8-qualification.md').write_text((ROOT/'prompt4v0.8-qualification.md').read_text())
+    prompt = (ROOT if SPELL else ROOT / 'prompts') / 'prompt4v0.8-qualification.md'
+    (OUT / prompt.name).write_bytes(prompt.read_bytes())
     files = sorted(p for p in OUT.iterdir() if p.is_file())
     sums = OUT/'SHA256SUMS.txt'
     sums.write_text(''.join(digest(p)+'  '+p.name+'\n' for p in files))

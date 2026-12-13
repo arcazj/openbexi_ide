@@ -1,0 +1,81 @@
+{
+  "schema": "openbexi.v08.publication-preflight/1",
+  "version": "0.8.0",
+  "candidate_commit": "6bb3edb39a56d74976642bce3ea131b18f7212d7",
+  "ide_commit": "8180b2a2cfc294f29b8327950a2e4d68b52356f0",
+  "full_v08_qualified": false,
+  "eligible_for_publication": false,
+  "publication_performed": false,
+  "failures": [
+    "Candidate has tracked or untracked runtime source changes"
+  ],
+  "gates": {
+    "services": {
+      "qualified": false,
+      "errors": [
+        "Two satellite Contexts and admission passed. The full Listener partition, stale registry and concurrent alias/version matrix remains open."
+      ]
+    },
+    "native_family": {
+      "qualified": false,
+      "errors": [
+        "The original native acceptance prerequisites failed on the candidate. Both original one-hour scenarios require passing five-minute runs with complete process and resource evidence."
+      ]
+    },
+    "compatibility": {
+      "qualified": false,
+      "errors": [
+        "All four preserved negative adapter cases failed again with the delivered worker and client. Complete all four original dimensions for every one of the 763 requirements."
+      ]
+    },
+    "driver_faults": {
+      "qualified": false,
+      "errors": [
+        "The two-second command bursts failed again. Verify the original deadlines, on-time acknowledgments and uncertain-effect recovery on the delivered driver under the required concurrent load."
+      ]
+    },
+    "ide_browser": {
+      "qualified": false,
+      "errors": [
+        "The browser simulator workflow passed. Project-level IntelliJ IDEA and PyCharm Run/Debug, and the remaining desktop developer acceptance on the delivery pair, have no current receipts."
+      ]
+    },
+    "compose": {
+      "qualified": false,
+      "errors": [
+        "The live Compose operator and capacity profiles passed. Complete the deployment-wide Listener/worker loss and egress-denial matrix, durable storage restore and native TC-effect settlement."
+      ]
+    },
+    "kubernetes": {
+      "qualified": false,
+      "errors": [
+        "The available KinD nodes share one Docker host. A representative enforced-NetworkPolicy cluster, multi-host faults, admission, drain and upgrade evidence are outstanding."
+      ]
+    },
+    "recovery": {
+      "qualified": false,
+      "errors": [
+        "Scheduler restart, controller fencing and public DSS outage passed locally. Verify independent multi-host state restoration, authority fencing and native effect settlement."
+      ]
+    },
+    "security": {
+      "qualified": false,
+      "errors": [
+        "Independent implemented-system review and release-owner disposition of outstanding advisories are pending for these images."
+      ]
+    },
+    "ci": {
+      "qualified": false,
+      "errors": [
+        "The full Linux regression exceeded the original 600-second budget and returned failures. Hosted mandatory jobs on the local candidate pair remain outstanding."
+      ]
+    },
+    "packaging": {
+      "qualified": false,
+      "errors": [
+        "Installed wheel hashes and offline assets passed locally. Fresh stable distribution and release publication require every mandatory gate and the independent review."
+      ]
+    }
+  },
+  "qualification_checkout_commit": "6bb3edb39a56d74976642bce3ea131b18f7212d7"
+}

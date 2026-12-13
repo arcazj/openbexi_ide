@@ -1,0 +1,2184 @@
+{
+  "schema": "spell-portal.local-compliance/1",
+  "generated_utc": "2026-12-13T13:15:04.800343+00:00",
+  "scope": "Local simulation, multiple working tree revisions, no publication",
+  "receipt_root": ".qualification/compliance-20261213",
+  "cases": [
+    {
+      "id": "RUN-01",
+      "status": "PASS",
+      "observation": "All 18 timing, mode and observer combinations dispatched once. Each browser repeated all 18, including closure before dispatch.",
+      "attempts": [
+        {
+          "file": "service/results.json",
+          "setup": "spell-redesign-check-compliance",
+          "seed": "00f1b2",
+          "started": "2026-12-13T11:49:23.720602+00:00",
+          "finished": "2026-12-13T11:50:48.684591+00:00",
+          "status": "FAIL"
+        },
+        {
+          "file": "service2/results.json",
+          "setup": "spell-redesign-check-compliance-b",
+          "seed": "40e3dc",
+          "started": "2026-12-13T12:17:45.484970+00:00",
+          "finished": "2026-12-13T12:18:53.067229+00:00",
+          "status": "PASS"
+        }
+      ],
+      "browsers": {
+        "msedge": {
+          "version": "159.0.4402.55",
+          "at": "2026-12-13T12:29:51.794Z",
+          "result": "PASS"
+        },
+        "chrome": {
+          "version": "158.0.8127.108",
+          "at": "2026-12-13T12:31:13.988Z",
+          "result": "PASS"
+        }
+      }
+    },
+    {
+      "id": "RUN-02",
+      "status": "PASS",
+      "observation": "No effect before resume. One accepted resume, one DSS receipt and one ASRUN.",
+      "attempts": [
+        {
+          "file": "service/results.json",
+          "setup": "spell-redesign-check-compliance",
+          "seed": "00f1b2",
+          "started": "2026-12-13T11:50:48.685341+00:00",
+          "finished": "2026-12-13T11:50:48.759736+00:00",
+          "status": "FAIL"
+        },
+        {
+          "file": "service2/results.json",
+          "setup": "spell-redesign-check-compliance-b",
+          "seed": "40e3dc",
+          "started": "2026-12-13T12:18:53.067955+00:00",
+          "finished": "2026-12-13T12:19:00.185434+00:00",
+          "status": "PASS"
+        }
+      ],
+      "browsers": {}
+    },
+    {
+      "id": "RUN-03",
+      "status": "PASS",
+      "observation": "Unattended, automatic disconnect and resumed manual disconnect completed.",
+      "attempts": [
+        {
+          "file": "service/results.json",
+          "setup": "spell-redesign-check-compliance",
+          "seed": "00f1b2",
+          "started": "2026-12-13T11:50:48.760303+00:00",
+          "finished": "2026-12-13T11:51:21.893192+00:00",
+          "status": "PASS"
+        },
+        {
+          "file": "service2/results.json",
+          "setup": "spell-redesign-check-compliance-b",
+          "seed": "40e3dc",
+          "started": "2026-12-13T12:19:00.186097+00:00",
+          "finished": "2026-12-13T12:19:32.763695+00:00",
+          "status": "PASS"
+        }
+      ],
+      "browsers": {}
+    },
+    {
+      "id": "RUN-04",
+      "status": "PASS",
+      "observation": "Prompt preserved through reconnect, invalid and duplicate answers refused.",
+      "attempts": [
+        {
+          "file": "service/results.json",
+          "setup": "spell-redesign-check-compliance",
+          "seed": "00f1b2",
+          "started": "2026-12-13T11:51:21.893775+00:00",
+          "finished": "2026-12-13T11:51:28.069273+00:00",
+          "status": "PASS"
+        },
+        {
+          "file": "service2/results.json",
+          "setup": "spell-redesign-check-compliance-b",
+          "seed": "40e3dc",
+          "started": "2026-12-13T12:19:32.764258+00:00",
+          "finished": "2026-12-13T12:19:38.623615+00:00",
+          "status": "PASS"
+        }
+      ],
+      "browsers": {}
+    },
+    {
+      "id": "RUN-05",
+      "status": "PASS",
+      "observation": "Rejected command blocked progress. A lost HTTP reply after one DSS effect reconciled with five receipts. The fault survived restart. Stale and early actions were refused. Only separate acknowledgment and resume reached the next prompt.",
+      "attempts": [
+        {
+          "file": "ack/results.json",
+          "setup": "spell-redesign-check-ack-compliance",
+          "seed": "f08a00",
+          "started": "2026-12-13T12:36:13.699852+00:00",
+          "finished": "2026-12-13T12:36:27.168738+00:00",
+          "status": "PASS"
+        }
+      ],
+      "browsers": {}
+    },
+    {
+      "id": "RUN-06",
+      "status": "PASS",
+      "observation": "The timeline showed alerts for approaching starts, pauses, handoffs, conflicts, missed starts, prompts and failures. Read status synchronized across tabs.",
+      "attempts": [
+        {
+          "file": "service/results.json",
+          "setup": "spell-redesign-check-compliance",
+          "seed": "00f1b2",
+          "started": "2026-12-13T11:51:28.069869+00:00",
+          "finished": "2026-12-13T11:51:58.611049+00:00",
+          "status": "PASS"
+        },
+        {
+          "file": "service2/results.json",
+          "setup": "spell-redesign-check-compliance-b",
+          "seed": "40e3dc",
+          "started": "2026-12-13T12:19:38.624212+00:00",
+          "finished": "2026-12-13T12:20:08.817326+00:00",
+          "status": "PASS"
+        }
+      ],
+      "browsers": {
+        "msedge": {
+          "version": "159.0.4402.55",
+          "at": "2026-12-13T12:28:00.517Z",
+          "result": "PASS"
+        },
+        "chrome": {
+          "version": "158.0.8127.108",
+          "at": "2026-12-13T12:29:07.772Z",
+          "result": "PASS"
+        }
+      }
+    },
+    {
+      "id": "RUN-07",
+      "status": "PASS",
+      "observation": "Same native job after three Listener/Context restarts before due, at preparing and paused.",
+      "attempts": [
+        {
+          "file": "service/results.json",
+          "setup": "spell-redesign-check-compliance",
+          "seed": "00f1b2",
+          "started": "2026-12-13T11:51:58.611631+00:00",
+          "finished": "2026-12-13T11:52:20.799570+00:00",
+          "status": "PASS"
+        },
+        {
+          "file": "service2/results.json",
+          "setup": "spell-redesign-check-compliance-b",
+          "seed": "40e3dc",
+          "started": "2026-12-13T12:20:08.818309+00:00",
+          "finished": "2026-12-13T12:20:30.476836+00:00",
+          "status": "PASS"
+        }
+      ],
+      "browsers": {}
+    },
+    {
+      "id": "RUN-08",
+      "status": "PASS",
+      "observation": "Before, simultaneous and after-due trials raced cancellation, revocation, stale drag, new source and immediate admission. The committed revision ran once. A separate overrun held its resource through the competing window.",
+      "attempts": [
+        {
+          "file": "service/results.json",
+          "setup": "spell-redesign-check-compliance",
+          "seed": "00f1b2",
+          "started": "2026-12-13T11:52:20.800331+00:00",
+          "finished": "2026-12-13T11:52:26.395149+00:00",
+          "status": "FAIL"
+        },
+        {
+          "file": "service2/results.json",
+          "setup": "spell-redesign-check-compliance-b",
+          "seed": "40e3dc",
+          "started": "2026-12-13T12:20:30.477388+00:00",
+          "finished": "2026-12-13T12:21:34.672272+00:00",
+          "status": "PASS"
+        }
+      ],
+      "browsers": {}
+    },
+    {
+      "id": "RUN-09",
+      "status": "PASS",
+      "observation": "22 scenarios, 107 records and the 10-minute Antenna-1 shift.",
+      "attempts": [
+        {
+          "file": "service/results.json",
+          "setup": "spell-redesign-check-compliance",
+          "seed": "00f1b2",
+          "started": "2026-12-13T11:52:26.396140+00:00",
+          "finished": "2026-12-13T11:52:26.795297+00:00",
+          "status": "PASS"
+        },
+        {
+          "file": "service2/results.json",
+          "setup": "spell-redesign-check-compliance-b",
+          "seed": "40e3dc",
+          "started": "2026-12-13T12:21:34.672896+00:00",
+          "finished": "2026-12-13T12:21:35.212218+00:00",
+          "status": "PASS"
+        }
+      ],
+      "browsers": {}
+    },
+    {
+      "id": "RUN-10",
+      "status": "PASS",
+      "observation": "Overrun retained the reservation. Independent work and later conflicting work completed.",
+      "attempts": [
+        {
+          "file": "service/results.json",
+          "setup": "spell-redesign-check-compliance",
+          "seed": "00f1b2",
+          "started": "2026-12-13T11:52:26.795910+00:00",
+          "finished": "2026-12-13T11:52:44.610679+00:00",
+          "status": "FAIL"
+        },
+        {
+          "file": "service2/results.json",
+          "setup": "spell-redesign-check-compliance-b",
+          "seed": "40e3dc",
+          "started": "2026-12-13T12:21:35.212889+00:00",
+          "finished": "2026-12-13T12:22:04.725876+00:00",
+          "status": "PASS"
+        }
+      ],
+      "browsers": {}
+    },
+    {
+      "id": "CTRL-01",
+      "status": "PASS",
+      "observation": "Two prompts across two satellite contexts, independently answered.",
+      "attempts": [
+        {
+          "file": "service/results.json",
+          "setup": "spell-redesign-check-compliance",
+          "seed": "00f1b2",
+          "started": "2026-12-13T11:52:44.611255+00:00",
+          "finished": "2026-12-13T11:52:53.413585+00:00",
+          "status": "PASS"
+        },
+        {
+          "file": "service2/results.json",
+          "setup": "spell-redesign-check-compliance-b",
+          "seed": "40e3dc",
+          "started": "2026-12-13T12:22:04.726531+00:00",
+          "finished": "2026-12-13T12:22:12.701034+00:00",
+          "status": "PASS"
+        }
+      ],
+      "browsers": {}
+    },
+    {
+      "id": "CTRL-02",
+      "status": "PASS",
+      "observation": "Atomic bind, occupied claim, rejection, disconnect, expiry and accepted paused handoff.",
+      "attempts": [
+        {
+          "file": "service/results.json",
+          "setup": "spell-redesign-check-compliance",
+          "seed": "00f1b2",
+          "started": "2026-12-13T11:52:53.414159+00:00",
+          "finished": "2026-12-13T11:54:04.043730+00:00",
+          "status": "PASS"
+        },
+        {
+          "file": "service2/results.json",
+          "setup": "spell-redesign-check-compliance-b",
+          "seed": "40e3dc",
+          "started": "2026-12-13T12:22:12.701587+00:00",
+          "finished": "2026-12-13T12:23:23.120223+00:00",
+          "status": "PASS"
+        }
+      ],
+      "browsers": {}
+    },
+    {
+      "id": "CTRL-03",
+      "status": "PASS",
+      "observation": "Two monitor seats were enforced through races, reuse and expiry. Checked in both browsers.",
+      "attempts": [
+        {
+          "file": "service/results.json",
+          "setup": "spell-redesign-check-compliance",
+          "seed": "00f1b2",
+          "started": "2026-12-13T11:54:04.044273+00:00",
+          "finished": "2026-12-13T11:54:10.959876+00:00",
+          "status": "FAIL"
+        },
+        {
+          "file": "service2/results.json",
+          "setup": "spell-redesign-check-compliance-b",
+          "seed": "40e3dc",
+          "started": "2026-12-13T12:23:23.120844+00:00",
+          "finished": "2026-12-13T12:24:04.216185+00:00",
+          "status": "PASS"
+        }
+      ],
+      "browsers": {
+        "msedge": {
+          "version": "159.0.4402.55",
+          "at": "2026-12-13T12:28:14.926Z",
+          "result": "PASS"
+        },
+        "chrome": {
+          "version": "158.0.8127.108",
+          "at": "2026-12-13T12:29:22.247Z",
+          "result": "PASS"
+        }
+      }
+    },
+    {
+      "id": "CTRL-04",
+      "status": "PASS",
+      "observation": "Limit 1 → 4 → 1 persisted. Four seats grandfathered. Concurrent join denied during transfer.",
+      "attempts": [
+        {
+          "file": "service/results.json",
+          "setup": "spell-redesign-check-compliance",
+          "seed": "00f1b2",
+          "started": "2026-12-13T11:54:10.960561+00:00",
+          "finished": "2026-12-13T11:54:23.192117+00:00",
+          "status": "PASS"
+        },
+        {
+          "file": "service2/results.json",
+          "setup": "spell-redesign-check-compliance-b",
+          "seed": "40e3dc",
+          "started": "2026-12-13T12:24:04.216888+00:00",
+          "finished": "2026-12-13T12:24:13.042624+00:00",
+          "status": "PASS"
+        }
+      ],
+      "browsers": {}
+    },
+    {
+      "id": "CTRL-05",
+      "status": "PASS",
+      "observation": "Expired binding and monitor answer refused. Reauthenticated owner answered. Separate audited disabled-owner recovery kept the native prompt.",
+      "attempts": [
+        {
+          "file": "service/results.json",
+          "setup": "spell-redesign-check-compliance",
+          "seed": "00f1b2",
+          "started": "2026-12-13T11:54:23.192937+00:00",
+          "finished": "2026-12-13T11:55:07.890215+00:00",
+          "status": "PASS"
+        },
+        {
+          "file": "service2/results.json",
+          "setup": "spell-redesign-check-compliance-b",
+          "seed": "40e3dc",
+          "started": "2026-12-13T12:24:13.043424+00:00",
+          "finished": "2026-12-13T12:24:58.056199+00:00",
+          "status": "PASS"
+        }
+      ],
+      "browsers": {}
+    },
+    {
+      "id": "CTRL-06",
+      "status": "PASS",
+      "observation": "Two waves of 10 concurrent native procedures. One native launch from 100 competing immediate requests.",
+      "attempts": [
+        {
+          "file": "service/results.json",
+          "setup": "spell-redesign-check-compliance",
+          "seed": "00f1b2",
+          "started": "2026-12-13T11:55:07.891020+00:00",
+          "finished": "2026-12-13T11:56:08.319814+00:00",
+          "status": "FAIL"
+        },
+        {
+          "file": "service2/results.json",
+          "setup": "spell-redesign-check-compliance-b",
+          "seed": "40e3dc",
+          "started": "2026-12-13T12:24:58.056841+00:00",
+          "finished": "2026-12-13T12:26:04.658050+00:00",
+          "status": "FAIL"
+        },
+        {
+          "file": "wave/results.json",
+          "setup": "spell-redesign-check-compliance-wave",
+          "seed": "58e562",
+          "started": "2026-12-13T12:33:05.692495+00:00",
+          "finished": "2026-12-13T12:33:53.462052+00:00",
+          "status": "PASS"
+        }
+      ],
+      "browsers": {}
+    },
+    {
+      "id": "CTRL-07",
+      "status": "PASS",
+      "observation": "Capacity exhausted and restored. Missing host witness blocked handoff and settlement. Replaced a running worker after one confirmed effect. Audited ERROR, no retry, successful next job.",
+      "attempts": [
+        {
+          "file": "service/results.json",
+          "setup": "spell-redesign-check-compliance",
+          "seed": "00f1b2",
+          "started": "2026-12-13T11:56:08.320539+00:00",
+          "finished": "2026-12-13T11:56:08.355412+00:00",
+          "status": "FAIL"
+        },
+        {
+          "file": "service2/results.json",
+          "setup": "spell-redesign-check-compliance-b",
+          "seed": "40e3dc",
+          "started": "2026-12-13T12:26:04.658768+00:00",
+          "finished": "2026-12-13T12:27:05.179414+00:00",
+          "status": "FAIL"
+        },
+        {
+          "file": "service4/results.json",
+          "setup": "spell-redesign-check-compliance-tail",
+          "seed": "fddd5a",
+          "started": "2026-12-13T12:34:57.232325+00:00",
+          "finished": "2026-12-13T12:35:32.146865+00:00",
+          "status": "PASS"
+        }
+      ],
+      "browsers": {}
+    },
+    {
+      "id": "CTRL-08",
+      "status": "PASS",
+      "observation": "Replayed a cancellation, completed runs and a handoff. An injected gap was reported. No command or execution was added by replay.",
+      "attempts": [],
+      "browsers": {
+        "msedge": {
+          "version": "159.0.4402.55",
+          "at": "2026-12-13T12:28:30.198Z",
+          "result": "PASS"
+        },
+        "chrome": {
+          "version": "158.0.8127.108",
+          "at": "2026-12-13T12:29:37.910Z",
+          "result": "PASS"
+        }
+      }
+    },
+    {
+      "id": "CTRL-09",
+      "status": "PASS",
+      "observation": "Full monitor capacity, A → B → A, then transfer raced against outgoing answer. One response recorded.",
+      "attempts": [
+        {
+          "file": "service/results.json",
+          "setup": "spell-redesign-check-compliance",
+          "seed": "00f1b2",
+          "started": "2026-12-13T11:56:08.356169+00:00",
+          "finished": "2026-12-13T11:56:14.699742+00:00",
+          "status": "PASS"
+        },
+        {
+          "file": "service4/results.json",
+          "setup": "spell-redesign-check-compliance-tail",
+          "seed": "fddd5a",
+          "started": "2026-12-13T12:35:32.147590+00:00",
+          "finished": "2026-12-13T12:35:37.939884+00:00",
+          "status": "PASS"
+        }
+      ],
+      "browsers": {}
+    },
+    {
+      "id": "DEV-01",
+      "status": "PASS",
+      "observation": "Self-approval refused for engineer and administrator. Independent rejection then approval linked to a passing test.",
+      "attempts": [
+        {
+          "file": "service/results.json",
+          "setup": "spell-redesign-check-compliance",
+          "seed": "00f1b2",
+          "started": "2026-12-13T11:56:14.700419+00:00",
+          "finished": "2026-12-13T11:56:14.869821+00:00",
+          "status": "FAIL"
+        },
+        {
+          "file": "service4/results.json",
+          "setup": "spell-redesign-check-compliance-tail",
+          "seed": "fddd5a",
+          "started": "2026-12-13T12:35:37.940592+00:00",
+          "finished": "2026-12-13T12:35:53.773302+00:00",
+          "status": "PASS"
+        }
+      ],
+      "browsers": {}
+    },
+    {
+      "id": "DEV-02",
+      "status": "PASS",
+      "observation": "Independent rollback created a new Git revision while the active and future bookings retained their pinned SHA.",
+      "attempts": [
+        {
+          "file": "service/results.json",
+          "setup": "spell-redesign-check-compliance",
+          "seed": "00f1b2",
+          "started": "2026-12-13T11:56:14.870595+00:00",
+          "finished": "2026-12-13T11:56:14.908918+00:00",
+          "status": "FAIL"
+        },
+        {
+          "file": "service4/results.json",
+          "setup": "spell-redesign-check-compliance-tail",
+          "seed": "fddd5a",
+          "started": "2026-12-13T12:35:53.773756+00:00",
+          "finished": "2026-12-13T12:36:18.611788+00:00",
+          "status": "PASS"
+        }
+      ],
+      "browsers": {}
+    },
+    {
+      "id": "DEV-03",
+      "status": "PASS",
+      "observation": "Test receipt confined to test-dss-a. Outage reported unavailable, operational log unchanged.",
+      "attempts": [
+        {
+          "file": "service/results.json",
+          "setup": "spell-redesign-check-compliance",
+          "seed": "00f1b2",
+          "started": "2026-12-13T11:56:14.909656+00:00",
+          "finished": "2026-12-13T11:56:15.040798+00:00",
+          "status": "FAIL"
+        },
+        {
+          "file": "service4/results.json",
+          "setup": "spell-redesign-check-compliance-tail",
+          "seed": "fddd5a",
+          "started": "2026-12-13T12:36:18.612391+00:00",
+          "finished": "2026-12-13T12:36:39.771115+00:00",
+          "status": "PASS"
+        }
+      ],
+      "browsers": {}
+    },
+    {
+      "id": "DEV-04",
+      "status": "PASS",
+      "observation": "Named exception required, both simulators used the approved destination, revocation persisted.",
+      "attempts": [
+        {
+          "file": "service/results.json",
+          "setup": "spell-redesign-check-compliance",
+          "seed": "00f1b2",
+          "started": "2026-12-13T11:56:15.041524+00:00",
+          "finished": "2026-12-13T11:56:15.121020+00:00",
+          "status": "FAIL"
+        },
+        {
+          "file": "service4/results.json",
+          "setup": "spell-redesign-check-compliance-tail",
+          "seed": "fddd5a",
+          "started": "2026-12-13T12:36:39.771712+00:00",
+          "finished": "2026-12-13T12:36:55.975780+00:00",
+          "status": "PASS"
+        }
+      ],
+      "browsers": {}
+    },
+    {
+      "id": "DSS-01",
+      "status": "PASS",
+      "observation": "Five ordered native driver receipts, exactly one command-count increment and none on SAT-B.",
+      "attempts": [
+        {
+          "file": "service/results.json",
+          "setup": "spell-redesign-check-compliance",
+          "seed": "00f1b2",
+          "started": "2026-12-13T11:56:15.121743+00:00",
+          "finished": "2026-12-13T11:56:20.089609+00:00",
+          "status": "PASS"
+        },
+        {
+          "file": "service4/results.json",
+          "setup": "spell-redesign-check-compliance-tail",
+          "seed": "fddd5a",
+          "started": "2026-12-13T12:36:55.976389+00:00",
+          "finished": "2026-12-13T12:37:02.496900+00:00",
+          "status": "PASS"
+        }
+      ],
+      "browsers": {}
+    },
+    {
+      "id": "DSS-02",
+      "status": "PASS",
+      "observation": "Manual step and automatic pause and resume worked. The tick survived restart. Both browsers received live updates.",
+      "attempts": [
+        {
+          "file": "service/results.json",
+          "setup": "spell-redesign-check-compliance",
+          "seed": "00f1b2",
+          "started": "2026-12-13T11:56:20.090347+00:00",
+          "finished": "2026-12-13T11:56:21.383946+00:00",
+          "status": "PASS"
+        },
+        {
+          "file": "service4/results.json",
+          "setup": "spell-redesign-check-compliance-tail",
+          "seed": "fddd5a",
+          "started": "2026-12-13T12:37:02.497706+00:00",
+          "finished": "2026-12-13T12:37:03.888866+00:00",
+          "status": "PASS"
+        }
+      ],
+      "browsers": {
+        "msedge": {
+          "version": "159.0.4402.55",
+          "at": "2026-12-13T12:28:20.638Z",
+          "result": "PASS"
+        },
+        "chrome": {
+          "version": "158.0.8127.108",
+          "at": "2026-12-13T12:29:28.180Z",
+          "result": "PASS"
+        }
+      }
+    },
+    {
+      "id": "DSS-03",
+      "status": "PASS",
+      "observation": "Loopback-only simulator profile. Connection loss, timeout, rejection, lost reply after effect and successful reconnect. No duplicate sends. Real vendor protocol deferred to v1.0.",
+      "attempts": [
+        {
+          "file": "service/results.json",
+          "setup": "spell-redesign-check-compliance",
+          "seed": "00f1b2",
+          "started": "2026-12-13T11:57:20.144629+00:00",
+          "finished": "2026-12-13T11:57:23.361462+00:00",
+          "status": "FAIL"
+        },
+        {
+          "file": "service4/results.json",
+          "setup": "spell-redesign-check-compliance-tail",
+          "seed": "fddd5a",
+          "started": "2026-12-13T12:37:54.130891+00:00",
+          "finished": "2026-12-13T12:37:55.796304+00:00",
+          "status": "PASS"
+        }
+      ],
+      "browsers": {}
+    },
+    {
+      "id": "DSS-04",
+      "status": "PASS",
+      "observation": "One of two same-revision clock writes succeeded. Monitor and manual-clock Resume denied.",
+      "attempts": [
+        {
+          "file": "service/results.json",
+          "setup": "spell-redesign-check-compliance",
+          "seed": "00f1b2",
+          "started": "2026-12-13T11:56:21.384792+00:00",
+          "finished": "2026-12-13T11:56:21.896224+00:00",
+          "status": "PASS"
+        },
+        {
+          "file": "service4/results.json",
+          "setup": "spell-redesign-check-compliance-tail",
+          "seed": "fddd5a",
+          "started": "2026-12-13T12:37:03.889406+00:00",
+          "finished": "2026-12-13T12:37:03.964587+00:00",
+          "status": "PASS"
+        }
+      ],
+      "browsers": {}
+    },
+    {
+      "id": "ADM-01",
+      "status": "PASS",
+      "observation": "User, simulator and satellite CRUD and stale, unauthorized, assigned and built-in administrator guards.",
+      "attempts": [
+        {
+          "file": "service/results.json",
+          "setup": "spell-redesign-check-compliance",
+          "seed": "00f1b2",
+          "started": "2026-12-13T11:56:21.897072+00:00",
+          "finished": "2026-12-13T11:56:22.327024+00:00",
+          "status": "PASS"
+        },
+        {
+          "file": "service4/results.json",
+          "setup": "spell-redesign-check-compliance-tail",
+          "seed": "fddd5a",
+          "started": "2026-12-13T12:37:03.965275+00:00",
+          "finished": "2026-12-13T12:37:04.310698+00:00",
+          "status": "PASS"
+        }
+      ],
+      "browsers": {}
+    },
+    {
+      "id": "ADM-02",
+      "status": "PASS",
+      "observation": "Failed provision left no record. SAT-C registered live, drained during a booking and preserved its ASRUN. SAT-A identity unchanged.",
+      "attempts": [
+        {
+          "file": "service/results.json",
+          "setup": "spell-redesign-check-compliance",
+          "seed": "00f1b2",
+          "started": "2026-12-13T11:56:22.327935+00:00",
+          "finished": "2026-12-13T11:56:54.824499+00:00",
+          "status": "PASS"
+        },
+        {
+          "file": "service4/results.json",
+          "setup": "spell-redesign-check-compliance-tail",
+          "seed": "fddd5a",
+          "started": "2026-12-13T12:37:04.311359+00:00",
+          "finished": "2026-12-13T12:37:20.481480+00:00",
+          "status": "PASS"
+        }
+      ],
+      "browsers": {}
+    },
+    {
+      "id": "UI-01",
+      "status": "PASS",
+      "observation": "Eight offline pages loaded and reloaded in each browser. Live operations stayed disabled.",
+      "attempts": [],
+      "browsers": {
+        "msedge": {
+          "version": "159.0.4402.55",
+          "at": "2026-12-13T12:27:30.547Z",
+          "result": "PASS"
+        },
+        "chrome": {
+          "version": "158.0.8127.108",
+          "at": "2026-12-13T12:28:38.194Z",
+          "result": "PASS"
+        }
+      }
+    },
+    {
+      "id": "UI-02",
+      "status": "PASS",
+      "observation": "Reopened an offline draft under another account and compared the source conflict without uploading it.",
+      "attempts": [],
+      "browsers": {
+        "msedge": {
+          "version": "159.0.4402.55",
+          "at": "2026-12-13T12:27:32.295Z",
+          "result": "PASS"
+        },
+        "chrome": {
+          "version": "158.0.8127.108",
+          "at": "2026-12-13T12:28:39.926Z",
+          "result": "PASS"
+        }
+      }
+    },
+    {
+      "id": "UI-03",
+      "status": "PASS",
+      "observation": "Local credential rotation passed. Separate TLS 1.3 and WebSocket checks confirmed new credentials, default rejection and revocation of the previous session.",
+      "attempts": [
+        {
+          "file": "service/results.json",
+          "setup": "spell-redesign-check-compliance",
+          "seed": "00f1b2",
+          "started": "2026-12-13T11:56:54.825269+00:00",
+          "finished": "2026-12-13T11:56:57.032060+00:00",
+          "status": "BLOCKED"
+        },
+        {
+          "file": "service4/results.json",
+          "setup": "spell-redesign-check-compliance-tail",
+          "seed": "fddd5a",
+          "started": "2026-12-13T12:37:20.482250+00:00",
+          "finished": "2026-12-13T12:37:20.976061+00:00",
+          "status": "BLOCKED"
+        }
+      ],
+      "browsers": {
+        "msedge": {
+          "version": "159.0.4402.55",
+          "at": "2026-12-13T12:27:39.796Z",
+          "result": "BLOCKED"
+        },
+        "chrome": {
+          "version": "158.0.8127.108",
+          "at": "2026-12-13T12:28:47.148Z",
+          "result": "BLOCKED"
+        }
+      }
+    },
+    {
+      "id": "UI-04",
+      "status": "PASS",
+      "observation": "Two independent sessions invalidated on role change. Out-of-scope reads and writes and signed-out requests rejected.",
+      "attempts": [
+        {
+          "file": "service/results.json",
+          "setup": "spell-redesign-check-compliance",
+          "seed": "00f1b2",
+          "started": "2026-12-13T11:56:57.033559+00:00",
+          "finished": "2026-12-13T11:56:58.586897+00:00",
+          "status": "PASS"
+        },
+        {
+          "file": "service4/results.json",
+          "setup": "spell-redesign-check-compliance-tail",
+          "seed": "fddd5a",
+          "started": "2026-12-13T12:37:20.976760+00:00",
+          "finished": "2026-12-13T12:37:21.510945+00:00",
+          "status": "PASS"
+        }
+      ],
+      "browsers": {
+        "msedge": {
+          "version": "159.0.4402.55",
+          "at": "2026-12-13T12:27:39.867Z",
+          "result": "PASS"
+        },
+        "chrome": {
+          "version": "158.0.8127.108",
+          "at": "2026-12-13T12:28:47.208Z",
+          "result": "PASS"
+        }
+      }
+    },
+    {
+      "id": "UI-05",
+      "status": "PASS",
+      "observation": "Both themes and browsers at desktop and narrow widths, 100% and 200% native zoom. All 16 keyboard and accessibility runs passed.",
+      "attempts": [],
+      "browsers": {
+        "msedge": {
+          "version": "159.0.4402.55",
+          "at": "2026-12-13T12:27:36.743Z",
+          "result": "BLOCKED"
+        },
+        "chrome": {
+          "version": "158.0.8127.108",
+          "at": "2026-12-13T12:28:43.849Z",
+          "result": "BLOCKED"
+        }
+      }
+    },
+    {
+      "id": "UI-06",
+      "status": "PASS",
+      "observation": "Saved views followed updated satellite permissions. The timeline used server UTC across browser time zones.",
+      "attempts": [],
+      "browsers": {
+        "msedge": {
+          "version": "159.0.4402.55",
+          "at": "2026-12-13T12:27:51.917Z",
+          "result": "PASS"
+        },
+        "chrome": {
+          "version": "158.0.8127.108",
+          "at": "2026-12-13T12:28:59.009Z",
+          "result": "PASS"
+        }
+      }
+    },
+    {
+      "id": "UI-07",
+      "status": "PASS",
+      "observation": "The four destinations opened in separate tabs. A previewed reservation opened monitor and control views before dispatch and was cancelled without a launch.",
+      "attempts": [],
+      "browsers": {
+        "msedge": {
+          "version": "159.0.4402.55",
+          "at": "2026-12-13T12:27:42.436Z",
+          "result": "PASS"
+        },
+        "chrome": {
+          "version": "158.0.8127.108",
+          "at": "2026-12-13T12:28:49.819Z",
+          "result": "PASS"
+        }
+      }
+    },
+    {
+      "id": "OPS-01",
+      "status": "BLOCKED",
+      "observation": "Both local deployments retained a prompt, command identity and execution across restart. Isolated snapshot rollback passed. Independent hosts, storage loss, drain and rollback remain open.",
+      "attempts": [
+        {
+          "file": "service/results.json",
+          "setup": "spell-redesign-check-compliance",
+          "seed": "00f1b2",
+          "started": "2026-12-13T11:56:58.587799+00:00",
+          "finished": "2026-12-13T11:57:00.338192+00:00",
+          "status": "FAIL"
+        },
+        {
+          "file": "service4/results.json",
+          "setup": "spell-redesign-check-compliance-tail",
+          "seed": "fddd5a",
+          "started": "2026-12-13T12:37:21.511745+00:00",
+          "finished": "2026-12-13T12:37:29.979443+00:00",
+          "status": "BLOCKED"
+        }
+      ],
+      "browsers": {}
+    },
+    {
+      "id": "OPS-02",
+      "status": "BLOCKED",
+      "observation": "Release preflight rejected all eleven groups. All 1,853 Linux tests passed in 888.54 seconds, exceeding the 600-second release limit.",
+      "attempts": [
+        {
+          "file": "service/results.json",
+          "setup": "spell-redesign-check-compliance",
+          "seed": "00f1b2",
+          "started": "2026-12-13T11:57:00.339115+00:00",
+          "finished": "2026-12-13T11:57:02.059117+00:00",
+          "status": "BLOCKED"
+        },
+        {
+          "file": "service4/results.json",
+          "setup": "spell-redesign-check-compliance-tail",
+          "seed": "fddd5a",
+          "started": "2026-12-13T12:37:29.980408+00:00",
+          "finished": "2026-12-13T12:37:30.024301+00:00",
+          "status": "BLOCKED"
+        }
+      ],
+      "browsers": {}
+    },
+    {
+      "id": "OPS-03",
+      "status": "BLOCKED",
+      "observation": "Compose and KinD showed distinct DSS destinations and one native Executor per active worker. Per-Context isolation and the target deployment trace remain open.",
+      "attempts": [
+        {
+          "file": "service/results.json",
+          "setup": "spell-redesign-check-compliance",
+          "seed": "00f1b2",
+          "started": "2026-12-13T11:57:02.059852+00:00",
+          "finished": "2026-12-13T11:57:19.825240+00:00",
+          "status": "BLOCKED"
+        },
+        {
+          "file": "service4/results.json",
+          "setup": "spell-redesign-check-compliance-tail",
+          "seed": "fddd5a",
+          "started": "2026-12-13T12:37:30.025015+00:00",
+          "finished": "2026-12-13T12:37:39.844308+00:00",
+          "status": "BLOCKED"
+        }
+      ],
+      "browsers": {}
+    },
+    {
+      "id": "OPS-04",
+      "status": "PASS",
+      "observation": "Developer, independent reviewer, scheduler, controller and two monitors followed one pinned revision from DSS test to unattended dispatch, warning, answer and identical ASRUNs.",
+      "attempts": [
+        {
+          "file": "service/results.json",
+          "setup": "spell-redesign-check-compliance",
+          "seed": "00f1b2",
+          "started": "2026-12-13T11:57:19.826018+00:00",
+          "finished": "2026-12-13T11:57:20.143781+00:00",
+          "status": "FAIL"
+        },
+        {
+          "file": "service4/results.json",
+          "setup": "spell-redesign-check-compliance-tail",
+          "seed": "fddd5a",
+          "started": "2026-12-13T12:37:39.845053+00:00",
+          "finished": "2026-12-13T12:37:54.130197+00:00",
+          "status": "PASS"
+        }
+      ],
+      "browsers": {}
+    }
+  ],
+  "crash_probes": [
+    {
+      "probe": "live stack",
+      "utc": "2026-12-13T12:38:08.358554+00:00"
+    },
+    {
+      "probe": "combined restart",
+      "utc": "2026-12-13T12:38:34.162193+00:00"
+    },
+    {
+      "probe": "nested restart",
+      "utc": "2026-12-13T12:38:55.856328+00:00"
+    },
+    {
+      "probe": "handled driver error",
+      "utc": "2026-12-13T12:39:06.139570+00:00"
+    },
+    {
+      "probe": "blocking child",
+      "utc": "2026-12-13T12:39:21.894073+00:00"
+    },
+    {
+      "probe": "restored receipt",
+      "utc": "2026-12-13T12:39:37.229303+00:00"
+    },
+    {
+      "probe": "repaired pair",
+      "utc": "2026-12-13T12:39:48.890139+00:00"
+    },
+    {
+      "probe": "telemetry wait",
+      "utc": "2026-12-13T12:40:08.670194+00:00"
+    },
+    {
+      "probe": "effect fence",
+      "utc": "2026-12-13T12:40:13.416168+00:00"
+    },
+    {
+      "probe": "corrupt checkpoint",
+      "utc": "2026-12-13T12:40:20.752695+00:00"
+    }
+  ],
+  "storage": {
+    "compose": {
+      "before": {
+        "id": "1d5ba786-5621-4bbf-80db-608144d6a897",
+        "execution": "6af2a7b4-5030-4a41-a47c-46d5c3102e4b",
+        "epoch": 1,
+        "command": "0d79ff6a-972e-4e1c-a643-5b03f0ed27fd",
+        "state": "PROMPT"
+      },
+      "after": {
+        "id": "1d5ba786-5621-4bbf-80db-608144d6a897",
+        "execution": "6af2a7b4-5030-4a41-a47c-46d5c3102e4b",
+        "epoch": 3,
+        "command": "0d79ff6a-972e-4e1c-a643-5b03f0ed27fd",
+        "state": "FINISHED"
+      },
+      "network_cut": true,
+      "storage": {
+        "fault": "SQLITE_FULL",
+        "integrity": "ok",
+        "continued_writes": true
+      }
+    },
+    "kind": {
+      "before": {
+        "id": "194da2b6-8090-41d3-9c94-dff95a4fe6a9",
+        "execution": "bfdc7bd3-2bab-4e80-9c7e-37c643d46de8",
+        "epoch": 1,
+        "command": "28280f4e-acd9-4813-9417-20b45cd68998",
+        "state": "PROMPT"
+      },
+      "after": {
+        "id": "194da2b6-8090-41d3-9c94-dff95a4fe6a9",
+        "execution": "bfdc7bd3-2bab-4e80-9c7e-37c643d46de8",
+        "epoch": 3,
+        "command": "28280f4e-acd9-4813-9417-20b45cd68998",
+        "state": "FINISHED"
+      },
+      "network_cut": true,
+      "storage": {
+        "fault": "SQLITE_FULL",
+        "integrity": "ok",
+        "continued_writes": true
+      }
+    }
+  },
+  "tests": {
+    "linux/local.xml": {
+      "tests": 1853,
+      "failures": [],
+      "seconds": 888.34,
+      "errors": 0,
+      "skipped": 0
+    },
+    "driver2/local.xml": {
+      "tests": 121,
+      "failures": [
+        {
+          "name": "tests.test_dss_lifecycle.test_dss_post_commit_fault_and_restart_never_replay[LOADING-stall]"
+        },
+        {
+          "name": "tests.test_dss_lifecycle.test_one_uncertain_execution_does_not_block_nine_other_grants[stall-RELEASE]"
+        },
+        {
+          "name": "tests.test_native_driver.test_three_ten_request_bursts_keep_original_receipts_and_no_busy_loss[2]"
+        },
+        {
+          "name": "tests.test_native_driver.test_three_ten_request_bursts_keep_original_receipts_and_no_busy_loss[3]"
+        }
+      ],
+      "seconds": 129.87,
+      "errors": 0,
+      "skipped": 0
+    },
+    "focused1/local.xml": {
+      "tests": 6,
+      "failures": [],
+      "seconds": 21.6,
+      "errors": 0,
+      "skipped": 0
+    },
+    "writer1/local.xml": {
+      "tests": 48,
+      "failures": [],
+      "seconds": 14.51,
+      "errors": 0,
+      "skipped": 0
+    },
+    "windows.xml": {
+      "tests": 308,
+      "failures": [],
+      "seconds": 336.24,
+      "errors": 0,
+      "skipped": 0
+    },
+    "historical-checks.xml": {
+      "tests": 214,
+      "failures": [
+        {
+          "name": "tests.test_child_arguments_report.test_native_arguments_qualify_only_the_declared_examples_and_syntax"
+        },
+        {
+          "name": "tests.test_command_display_composed_report.test_composed_packages_independently_qualify_50_scoped_requirements"
+        },
+        {
+          "name": "tests.test_database_values_composed_report.test_composed_proof_qualifies_only_the_p83_database_literal"
+        },
+        {
+          "name": "tests.test_database_values_composed_report.test_altered_installed_observations_are_rejected[failed]"
+        },
+        {
+          "name": "tests.test_database_values_composed_report.test_altered_installed_observations_are_rejected[missing-regression]"
+        },
+        {
+          "name": "tests.test_database_values_composed_report.test_altered_installed_observations_are_rejected[image]"
+        },
+        {
+          "name": "tests.test_database_values_composed_report.test_altered_installed_observations_are_rejected[overlay]"
+        },
+        {
+          "name": "tests.test_database_values_composed_report.test_altered_installed_observations_are_rejected[payload]"
+        },
+        {
+          "name": "tests.test_database_values_composed_report.test_altered_installed_observations_are_rejected[source]"
+        },
+        {
+          "name": "tests.test_database_values_composed_report.test_altered_installed_observations_are_rejected[stage]"
+        },
+        {
+          "name": "tests.test_database_values_composed_report.test_altered_installed_observations_are_rejected[prompt]"
+        },
+        {
+          "name": "tests.test_database_values_composed_report.test_altered_installed_observations_are_rejected[fixture]"
+        },
+        {
+          "name": "tests.test_database_values_composed_report.test_altered_installed_observations_are_rejected[archive]"
+        },
+        {
+          "name": "tests.test_legacy_compare_composed_report.test_only_native_comparison_contract_is_qualified"
+        },
+        {
+          "name": "tests.test_predefined_containers_report.test_predefined_containers_require_typed_client_and_child_evidence"
+        }
+      ],
+      "seconds": 85.5,
+      "errors": 0,
+      "skipped": 0
+    },
+    "replayed.xml": {
+      "tests": 214,
+      "failures": [],
+      "seconds": 109.21,
+      "errors": 0,
+      "skipped": 0
+    },
+    "renewal-tests.xml": {
+      "tests": 12,
+      "failures": [],
+      "seconds": 0.54,
+      "errors": 0,
+      "skipped": 0
+    },
+    "replay-final.xml": {
+      "tests": 231,
+      "failures": [],
+      "seconds": 96.35,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "language": {
+    "language": {
+      "utc": "2026-12-13T12:43:13.719776+00:00",
+      "images": [
+        "sha256:77579c771e97a6d523ecb8c147270b54cd3bbe1f7e3de473085a051d232b8ca2",
+        "sha256:489ff81aaa52ecbf09b4281499ed00f22fdd8b19e51e133a0202f2bbb6a40413",
+        "sha256:77579c771e97a6d523ecb8c147270b54cd3bbe1f7e3de473085a051d232b8ca2"
+      ],
+      "driver": "f6188ba01d06f595406022c83b01254067c8f3e5e65a3f4b64f11b8ba256e39b",
+      "runtime_sha256": "5b2f6adde881bd8c9f92299584cf86308f48a5a85ddfd9fed2faaa37ff417239",
+      "procedures": 70,
+      "passed": 39,
+      "failed": [
+        "lrm_sequence_tc",
+        "lrm_dictionary",
+        "lrm_imports",
+        "lrm_databases",
+        "lrm_metadata",
+        "lrm_defaults",
+        "lrm_freshness",
+        "lrm_exports",
+        "lrm_failure",
+        "lrm_suite_python",
+        "lrm_suite_time",
+        "lrm_suite_data",
+        "lrm_suite_files",
+        "lrm_atomic_block",
+        "lrm_grouped_pair",
+        "lrm_block_repeat",
+        "lrm_block_recover",
+        "lrm_load_only",
+        "lrm_time_tag",
+        "lrm_child_manual",
+        "lrm_child_async",
+        "lrm_child_fault",
+        "lrm_child_exec",
+        "lrm_child_reopen",
+        "lrm_delay_recovery",
+        "lrm_adjust",
+        "lrm_child_arguments",
+        "lrm_build_recover",
+        "lrm_prompt_text",
+        "lrm_prompt_number",
+        "lrm_prompt_date"
+      ]
+    },
+    "language2": {
+      "utc": "2026-12-13T12:51:53.625127+00:00",
+      "images": [
+        "sha256:77579c771e97a6d523ecb8c147270b54cd3bbe1f7e3de473085a051d232b8ca2",
+        "sha256:489ff81aaa52ecbf09b4281499ed00f22fdd8b19e51e133a0202f2bbb6a40413",
+        "sha256:77579c771e97a6d523ecb8c147270b54cd3bbe1f7e3de473085a051d232b8ca2"
+      ],
+      "driver": "f6188ba01d06f595406022c83b01254067c8f3e5e65a3f4b64f11b8ba256e39b",
+      "runtime_sha256": "5b2f6adde881bd8c9f92299584cf86308f48a5a85ddfd9fed2faaa37ff417239",
+      "procedures": 70,
+      "passed": 70,
+      "failed": [],
+      "matrix": {
+        "items_probed": 392,
+        "total": 763,
+        "unprobed": 371,
+        "accepted": true,
+        "reports_changed": 0,
+        "reports": 47
+      }
+    }
+  },
+  "browsers": {
+    "web": {
+      "observed": 3,
+      "failed": []
+    },
+    "web2": {
+      "observed": 22,
+      "failed": []
+    },
+    "presence": {
+      "observed": 2,
+      "failed": []
+    }
+  },
+  "accessibility": {
+    "configurations": 16,
+    "screens": 80,
+    "violations": 0,
+    "incomplete_checks": {
+      "color-contrast": 50,
+      "aria-prohibited-attr": 16
+    }
+  },
+  "receipts": [
+    {
+      "file": "check.json",
+      "sha256": "9ed85accb8bb23c059883934ea00271fc69d0d09dbb671f8fa7c607e472d65b5"
+    },
+    {
+      "file": "reference-only/allocation.json",
+      "sha256": "9d01b189961a563f5e6b96a53a1cd4915f646f663f1cf31773162dd3f45f4292"
+    },
+    {
+      "file": "language2/requirements.csv",
+      "sha256": "5374bb80aefba309fadba42af80e93b946367c14244a0bf6e2406823ca2e03a4"
+    },
+    {
+      "file": "service/results.json",
+      "sha256": "de7583d879c6e0cd9006d70771231fbefa48ae8e8144ce7d5dfc20e53cf28460"
+    },
+    {
+      "file": "service2/results.json",
+      "sha256": "3551a5d8c7ea2bfa327346c291dd7d7f37804a51d035aeacce339c426045c7aa"
+    },
+    {
+      "file": "service4/results.json",
+      "sha256": "7f9bbb4c0663e4165adaf08d0037a4534580082d715b707fcc4a74e09c4364a6"
+    },
+    {
+      "file": "ack/results.json",
+      "sha256": "c8221f4dbbc8ee35add5569ac7af503b71c6549f1714f25efd58ecdf89a50828"
+    },
+    {
+      "file": "wave/results.json",
+      "sha256": "2be7ad281bf8619a25482af6c850ba1ae6b9bf42970c65d125d66781e5069ac8"
+    },
+    {
+      "file": "web/browser.json",
+      "sha256": "de4286925fb32b099664609ada391b32b5c1367711a08886b498ca2cf541bcc4"
+    },
+    {
+      "file": "web2/browser.json",
+      "sha256": "7c8d3f2faac4c8ae1df1ab7db51f3746ea8b6b5a8c076ff14ac015289f217a81"
+    },
+    {
+      "file": "presence/browser.json",
+      "sha256": "b9e9e1f3a4ee5de12396657c46839b7c7d9827effc2e8197922b17003b1e29b5"
+    },
+    {
+      "file": "axe/accessibility.json",
+      "sha256": "540290091e498386c14e2893a13342bd77332121351b71e79da4c761856b67f8"
+    },
+    {
+      "file": "tls.json",
+      "sha256": "b9efc312553a4eefdc6242b3f4ec15e8ff7717e08bec0b4440168fe3b1b4274d"
+    },
+    {
+      "file": "final-package/smoke.json",
+      "sha256": "c61d8bab61c70ab3f0bf4933fa7bc165c61ebd49ba5f9ee2b49e6dd4b497a8a7"
+    },
+    {
+      "file": "final-package/SPELL-portal-offline-v0.8.zip",
+      "sha256": "e8da96033c08dfa8258bc499554f6e8d81f0206b802ba0efde80dfca42259f03"
+    },
+    {
+      "file": "crashes/events.jsonl",
+      "sha256": "652e4890b931fb76dbe734cc7d2ecafeb76656b29530cba1cd6ac545550ace0f"
+    },
+    {
+      "file": "compose/restore.json",
+      "sha256": "0c63410447b3391f725e44b8a51c89e717689ee093b0c62ba7f10a316910a5d5"
+    },
+    {
+      "file": "kind/restore.json",
+      "sha256": "f375b7abdbd61ab88fc291ed9470e2dde448efbadf6406923bb86dff0486e46f"
+    },
+    {
+      "file": "kind/trace.json",
+      "sha256": "46f1d92487560958f24b2ca53e676fb8dc28ad8fa8e856e52cfb810a96cc270d"
+    },
+    {
+      "file": "language/language.json",
+      "sha256": "a5fee82d7b1f385150a3ee44598aaabb47392b6f35a8d3ff1e87c636a8f5215b"
+    },
+    {
+      "file": "language2/language.json",
+      "sha256": "5a82592e3f922226d373a920ffc7c17e4d7268339134fedfc977f6791916e024"
+    },
+    {
+      "file": "language2/allocation.json",
+      "sha256": "54b452965da10ccdf3bac707866a542aabc0c60af3beacc161cebc7ca68b14d9"
+    },
+    {
+      "file": "preflight.json",
+      "sha256": "7660f1400fb5a5ed161417f723ff8cd71bd0715d50c08edd9db52a6357722d07"
+    },
+    {
+      "file": "preflight-final.json",
+      "sha256": "7660f1400fb5a5ed161417f723ff8cd71bd0715d50c08edd9db52a6357722d07"
+    },
+    {
+      "file": "linux/local.log",
+      "sha256": "f42fdc5a25e0dd1ca362406e4b2553f90a578346ae57dde6883d57bf1327450e"
+    },
+    {
+      "file": "linux.log",
+      "sha256": "ff704b37aca7d73f19f3c973ef6587fbf14759be6000475b7141683f4ad44445"
+    },
+    {
+      "file": "native-full.log",
+      "sha256": "472efa09038afebcdce02f171c6a1e24dffd58340efc5b02afd19f0ab94f9d1c"
+    },
+    {
+      "file": "resumed.log",
+      "sha256": "bad8b5c0de2bd0c379788b0b9e10f407bea2c809c54f210aa9f95e432dbea06c"
+    },
+    {
+      "file": "adapter/limitprobe/dec13spellvalidation/attempt.json",
+      "sha256": "94e32fd67f59991b6100ca2a19a959a1134d2ef0bf9f7a8cd96926e21108a925"
+    },
+    {
+      "file": "adapter/limitprobe/dec13spellvalidation/raw/checks.json",
+      "sha256": "990ad909eebbc75b2422506cf1445a65f7b684ed91d4617ffd19c8c1a1be1433"
+    },
+    {
+      "file": "comparison-replay.json",
+      "sha256": "4ae92f02fa7ea932138189f9237c8bddc2215aaa14e11053dd23780c18ff3a3f"
+    },
+    {
+      "file": "historical/captures.json",
+      "sha256": "9e400e95f66aaad1e222f669a87b44754eb7b2b100aa17642244ac486dec3872"
+    },
+    {
+      "file": "final-package/smoke.log",
+      "sha256": "788f53eee6fe8c7eddfa7446067cad7d0949657591ba011b3886d9abc9b30d6a"
+    },
+    {
+      "file": "linux/local.xml",
+      "sha256": "496690b42d23ceeb36859ac9881e57590ab4721aa9beefc5cfdd26daedd55018"
+    },
+    {
+      "file": "driver2/local.xml",
+      "sha256": "04d17e06d2b86c15cd483c94307d499babca0cc2f2b35c05cda85aebbeaa8b7d"
+    },
+    {
+      "file": "focused1/local.xml",
+      "sha256": "7f15a78ce9331caeba3131e5d51cae921c03ede864453b136b85409566c17c6c"
+    },
+    {
+      "file": "writer1/local.xml",
+      "sha256": "bf1d7c751942a7c8196325d2883f67bfe4fb85787c7918db825ef2b529566033"
+    },
+    {
+      "file": "windows.xml",
+      "sha256": "f40854e3eb5872e074a8b404449c31a8c2614248c7066a69c093db6ab4e3d183"
+    },
+    {
+      "file": "historical-checks.xml",
+      "sha256": "c0896a0d86da758084f89b2eeec0d3baa18364b0a517ed08f441afe6244d951d"
+    },
+    {
+      "file": "replayed.xml",
+      "sha256": "8f0c440a99df05695bb5f32e6381eb5f3fce88215fc24a11467cb77e42c08915"
+    },
+    {
+      "file": "renewal-tests.xml",
+      "sha256": "7ade217abeeb1f9f46c742a7779399c71b6d6c73507476c5023f8f8267e0e8a1"
+    },
+    {
+      "file": "replay-final.xml",
+      "sha256": "6331111b5c00638e313b6617163a208daf1f71dba68ae86cde077b4959ef6849"
+    }
+  ],
+  "delivered_adapter": {
+    "total": 4,
+    "passed": 0,
+    "report": "adapter.json"
+  },
+  "portable_compatibility": {
+    "tests": 241,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "language_receipts": {
+    "lrm_logic": {
+      "execution": "d1b40fab-4765-467f-a39a-e1f4a97d188a",
+      "revision": "036fabce071018f16ae730d8d0180058ded69322",
+      "expected": "FINISHED",
+      "state": "FINISHED",
+      "report_sha256": "7c569a14a80f4178acace846d27f1e530b7d253088e9fd3f6a690e1164b19921",
+      "passed": true
+    },
+    "lrm_operators": {
+      "execution": "8519fb87-63a9-44c2-9eeb-005f71f10d1a",
+      "revision": "f4da3f0d89bff26d8de4b99b8e8a8c2a41e66170",
+      "expected": "FINISHED",
+      "state": "FINISHED",
+      "report_sha256": "63572f63e217d3fcf6ec1f52ebb226a248e4de8587df9dfc50d1ab6c70e83880",
+      "passed": true
+    },
+    "lrm_mapping": {
+      "execution": "a119e99e-c8e7-4681-9873-71b0414fa4f7",
+      "revision": "0f47c28257d5e1af1089d46049776031b2414162",
+      "expected": "FINISHED",
+      "state": "FINISHED",
+      "report_sha256": "d515360edcadfb06ce44a9130acc894af3cc1bc76b4c1d149372223b6a5bdb58",
+      "passed": true
+    },
+    "lrm_sequence": {
+      "execution": "dcdf1353-9766-4ec7-9e42-bbfc08637a48",
+      "revision": "d9c73ac66ebfc531d4d3b234a7e0fa0b0ee0fa3b",
+      "expected": "FINISHED",
+      "state": "FINISHED",
+      "report_sha256": "b095d4d7864529611cdc4cb45a14ea353cbe46f24f35196ab70684a60989029a",
+      "passed": true
+    },
+    "lrm_utc": {
+      "execution": "ed44cc8e-295e-455b-a30b-c2b437348d75",
+      "revision": "fd9a54f8fec206e446e4236fb2adf93a361c6ee0",
+      "expected": "FINISHED",
+      "state": "FINISHED",
+      "report_sha256": "c3fb898158f98a146ca16f5aa6114a37e20f14b7df55b6bf08d217fb834ab5d5",
+      "passed": true
+    },
+    "lrm_formats": {
+      "execution": "5df0915f-93d5-4dc0-9a73-373c1925e732",
+      "revision": "9fefa115ff41a9e9faff6d9b63c858185762a52c",
+      "expected": "FINISHED",
+      "state": "FINISHED",
+      "report_sha256": "00476927a717b7f05bdc65dfa9a0ba3d1fc05e8243fca2efa1c6b85a6db38f5b",
+      "passed": true
+    },
+    "lrm_delta": {
+      "execution": "a710fcbc-047a-44e3-89a0-94a7ec2f4203",
+      "revision": "67ad6c377ae34b0de4bbaebbfe3423184a1a76f8",
+      "expected": "FINISHED",
+      "state": "FINISHED",
+      "report_sha256": "e7c9511532959f8141e876080a2d84cc55996066a33930a56105fe75b25e6978",
+      "passed": true
+    },
+    "lrm_rollover": {
+      "execution": "d140ebd9-7a79-40a0-959c-67814213718c",
+      "revision": "f442c9cd1fb8c91f46df1d6171a149a19485f966",
+      "expected": "FINISHED",
+      "state": "FINISHED",
+      "report_sha256": "b668a11c77cd837906d181b2cddce9f6bf487abad780713e7de861a58bed040b",
+      "passed": true
+    },
+    "lrm_wait": {
+      "execution": "92074ce5-b2e3-4f94-a67f-f3c9177e69d1",
+      "revision": "4a410cf2e325ba9f957acf9203d91c95494e70c0",
+      "expected": "FINISHED",
+      "state": "FINISHED",
+      "report_sha256": "bf19e5159ca5fc61d3ff9e2c1955b093b7d9b3fa71e22ce0181b4a3911ef7c5c",
+      "passed": true
+    },
+    "lrm_display": {
+      "execution": "a6f2880c-4129-48ab-b5b1-bdad0028c71a",
+      "revision": "309ce997d7ebba500dca39036b29b3794dcb7c66",
+      "expected": "FINISHED",
+      "state": "FINISHED",
+      "report_sha256": "b99705b8b5e5be8758f6c8bb677192528191aabadeaed6ec841398d28930736a",
+      "passed": true
+    },
+    "lrm_steps": {
+      "execution": "9c05dd64-d0d0-41c1-80d0-b98bf4824f86",
+      "revision": "3557b96db7842f71b1bf57716c83829fff14cd6d",
+      "expected": "FINISHED",
+      "state": "FINISHED",
+      "report_sha256": "1a7962873a82059d586f13b393a0030eb29049ba999e8f8c33bc788bc42b9543",
+      "passed": true
+    },
+    "lrm_jump": {
+      "execution": "c47f3d6d-7191-4c2f-8e44-77e6efbe0da8",
+      "revision": "fac2c2aa6bbe9d6064464f94e6fa10557b0ab3e9",
+      "expected": "FINISHED",
+      "state": "FINISHED",
+      "report_sha256": "f505ad29a7a6c1a09e3706388397d2bc9ec62ac23b5134b368f2d8597fb0c72d",
+      "passed": true
+    },
+    "lrm_pause": {
+      "execution": "22229ab5-65ee-4d04-a0e3-ce21981e3e8c",
+      "revision": "ec500c67b92dcb7178b9b26affa22742de4e2482",
+      "expected": "FINISHED",
+      "state": "FINISHED",
+      "report_sha256": "8814d2adb5ef969e27f8cf0873fdaea39c103bfa941d8ed74543cd8e993dde42",
+      "passed": true
+    },
+    "lrm_list": {
+      "execution": "5d5bc464-1949-4fb5-8efe-ad38dcf8770e",
+      "revision": "21fcaca90e45a2db51899f4352e3030bb64dd3cc",
+      "expected": "FINISHED",
+      "state": "FINISHED",
+      "report_sha256": "b2b6be6281fd57888eb65efdbe990c3ad88d2a3e3ecd3691fdbd7da625b91d35",
+      "passed": true
+    },
+    "lrm_index": {
+      "execution": "98a3864e-5cd0-41be-85ed-fd81e2b163ee",
+      "revision": "7ec7283e8ee5a5ce62ebdfe24785077887d1ca38",
+      "expected": "FINISHED",
+      "state": "FINISHED",
+      "report_sha256": "a0acbfbc6bdc39fb74e5402c9d97aa3d6c1d0c45c7bbdb64046d4adffb274cc8",
+      "passed": true
+    },
+    "lrm_value": {
+      "execution": "76fd0dad-a214-45c1-a11a-461db8afae4e",
+      "revision": "8382366a256ff6835724688156aa7f9380cb5484",
+      "expected": "FINISHED",
+      "state": "FINISHED",
+      "report_sha256": "cf6191b283edfa73a550a178acc896d97e56975448ffd316828c93a0662c8427",
+      "passed": true
+    },
+    "lrm_confirm": {
+      "execution": "e6e22fe0-1c1f-4314-8394-804f715d219f",
+      "revision": "1372a7ffdb634105c13e6605c01e24859fb35ada",
+      "expected": "FINISHED",
+      "state": "FINISHED",
+      "report_sha256": "a5377c65cb9f7c0dd660b040caa43c5fbdd8111e69ba53bb57547a2b32c3052c",
+      "passed": true
+    },
+    "lrm_decline": {
+      "execution": "18dff8a4-9339-4f7f-a883-65f9f372fa8e",
+      "revision": "58be7f2998ae1e75b59a385f060b73b5e27a8849",
+      "expected": "FINISHED",
+      "state": "FINISHED",
+      "report_sha256": "8ea613c04e9ff10132b5cc5ddbf428ea79ac0f6e0f28054739c41b460543d75b",
+      "passed": true
+    },
+    "lrm_finish": {
+      "execution": "31ef09f7-c54a-43ba-9c3e-77c89c4ea0c3",
+      "revision": "bac91f8c2f6d8aadf09e2c7fcec8d9cde3932203",
+      "expected": "FINISHED",
+      "state": "FINISHED",
+      "report_sha256": "5a0ce33900d6a987da40555ad216ec1c22379c28a2461bc94b711f43b1c1c803",
+      "passed": true
+    },
+    "lrm_abort": {
+      "execution": "7e16696e-f050-48db-a1f8-83876df75afb",
+      "revision": "727004e69608232864b410e2604c739412121b29",
+      "expected": "ABORTED",
+      "state": "ABORTED",
+      "report_sha256": "48274f5eebba05add9fe859f3f037d94e0e32d7db6d86272020b9364a43695b4",
+      "passed": true
+    },
+    "lrm_files": {
+      "execution": "9d330d40-fe24-4c40-bc85-ba7478b19349",
+      "revision": "91e58437bd97508458291c81ca5def46243e6bcf",
+      "expected": "FINISHED",
+      "state": "FINISHED",
+      "report_sha256": "43753406fb3f260e4c2ab78da64d3a561547446955ae5690280f492bce1fc911",
+      "passed": true
+    },
+    "lrm_ground": {
+      "execution": "5d2442cf-e940-464a-860b-ac84413a110c",
+      "revision": "a8af956c0d041444473cdc41484d7f58c9282437",
+      "expected": "FINISHED",
+      "state": "FINISHED",
+      "report_sha256": "1ad249f4a9fb2a92d42bdeb74ed4cc2e0d877a02a5b64fe18f9f0d48155e567f",
+      "passed": true
+    },
+    "lrm_verify": {
+      "execution": "dcf2fa29-76c3-4e7c-934e-92aabcea03f4",
+      "revision": "2943ab1b2d4b2ab9739e3d4e8c063bcb9b99a9cd",
+      "expected": "FINISHED",
+      "state": "FINISHED",
+      "report_sha256": "c0537e60fea717434952bbfde7f1dfbbd4d64d7285b3ebf9a5a33bb0fa5a2cb8",
+      "passed": true
+    },
+    "lrm_recover": {
+      "execution": "87149509-8847-46d3-99f3-ae10e1207af9",
+      "revision": "01ba35cdfc6108c5beec112405cc02b3b59b38bc",
+      "expected": "FINISHED",
+      "state": "FINISHED",
+      "report_sha256": "388c9083e1fd80a00de7a6ce793a6151975d35e34abfc04726f4c94ffe1674c3",
+      "passed": true
+    },
+    "lrm_limits": {
+      "execution": "a99471af-cb76-4b14-9c1c-e9f8a0a1fb2f",
+      "revision": "588a7f025a70321257b5c79b0283e5b685db17a3",
+      "expected": "FINISHED",
+      "state": "FINISHED",
+      "report_sha256": "18bae8251ff6b165704baf70ddfd0f038c5242366b97ce1ae102552080327b78",
+      "passed": true
+    },
+    "lrm_alarm": {
+      "execution": "5485714e-14a9-4f1e-90c3-005dbef62b60",
+      "revision": "31229bb8fa87038c8a295039b507af72e9ffdb5f",
+      "expected": "FINISHED",
+      "state": "FINISHED",
+      "report_sha256": "4e72272a874e43fb0ebfc56027af660d40ac219b118c565b298442b9308f5fd7",
+      "passed": true
+    },
+    "lrm_profile": {
+      "execution": "38070b35-92fa-4804-b720-7f0669542bd8",
+      "revision": "91af4ab036f3e9c7d4718b37b707e5f854a4b3f4",
+      "expected": "FINISHED",
+      "state": "FINISHED",
+      "report_sha256": "125791b307407068a1e0c778e3ae76a00d345a93e0b076eef1039056f48fd452",
+      "passed": true
+    },
+    "lrm_event": {
+      "execution": "9b711648-b8d1-4122-be98-dbd12e6797e7",
+      "revision": "3c69261d63b1c2a3a6f6f3073edd686c1063ac98",
+      "expected": "FINISHED",
+      "state": "FINISHED",
+      "report_sha256": "83e414483f94a00927d24f0ae0f6a3edb75b22454525d6b55495e62f01979c36",
+      "passed": true
+    },
+    "lrm_resources": {
+      "execution": "42ae2296-fca4-4bdc-84ac-31204127587a",
+      "revision": "b7e41180ec6b4b6b953b931e7521ed0d1803b1fd",
+      "expected": "FINISHED",
+      "state": "FINISHED",
+      "report_sha256": "06efb823d3d482f52ae86eca7d31a3546207c1781eefa04dd3d8e8313bb04f1f",
+      "passed": true
+    },
+    "lrm_displays": {
+      "execution": "cfa1e631-0cec-4a4f-a645-3b65b63b94b7",
+      "revision": "3ce9c934f1f8e7f7aea8ef2c0132768e8ba7b59f",
+      "expected": "FINISHED",
+      "state": "FINISHED",
+      "report_sha256": "9fe1db214718c70e92edd08d4baff6b46209edd505ad346ba2b669bea4365357",
+      "passed": true
+    },
+    "lrm_actions": {
+      "execution": "193cef54-4b2d-4df8-9996-13fb08633f21",
+      "revision": "9e51a2b9f666184a52108685e6ebc8064e6a3fb9",
+      "expected": "FINISHED",
+      "state": "FINISHED",
+      "report_sha256": "cd2687d7d6caf9c0ae094b219fc25e85bd61234b844f3a680d063c5145947dce",
+      "passed": true
+    },
+    "lrm_types": {
+      "execution": "61c54ed7-bd1b-48ca-a026-0f660e901c08",
+      "revision": "8c2e55c0e2ffbba2dbeded556a8b4521b31bd448",
+      "expected": "FINISHED",
+      "state": "FINISHED",
+      "report_sha256": "84a825ae748136ef6497f17bc11491c4b5e538976d2be787f2b732e6e37d2b3c",
+      "passed": true
+    },
+    "lrm_ranging": {
+      "execution": "9ee381b6-2a00-4bab-a240-52cb009f43e0",
+      "revision": "ed419162ed44c38ec72a1242660009dbdc36e0c5",
+      "expected": "FINISHED",
+      "state": "FINISHED",
+      "report_sha256": "a71b12c35c37fbfe9de428a7cd360d96a6bd0975ccc35a888e34d51b748d5088",
+      "passed": true
+    },
+    "lrm_calibration": {
+      "execution": "062349c6-597f-49da-9c53-4d8ce0e8348d",
+      "revision": "3a663ac2fdd7a6c9e1697c2cd5816d5b123f771e",
+      "expected": "FINISHED",
+      "state": "FINISHED",
+      "report_sha256": "ba3b853445c7d11900eda0c9f58c50c17a4cebe2eb9e154faaa0c641fbab5fff",
+      "passed": true
+    },
+    "lrm_shared": {
+      "execution": "d9e91484-c83b-4782-82af-8b753ca1cb9f",
+      "revision": "96220ffbfa1540ba2e858e1fddc227f462b0f0e0",
+      "expected": "FINISHED",
+      "state": "FINISHED",
+      "report_sha256": "d0666e4086af094f50a055267b721c040fbbcd6ce6fb9bc651b9e36fe731aae6",
+      "passed": true
+    },
+    "lrm_memory": {
+      "execution": "4445f1f9-ec8f-4621-9831-c5d9c88a8f97",
+      "revision": "47eef2e5d5149d51ab3caeb5440f17779da71396",
+      "expected": "FINISHED",
+      "state": "FINISHED",
+      "report_sha256": "a5e7f7d8be9362a51b141beea714760e0f7a64aca155242ebb7ff2a5fff844ee",
+      "passed": true
+    },
+    "lrm_lookup": {
+      "execution": "914010a9-d2e2-4c5e-8233-54de9b6c7526",
+      "revision": "57c9d6b127d7b191781a0c4570ae57c58cb8c30a",
+      "expected": "FINISHED",
+      "state": "FINISHED",
+      "report_sha256": "fdfb121d3ee9bb2281670b9b098c38d8d6d8a9d6ddec28da964ed389f9aad3ae",
+      "passed": true
+    },
+    "lrm_command": {
+      "execution": "457cee57-c402-494d-99ed-4e0df64b04b3",
+      "revision": "1891b33d6c97d67ef68300f4123132952f725e99",
+      "expected": "FINISHED",
+      "state": "FINISHED",
+      "report_sha256": "cad5da9c7b6ff50b360267fea6ef254a6c2b8438177aadaab95dc8282158d6da",
+      "passed": true
+    },
+    "lrm_arguments": {
+      "execution": "7fdd2e9c-bca6-4ba8-a361-4b5b81be8f35",
+      "revision": "1793602749560df45c365864cc22dea31dccd37f",
+      "expected": "FINISHED",
+      "state": "FINISHED",
+      "report_sha256": "b78178d9a49ca10db87165e2daff979a2480756bc366ddb5131e0f16a147a280",
+      "passed": true
+    },
+    "lrm_sequence_tc": {
+      "execution": "f0fbdf73-14dd-476b-822e-33fc9fa1c307",
+      "revision": "0d480a3378932edf3ee277b85224e7e56c090b6b",
+      "expected": "FINISHED",
+      "state": "FINISHED",
+      "report_sha256": "da198118773ee5f292656f785ad10a7cb1939046266b1fb9e40c26c0b5576531",
+      "passed": true
+    },
+    "lrm_dictionary": {
+      "execution": "9291111d-0003-4bf5-a26e-38aa8416d12d",
+      "revision": "c37e0efe2116fd63493d1a7c1b4c0be0a79caa99",
+      "expected": "FINISHED",
+      "state": "FINISHED",
+      "report_sha256": "ddc846b8ce3ee71267909c9ce4dac85d39d8425af6c2a904f1c41a99e5aeafe0",
+      "passed": true
+    },
+    "lrm_imports": {
+      "execution": "107fac40-704e-49ba-87b9-dcd3cb946df1",
+      "revision": "f5216848a5e22363897df809c136bec9ab4ff1a5",
+      "expected": "FINISHED",
+      "state": "FINISHED",
+      "report_sha256": "d40bceb571bfd9100ae81f2c9112c86cd28e01ffd5cb8f2e44a0c2d6507efa25",
+      "passed": true
+    },
+    "lrm_databases": {
+      "execution": "f95f1b3a-006a-4db6-bc9a-86fca019bd2a",
+      "revision": "8c11208ef15ea99ad983e3d83558288658d7145a",
+      "expected": "FINISHED",
+      "state": "FINISHED",
+      "report_sha256": "5be6639895a8b887d0bcdbb01ae6cdfba12767f477bb668c0de4d4810e415c78",
+      "passed": true
+    },
+    "lrm_metadata": {
+      "execution": "c74bb029-a09b-4ce6-9668-5dd75abfc518",
+      "revision": "b1f5b642d0237f89df4fe05ce0588f71c094e330",
+      "expected": "FINISHED",
+      "state": "FINISHED",
+      "report_sha256": "e1cf40f1df542057414496d6a88fc2b2f150c8a171483e846cc6dd8b9ba469aa",
+      "passed": true
+    },
+    "lrm_defaults": {
+      "execution": "208c5a94-6e6c-4008-aa39-6aab472aa3db",
+      "revision": "ac5ac00ea1f1414a28529dada4ab8c82bf59837b",
+      "expected": "FINISHED",
+      "state": "FINISHED",
+      "report_sha256": "b9ea52e9ca57104280a8345ede2b2786c44082a8792ad15327d908b12c2eb179",
+      "passed": true
+    },
+    "lrm_freshness": {
+      "execution": "150da6fd-73a2-457f-8b2f-29aeeb2e436c",
+      "revision": "f8fc374516c42e2c3daa2ca3ede84ce86c096ba3",
+      "expected": "FINISHED",
+      "state": "FINISHED",
+      "report_sha256": "5980f063beb2944c7fba00adcdb07ebea0f507737d634d48403c18351c28547d",
+      "passed": true
+    },
+    "lrm_exports": {
+      "execution": "effc7d27-3efa-49a5-9b59-5d1c50b08963",
+      "revision": "2f2906256f00abdbee57b5128d9eb3db9fd8cccf",
+      "expected": "FINISHED",
+      "state": "FINISHED",
+      "report_sha256": "c0be8ffeec1567d5944954be6ec3de79f6b155174bbf2624e97a6c4a628982dd",
+      "passed": true
+    },
+    "lrm_failure": {
+      "execution": "9a4d7d19-d374-4bcd-b11b-ce0d9838f4f0",
+      "revision": "c320481f154c5545eb436641940630b96f83a284",
+      "expected": "ERROR",
+      "state": "ERROR",
+      "report_sha256": "f6bb3ceeeafe424ce772adddb714e078a73420abbdddeca8b9f6115bfb90288b",
+      "passed": true
+    },
+    "lrm_suite_python": {
+      "execution": "8002f4db-c94b-4f8b-b7a4-be685d5516f6",
+      "revision": "c9396c298c8face77e2d46eecf1e588b53c3972a",
+      "expected": "FINISHED",
+      "state": "FINISHED",
+      "report_sha256": "0bb2b1f7b7da7750ef9009aaa28905edf3480c8c015d3d414240b9def0d3aa83",
+      "passed": true
+    },
+    "lrm_suite_time": {
+      "execution": "0df390c6-88d8-4f64-a2cf-ae79f4d2a550",
+      "revision": "45983bd04a715be6f5da789d38e0786a2b0600c8",
+      "expected": "FINISHED",
+      "state": "FINISHED",
+      "report_sha256": "0e54d0a129aaa91f4d3dedc748cfd48ce33b735a24d2950bbd7bbc8f0344a55a",
+      "passed": true
+    },
+    "lrm_suite_data": {
+      "execution": "4585115f-9166-4f60-8c17-87c05b6d49bb",
+      "revision": "ee8abfcd32dbb58439d8c06b9aa6606b701a3f27",
+      "expected": "FINISHED",
+      "state": "FINISHED",
+      "report_sha256": "d22419164559c3d38cfc32fa7e65f249349554204837f4f2427cf960b6d3e0e9",
+      "passed": true
+    },
+    "lrm_suite_files": {
+      "execution": "76336e9b-d4f1-42fc-a709-8aafe4a87243",
+      "revision": "b59325afcd98db18e153c7927ecfa7772fada12b",
+      "expected": "FINISHED",
+      "state": "FINISHED",
+      "report_sha256": "a1e35e132d1c7a1f42f066a0ecfe2663c29971f2db25b26fb9d3f3f064883634",
+      "passed": true
+    },
+    "lrm_atomic_block": {
+      "execution": "1d844e0c-665a-42b0-b53a-0884964ce214",
+      "revision": "8e59f8180a2d6fa2ceb314be6f6b05b2ea503101",
+      "expected": "FINISHED",
+      "state": "FINISHED",
+      "report_sha256": "3ac0728f68864675d79ea30d15842e30bd36ceaa30f415290eca8520c9224bd1",
+      "passed": true
+    },
+    "lrm_grouped_pair": {
+      "execution": "f3ffc1b4-e219-48ac-ae67-f41a355d6503",
+      "revision": "d7d4b46e54f06d3360059a6bbc4f1807845f897f",
+      "expected": "FINISHED",
+      "state": "FINISHED",
+      "report_sha256": "4945808599f1e5b6361ee90d9c089869320a5f52ac0b95a8a8ad95f22dc786a3",
+      "passed": true
+    },
+    "lrm_block_repeat": {
+      "execution": "5f8385be-9130-4c62-8338-202428c8f0ee",
+      "revision": "c5fe94a9b3d4a257515119ad861c0af816c66257",
+      "expected": "FINISHED",
+      "state": "FINISHED",
+      "report_sha256": "f54139d3a72966805a32882ab93aab5d6032359ff160852ebe5c4de3a08d7dba",
+      "passed": true
+    },
+    "lrm_block_recover": {
+      "execution": "91f00c7d-2d69-4c5f-bf57-84c28456c6f6",
+      "revision": "5566e60cf668f5437aba19edbb3a7a67f698042d",
+      "expected": "FINISHED",
+      "state": "FINISHED",
+      "report_sha256": "6fab0c9325e039a48516f0a5f522989e95d18caf8608d66ee94b37897ff6be35",
+      "passed": true
+    },
+    "lrm_load_only": {
+      "execution": "0c386c24-3003-4a42-ac77-36f4a12b8e18",
+      "revision": "4b0d9ba195557ee6450739f2cc7c5c2bd9ee80a4",
+      "expected": "FINISHED",
+      "state": "FINISHED",
+      "report_sha256": "875815374c83acc90837897dade853565100946ea8260fab6b3df501835de028",
+      "passed": true
+    },
+    "lrm_time_tag": {
+      "execution": "7add4ff2-7b86-4765-95d6-de7e834509f1",
+      "revision": "4d4eba48fa8a427bf88a0935f920fdb310c7c848",
+      "expected": "FINISHED",
+      "state": "FINISHED",
+      "report_sha256": "b1b05374356c13f7ba4e38c459f32eed78b2256a36db8cea654512a53cf26e41",
+      "passed": true
+    },
+    "lrm_child_manual": {
+      "execution": "04bb9616-1730-465b-a16d-fb919681f7a5",
+      "revision": "b30d3163b7c1d0e824efef39144634c9d5781cf7",
+      "expected": "FINISHED",
+      "state": "FINISHED",
+      "report_sha256": "508c6ccd40e5b5d22b2ed8faba84f6d826358872efba3b8d39d88409dfe013c2",
+      "passed": true
+    },
+    "lrm_child_async": {
+      "execution": "e325fa17-91fe-4da0-bf3f-ca2eb279e546",
+      "revision": "da55a4aeab833af716ebd04f43e7ce2f8185009e",
+      "expected": "FINISHED",
+      "state": "FINISHED",
+      "report_sha256": "eca9ab44b841252bc79135b10c308eef5370f7cd8ed7065048c92a0b760afb1c",
+      "passed": true
+    },
+    "lrm_child_fault": {
+      "execution": "b72149bd-dd26-4fbf-99ab-8f469beb8594",
+      "revision": "3fe000571aac0fce3cc7a8be9932403b97e0d166",
+      "expected": "FINISHED",
+      "state": "FINISHED",
+      "report_sha256": "37be6e04e5b34f01dcd7c3d80b93e8fa0552c1193374da633e0d45289c782960",
+      "passed": true
+    },
+    "lrm_child_exec": {
+      "execution": "87784b4c-e830-43f3-8c63-4f0db1a54d3c",
+      "revision": "ffa94d9029aa69a563938e4479993fd516b910fa",
+      "expected": "FINISHED",
+      "state": "FINISHED",
+      "report_sha256": "3f0ef815ba0a9505854130812d5f9131c49427980454bf05691a56d4598d833e",
+      "passed": true
+    },
+    "lrm_child_reopen": {
+      "execution": "01adab59-cfae-41cf-9f0c-1cc30e503f66",
+      "revision": "c725eacfe8fc300bfc19a51a3921723da1dc7c93",
+      "expected": "FINISHED",
+      "state": "FINISHED",
+      "report_sha256": "9653c6b41e1abdbce5621b9847301977ad5ccd25bdabaca726a08bbe1f1d0ad9",
+      "passed": true
+    },
+    "lrm_delay_recovery": {
+      "execution": "c1853cf4-26f3-463f-b12f-42ef40aaaab0",
+      "revision": "4f446d413496234a314a081b62104f6f9bf19c02",
+      "expected": "FINISHED",
+      "state": "FINISHED",
+      "report_sha256": "9dc80bd8fe8bcbcb498f5fedf50fd95d42fc28e99410d6df85fd136ad484e315",
+      "passed": true
+    },
+    "lrm_adjust": {
+      "execution": "a5571b94-ccae-4136-80d6-a17cdd81880d",
+      "revision": "35f39e5945bf184ce4bba6a5fbc1f7001d419117",
+      "expected": "FINISHED",
+      "state": "FINISHED",
+      "report_sha256": "72093fe50c724a5d5466dd6fb80abfbf412091b71938a7c96805073af112cb7d",
+      "passed": true
+    },
+    "lrm_child_arguments": {
+      "execution": "22a334cd-1419-4655-b884-6097ee9ec1a6",
+      "revision": "a64ed9c1d966c02fda0d6bd7c81eeb4d64e7690c",
+      "expected": "FINISHED",
+      "state": "FINISHED",
+      "report_sha256": "c009fc2b8a299249a6b0761d6d2ae566e59668736be017fe4c77a5038cf4cb89",
+      "passed": true
+    },
+    "lrm_build_recover": {
+      "execution": "5e55e808-e1d7-4c64-9a35-e4ad48857cd3",
+      "revision": "ee84cc385c233e20a9ceb55e17f4727ac2b336e3",
+      "expected": "FINISHED",
+      "state": "FINISHED",
+      "report_sha256": "75cd816445ace3a9039bb13e29f94d801997cfecee42bff2b3f5385a48784545",
+      "passed": true
+    },
+    "lrm_prompt_text": {
+      "execution": "e8b181c4-bef1-46c0-beb2-ecd2fcb93116",
+      "revision": "b9548c7ca28e0a127cfd47768b01199262127554",
+      "expected": "FINISHED",
+      "state": "FINISHED",
+      "report_sha256": "a92d84e09892a797506f6f0ea75c3fce6a7b1b57b584e62f6e6a5cf7e2a5b11c",
+      "passed": true
+    },
+    "lrm_prompt_number": {
+      "execution": "86bde9e0-38d7-41ab-91b7-673cc747ff67",
+      "revision": "1eb883ae0ad91e4b2e5aa89ab0e21fc8c197cdbe",
+      "expected": "FINISHED",
+      "state": "FINISHED",
+      "report_sha256": "3357717b6c0e80072205c424623081d85505b444db3cc6f3fc87395d06c9036d",
+      "passed": true
+    },
+    "lrm_prompt_date": {
+      "execution": "3e8a51d8-fdaf-4b7c-a8f2-ab7146da1b85",
+      "revision": "a8291db8762f1aa1688af02582b220d5b644e0e6",
+      "expected": "FINISHED",
+      "state": "FINISHED",
+      "report_sha256": "f709f1ec48b20c9795e270afe86e4300106e9466e6eba3de660baf4f251d3063",
+      "passed": true
+    }
+  },
+  "final_runtime_modules": {
+    "__init__.py": "518d05c8560edc51644b437759a76aaf0f6fdee6657b7348a18ede630acce2c3",
+    "__main__.py": "0e6c9bca9ef1ad91f8bfc5a035b285af47ea3b1b098c614af8bbdbfcc89f41cf",
+    "admin_ai.py": "d5fa3e6470790aeef6e64fcd17db183bc435cdb76c6da1a2f697b59a44d7dc34",
+    "blackboard.py": "09d6fe5cb8c7afe6ac92678d2ea53f8d8ece4df8db58c455f848614f799a8c13",
+    "child_sessions.py": "a3629dd89f817628ecb6bfb04f89154bd1d672232deb12bf9d902ebb6d659187",
+    "command_plan.py": "a850cd16d0ef328f473a746659e8f5f2b4614070b27c95bc47cccc03012430b6",
+    "context_rpc.py": "0851b9e3ff87e3c186e4edbed9dd7d488921aba6ba6ae231ed41145388c053ae",
+    "continuation.py": "3cc8936fe41c90dffe63164f13225b84295f2f1a16e9a98d2561c3045c91e09b",
+    "dss_database.py": "7e4cbe5389acf97d802c50bba32eaffe2ac4186c006c6af3be8a857dfa03a414",
+    "executor_dta.py": "314f69c6f6726697cecfbf8a3c1235c40e0cf6eff99f98a68b922280e4327ed4",
+    "executor_session.py": "60c3ee7bf5492507b99326a7e14f5c8398590a64904ea64f29281deaee591316",
+    "exercises.py": "f87d90c35594a981ff424e0c2395bd56adc08b0bfa8d315ae3efe1e44c47b3c4",
+    "language.py": "06d8a2bd76a394985241608d3f54547910ab0e2cddeb16898e541f5ecd40ef90",
+    "language_cases.py": "a0c16182d43487ba80d9201f82e7191c63a600db31df41706c06abdfe85b32e3",
+    "mission_dss.py": "b286e75efaf4c31af4f51f68035e5e1b68b1c59a8c7b4d22764878e553b4c5e4",
+    "native_driver.py": "0028972fe9eafb458917f097e3726386f40fe253e1ba23ecb7fdb893b2cb8099",
+    "operations.py": "1aad1e795bebad02a8230db0985d0468f94f7322205682bf4dbb271580877504",
+    "procedures/__init__.py": "88ef7115b102532da90e3d10e1bb3c592c6d941424aa97e520c1648c7ef69ace",
+    "procedures/prompt_checkout.py": "6e611edbe17b3044817f79196e8976c0a3049bf7128d371626cdf864edb110c4",
+    "procedures/telemetry_checkout.py": "66110528daee9525f0ae1719e9fca45a75d0e556658d20c8cf72dd4478be0f1c",
+    "recovery_copy.py": "e02af6e3063880e719d1912fa318376901ec2fb137f2ec796ff65ea9f52d3ade",
+    "rpc_recovery.py": "4311d1a6e72785d21f0dac673f8db1551d34f99f66190509dfd09cb8634bb1e0",
+    "runtime.py": "5a6d428d7afeb4d7ecdeea5ae6f837c928831dd6f02e56288fe83f22e95054e4",
+    "sim_driver.py": "d57865bee415fa0a0f35d506436779576d4469a6c8421179c05d5e23a3d9b41e",
+    "spool.py": "4db5e0cc11e3a16ef53f561ea650f498382cfdbfb7694a10e44c866569630df5",
+    "storage.py": "ab9a29a362c029b452f59654c78c5512bc3cde15b1854f50adcfe8b458fc6a64",
+    "telemetry.py": "79bf905f25904d979eed7036ae14c23ff118b8c1c7e4ea5d56e13371658352a3",
+    "timeline_feed.py": "b38f1bf80be84bec3a050f1bcf787a9ab2ca49984cac6e7fce32507c911ddaa9",
+    "witness.py": "dcc56d160b52b915598bf0a43c8f078cc568961f3e59608fc04183d0668d7975",
+    "worker.py": "529051ded98353db3737c8f9bdc7d35599460c688c2841aeb9d5b1b81a313843"
+  },
+  "native_cases_exercised": 70,
+  "kind_trace": {
+    "runs": [
+      {
+        "satellite": "SAT-A",
+        "booking": "3986effb-05b6-4a69-9b21-de26c17f6c8c",
+        "execution": "41763f81-1541-48b2-8218-ed3f115773d1",
+        "slot": 0,
+        "command": "76d96860-d4b5-48ba-a4c8-1f3407879c95",
+        "result": "SUCCEEDED",
+        "dss": "dss-a",
+        "revision": "3b499ef4c22790a59f64915044d4e850d4ee8c00",
+        "samples": 35,
+        "terminal": "FINISHED"
+      },
+      {
+        "satellite": "SAT-B",
+        "booking": "c5ca1c77-a699-4815-9a7f-12ce96333831",
+        "execution": "2b0e835b-6fa7-4402-a5d6-d2cec512bc17",
+        "slot": 1,
+        "command": "64578dbd-44ef-488c-936c-746451aa1db2",
+        "result": "SUCCEEDED",
+        "dss": "dss-b",
+        "revision": "3b499ef4c22790a59f64915044d4e850d4ee8c00",
+        "samples": 35,
+        "terminal": "FINISHED"
+      }
+    ],
+    "at": 1797165686290,
+    "namespace": "spell-v08-local-3976ea19",
+    "node": "obxqual2211-worker2",
+    "worker_network_denied": true,
+    "portal_network_allowed": true
+  },
+  "browser_package": [
+    {
+      "channel": "chrome",
+      "version": "158.0.8127.108",
+      "routes": 8,
+      "errors": 0
+    },
+    {
+      "channel": "msedge",
+      "version": "159.0.4402.55",
+      "routes": 8,
+      "errors": 0
+    }
+  ],
+  "offline_artifact_sha256": "e8da96033c08dfa8258bc499554f6e8d81f0206b802ba0efde80dfca42259f03",
+  "local_candidate_wheels": {
+    "openbexi_ide-1.2.2-py3-none-any.whl": "52451861609d6295cdcf29c5f2c2880a9427a3830c80b7b1fec9a746ffe8c2b3"
+  },
+  "source_hashes": {
+    "scripts/portal_compose.py": "b55ae921544083cd3157f5e26dd8f9d5a13f0180be44e6fce97bb15ba9772744",
+    "scripts/qualify_redesign.py": "7ab4334a25c1144baed4cd2d32b5cb29c4f9dde92052ae3026044c5bf7b8de57",
+    "scripts/qualify_portal_tls.py": "0ea81c0c89a2c11a71ef0b0cd7d1b8519bf82797778bf4bdd33755737ca38893",
+    "scripts/qualify_portal_recovery.py": "e42d27c66d9d0be02a0f4acc4bb29b760bbf16312d4eb4f1fbc0e00326096f51",
+    "scripts/qualify_portal_compose_storage.py": "7a8fcbce405182d9ecdb83bbef43b76428e608173b5e6e6e54a37fbae154fa36",
+    "tests/test_portal_recovery.py": "1223017f9339097c80d23c00090b0c0b858acf71a9fe2fb3a3995cd52f591e7b",
+    "scripts/qualify_redesign_browser.cjs": "cad2e64891244be9fb2d90043025577c9bfda43f2078361c04215fc7e12c2413",
+    "scripts/qualify_portal_package.cjs": "8a5c4d26e2b08d8ce1d3ad7723421e041ea4384d82ea30a9c5a031dbb204b119",
+    "scripts/qualify_portal_accessibility.cjs": "c37033005ee7a3dd0dc5b3d1970f88e2730f07f83aeeefd173f9d6f020bd17f6",
+    "scripts/qualify_portal_kind.py": "5a49b87328c96a90e40db6ca88a9669848026d285d00e75ab47e923362b614d4",
+    "scripts/renew_language_244.py": "8283c45b9e2d25987ef70ff5ace75d737e8da8cc386049cb5e71f571fc91d56c",
+    "scripts/install_language_244.py": "462a65eac886daa7881ec987f6a47538b42bb6a78bddcf26bbb65d7d292667a0",
+    "scripts/check_language_244.py": "5e7ff375ff76d1a720346e8a830994014ecdebb1f96325ad542f34be9f50c17e"
+  },
+  "reference_gate": {
+    "release": "v0.5",
+    "accepted": true,
+    "total": 763,
+    "counts": {
+      "QUALIFIED": 763
+    },
+    "open_rows": [],
+    "v0.6_dependency_satisfied": true,
+    "reports_renewed": 47,
+    "checks": 2157,
+    "verified_suites": 61,
+    "matrix_sha256": "6913bd5aa0d5efbf5d30783a61be69ec9720d31a845467b41d2e4365ad078117",
+    "language_sha256": "b8a008a9a806c1def03bce3ac2c04bec9a4e4e7099a870b3e66b24095e71b1c3",
+    "portal_matrix_sha256": "5374bb80aefba309fadba42af80e93b946367c14244a0bf6e2406823ca2e03a4"
+  },
+  "linux_pytest_summary": "1853 passed in 888.54s (0:14:48)",
+  "combined_audit": {
+    "accepted": false,
+    "reference_gate": true,
+    "worker": {
+      "execution": "004d40f7-9c3f-47d7-b04d-45b1204c4995",
+      "checks_sha256": "990ad909eebbc75b2422506cf1445a65f7b684ed91d4617ffd19c8c1a1be1433",
+      "total": 4,
+      "passed": 0,
+      "failures": {
+        "named-limit": "DriverException: Unqualified telemetry modifier: Limits ( unknown )",
+        "ranging": "TypeError: bad argument type for built-in operation",
+        "memory": "DriverException: DSS driver RPC failed ( StatusCode.FAILED_PRECONDITION )",
+        "scheduled-command": "DriverException: DSS driver RPC failed ( StatusCode.FAILED_PRECONDITION )"
+      }
+    }
+  }
+}

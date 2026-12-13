@@ -4,9 +4,8 @@ import argparse
 from collections import Counter
 import json
 from pathlib import Path
+import sys
 import time
-
-from playwright.sync_api import sync_playwright
 
 from qualify_spell_portal import BROWSERS, docker
 
@@ -321,6 +320,13 @@ def faults(pw, alice, args, report):
 
 
 def main():
+    if sys.argv[1:2] == ["--redesign"]:
+        from qualify_redesign import run_cases
+
+        del sys.argv[1]
+        raise SystemExit(run_cases())
+    from playwright.sync_api import sync_playwright
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--check",

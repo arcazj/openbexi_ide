@@ -1,0 +1,3768 @@
+{
+  "release": "SPELL v0.8",
+  "decision": "HOLD",
+  "full_v08_qualified": false,
+  "collected": "2026-12-13T00:15:11.291888+00:00",
+  "scope": "Local working tree. Focused reruns across incremental changes. No clean release claim.",
+  "versions": {
+    "openbexi_ide": "d349c52d57a79992c6e227a531af54f9c9a603d4",
+    "openbexi_spell_plugin": "6bb3edb39a56d74976642bce3ea131b18f7212d7",
+    "working_tree": true,
+    "service_image": "sha256:77579c771e97a6d523ecb8c147270b54cd3bbe1f7e3de473085a051d232b8ca2",
+    "worker_image": "sha256:489ff81aaa52ecbf09b4281499ed00f22fdd8b19e51e133a0202f2bbb6a40413",
+    "python": "3.13.15",
+    "os": "Windows-11-10.0.26300-SP0",
+    "docker": "29.10.1"
+  },
+  "paired_inputs": {
+    ".github/workflows/publish-unqualified.yml": "ac56d3d6b45e17ef073d67d8af5fffd65c0a30cbdc1b35eafe0d6022e632a4f5",
+    ".github/workflows/repository-verification.yml": "754b18322786c6593bbf290405d91c03a188e71f8959e0112635eb5a63e4b4f9",
+    ".github/workflows/v08-audit-storage.yml": "bd97b367500f0a4ec4b9fbadfa07303ea79aa44f3b5eb6eec2dd1c2b204c2058",
+    ".github/workflows/v08-compatibility.yml": "77ffc2271323c838bb426721a70751a6bb7debc94fe42b2c9a460ec33b2380e2",
+    ".github/workflows/v08-compose.yml": "637d019b43647552228c65fd8fac72d9f3c696e9ad39383ef37338500d8aea48",
+    ".github/workflows/v08-context-deadlines.yml": "07119c3c9c3375a3cd55b6af9af5d0740af1f29533235e641fc8bf780e39fe56",
+    ".github/workflows/v08-deadline-followup.yml": "33c9d3a7331b14ac5fc4f0a1f0f58535b258cd78f60d3c9ff2a0dcbe0fcac9fa",
+    ".github/workflows/v08-foundation-isolated.yml": "4974275ce10d8da115d7a60394efdb2c01c1c907b12129a3b23b9cad350eb789",
+    ".github/workflows/v08-kubernetes-kind.yml": "eaf6eeed4eef493556948a954e8fe9bae214bfbef8e9dd3b0cbeb05ef6bc781e",
+    ".github/workflows/v08-kubernetes-static.yml": "4d15b26b8f50d0d4218706d44bc2e0e046ee5f56b7a036baf99bf57f04fdbb79",
+    ".github/workflows/v08-lifecycle-reliability.yml": "36f54d9ba5df37d591ffb4b439a6849054733787afdddfc64d14b14bb9d0a31c",
+    ".github/workflows/v08-memory-comparison.yml": "6963f8659a273c24701f0d439213cbe4fa636d8e7a9b52f2b31ce4716f957d61",
+    ".github/workflows/v08-memory-observer.yml": "072d000bad7f98937791c5f7724ca5630daaa86aaa21eb73236edfd3f976452a",
+    ".github/workflows/v08-native-allocation-diagnostic.yml": "0c9027c12699a8a6561716b934244762ec86b3395758306801ee9cd77fb866ed",
+    ".github/workflows/v08-native-endurance-stage.yml": "43ba03be965143c48fbae65b875fb91cef2a587690aa1fa008b3e700e71c6d59",
+    ".github/workflows/v08-qualification-resume.yml": "ca9aff26ea72ad32b49236de323f4f53ac63284dc006e3d65e5ef113ada49d1f",
+    ".github/workflows/v08-server-foundation.yml": "2e88abfe1abcdea11dad56cc3c972cd5128a7eae9196e5a9c7d9c720d56231f9",
+    ".github/workflows/v08-supply-chain.yml": "542c4357f0e89c5e614133cd695f16eb86e02946f88bc3dde3c23866930e6993",
+    "build-requirements.lock": "d1ff29fc884cbcbf907784faf5366752f6f4046acdc9196c40aa5b3a96f45e96",
+    "docs/v0.8/IDE_PAIR.json": "c2ea5fc409e15b7d13f7e491bc158c2126f59d8686d72056ab0e08a8775f0f47",
+    "docs/v0.8/RELEASE_GATES.json": "63b9a258307bdfb8bef070bf43a0cdb7c024f3f8919f93a6251a9056c0ead4de",
+    "requirements-kafka.lock": "7dd11f8a475b64ad9c4d09ebbcf8c363cb4389cc743569bb6955c7b6273ce71c",
+    "server/requirements-browser.lock": "091483dc5e8dde6259fea4ae37761b44178d7419a107938e639e54d5cdeca693",
+    "server/requirements-test.lock": "b8d6a4d4467fffaf0804418a7bf18ecbfbd78de90bf2e3ca3298c182c397cedf"
+  },
+  "files": {
+    ".qualification/mission-v08/wheels/openbexi_ide-1.2.2-py3-none-any.whl": "1f4f171a26fdffc942b5af90499a837a9cbba41a508637d5f0dbee61f5d58b73",
+    "build-requirements.lock": "d1ff29fc884cbcbf907784faf5366752f6f4046acdc9196c40aa5b3a96f45e96",
+    "dist/SPELL-portal-offline-v0.8.zip": "73b96ea5cd317604563b16a7f0b42ad9622e2395ae65e9a966984199e57c9bae",
+    "pyproject.toml": "1fada967743deb4b98e71e9c9dc90ab6b56cd34461d5e82c7b2fc46e6a8cd077",
+    "requirements-windows-cp313.lock": "00d3ebec190f98c943bd3018bd4c56c560f9a8699ee1881d3bc3543665cc5ae8",
+    "requirements-windows-installer.lock": "6e8991bfdc315202039f40e4939cf8b66ece553edfd27875e5dbdbd844cadbe2",
+    "scripts/package_spell_offline.py": "6306a04d9683738a5432e45bff6cc190a0ebdfbacf4498d78421d67cf0a89e80",
+    "scripts/portal_compose.py": "d49a3a705a648e4ebd5f6462dc0cec800e170de1d46ad8642d789f657614634d",
+    "scripts/portal_kind_client.py": "2b97485d7938829142c7e15d04fc5864e083c07daee1a7cc051f29df37418887",
+    "scripts/portal_storage_probe.py": "89d5eb76be0fc7b56c5f46612ef751d2f70f770c6ccdfea6f1db1e170c8e7dd8",
+    "scripts/portal_witness.py": "fa612fc4733e405d8a8da4a353cc86445641fff11c8f3ec58bbfd0dc43c7d3ad",
+    "scripts/probe_redesign_adapter.py": "81a0e64e976accd53831ff7312259b2c994b31bdeb542dd279eec4dabb834fb4",
+    "scripts/qualify_maneuvers.py": "c9af3085d11e679e0dd15cca5a0c843dce0b22189a72dd0da5c94526eccc22d9",
+    "scripts/qualify_portal_accessibility.cjs": "0cf303dcb3e6d0147099cd28e3d56f4603e3001b15b71e1a2c055e6e3e5a668d",
+    "scripts/qualify_portal_kind.py": "ad957c47fafee0545aa71b2553563d870d5b2455a9e658e720657f7a7d19e58e",
+    "scripts/qualify_portal_package.cjs": "316ffb9a47c6f918b191a5de21e135621060f3744dbda42bff9857d050def392",
+    "scripts/qualify_portal_recovery.py": "d74bc4ef5c25f7062a30ad3b83b2c48e505da95361fa717de1491f5fb3704aee",
+    "scripts/qualify_portal_telemetry.cjs": "6a71aeaf2faa67da427ec7172ed06f218216e166fd6e6851951752966f072bb5",
+    "scripts/qualify_portal_tls.py": "72292799d60e246ab36e85159d8b341bd41324de0b096b590b3335963b1506ac",
+    "scripts/qualify_redesign.py": "8367f59613d8aca688d6485a45881bc9675687088a35aafbc8a66d3fdecb3d1d",
+    "scripts/qualify_redesign_browser.cjs": "8818916fb717eabda5de3cafd55145776cc10c1f0d13cc53e9009cd3fd9722b6",
+    "scripts/qualify_redesign_foundation.ps1": "f6d5de480a98daca3b6ef8d7b436cd4a86d32cceaf788e742ad5d35287fc2658",
+    "scripts/qualify_redesign_reply.py": "f8cb1e8c2331adf1e645bcc4d639a308063722e52d0b520627910f2e15ef92d0",
+    "scripts/report_portal_missions.py": "58c41d7994e5d05adb670ad183e2a51201e0a641d087a9b2e7da080204a3411f",
+    "src/openbexi_portal/__init__.py": "518d05c8560edc51644b437759a76aaf0f6fdee6657b7348a18ede630acce2c3",
+    "src/openbexi_portal/__main__.py": "8b219c3cc8fb178fac0b67f0bdcf4906cbc4a5056828872f381cf069639c05c3",
+    "src/openbexi_portal/bin/spell-native": "00bfa035e8752d0652196c27383df2722222c05bdd22fa6681feee4d2da0ae78",
+    "src/openbexi_portal/context_rpc.py": "44620b720bb9a3919204b3dc293ea4acb2a14dcd7368396aa05cc65710204548",
+    "src/openbexi_portal/exercises.py": "c6ebc9ef6ed0452678f62f6d286b49cf785f88f7cc3eb5b943cb9bf5dff7997a",
+    "src/openbexi_portal/mission_dss.py": "7cc0cce483b0454bf49fdf5a16874245d1bf855d2cbf29f19d0177937327cd9c",
+    "src/openbexi_portal/operations.py": "93a7d3423f8b5f231d2c87a52f443c812cc9795c2c680ea1ccc32046e6deb381",
+    "src/openbexi_portal/runtime.py": "ac16267fddc8a2879c26e433b18da5eae463446053d75e0f901f4eaad95689be",
+    "src/openbexi_portal/sim_driver.py": "258cda785da723a05d8085c371ccdf9d0ae976030dca56aa91ee13414cd59cc1",
+    "src/openbexi_portal/spool.py": "4db5e0cc11e3a16ef53f561ea650f498382cfdbfb7694a10e44c866569630df5",
+    "src/openbexi_portal/storage.py": "49583c17f8eb7833103ba1cc5b869eee2e4ceb29c012e6d92f5808d0bd8d31e1",
+    "src/openbexi_portal/telemetry.py": "79bf905f25904d979eed7036ae14c23ff118b8c1c7e4ea5d56e13371658352a3",
+    "src/openbexi_portal/web/app.css": "1336f77692333002e9017c558d2e19d00cfce3728062fbb0998655404c802118",
+    "src/openbexi_portal/web/app.js": "28fdd39ea87879b13f09def95d92ea5b2923503e41c2bd3cf283696dc8dc39be",
+    "src/openbexi_portal/web/index.html": "90eea0ce15b0e2aab1a03a1d0d9137ce8702bf4345b3fce943d0522883fb05d3",
+    "src/openbexi_portal/web/timeline.js": "570d46e152bf74f3af67e18ffb6ae1f878425c0f1f9e864a7f38d0fc450282d8",
+    "src/openbexi_portal/web/workspaces.js": "19a7866dc88775074eadba7eff3daf90240fc0e088a52830f19a0af7a9fee375",
+    "src/openbexi_portal/witness.py": "95e633b3d6513b362fde43044663651830fd6f891311550ce80c2deae1dd749f",
+    "src/openbexi_portal/worker.py": "0b185938774f7e3f2a8618a999dfb5d89018a429dc6dc756d0b4535eb0530d8e",
+    "src/openbexi_timeline_resolver/__init__.py": "cfbbb87d91a60789d5b417adb31da4d9d9b44c94d9ff6f48cfa5a2e7f1acd297",
+    "src/openbexi_timeline_resolver/planning.py": "5175d2e0c01d4058fdcb60fdcc36503ecbd3dd7b2bda9dd360087b17a9f30e52",
+    "src/openbexi_timeline_resolver/scenarios.py": "c5de29685923570857c666b1ec65e27ae640303cff1c534c64a3f5ae4b36d11b",
+    "tests/test_portal_missions.py": "381e67b0b3b63e137941b714a49fdbbcf5ed0d44baa13b785801b0fe97d9d221",
+    "tests/test_portal_redesign.py": "c570ded80703bf587e935e14fd0a9fbe0a4ce2f59cb576f38745df4bfbaabbb6"
+  },
+  "tests": {
+    "linux/local.xml": {
+      "tests": 1847,
+      "failed": 1,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 855.16,
+      "sha256": "33ea55ceb5a4701ba96f9bef8e6688e4ac54317a74842bb3f677694875d407f9",
+      "failures": [
+        "test_three_ten_request_bursts_keep_original_receipts_and_no_busy_loss[2]"
+      ]
+    },
+    "linux/drivers.xml": {
+      "tests": 52,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 38.432,
+      "sha256": "1a734fe497a1bdd1350925fc3c84144e0ab9c48341f5afebd259562ac9df12f6",
+      "failures": []
+    },
+    "windows.xml": {
+      "tests": 351,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 23,
+      "seconds": 1117.593,
+      "sha256": "b6ef68f69f2089ee4b6dd7aedc2f5a75855114e6f4ddabaae9f0531eb8c054d1",
+      "failures": []
+    },
+    "platform-skips.xml": {
+      "tests": 23,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 1.974,
+      "sha256": "7980b10cb510141d5671bfe1228446ff60ee8afc43e68b498eacc1796523fdb3",
+      "failures": []
+    },
+    "focused.xml": {
+      "tests": 42,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 21.062,
+      "sha256": "31cd9f0b7e86d28e79b4348a80245514bb0c21f70ad7d19b8401f4b728062025",
+      "failures": []
+    },
+    "compatibility.xml": {
+      "tests": 241,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 218.391,
+      "sha256": "eb30765cd4b5784d3f47aee4eb9e365b10afd5768638fd576091dcd7cfef4278",
+      "failures": []
+    }
+  },
+  "preflight": {
+    "schema": "openbexi.v08.publication-preflight/1",
+    "version": "0.8.0",
+    "candidate_commit": "6bb3edb39a56d74976642bce3ea131b18f7212d7",
+    "ide_commit": "8180b2a2cfc294f29b8327950a2e4d68b52356f0",
+    "full_v08_qualified": false,
+    "eligible_for_publication": false,
+    "publication_performed": false,
+    "failures": [
+      "Candidate has tracked or untracked runtime source changes"
+    ],
+    "gates": {
+      "services": {
+        "qualified": false,
+        "errors": [
+          "Two satellite Contexts and admission passed. The full Listener partition, stale registry and concurrent alias/version matrix remains open."
+        ]
+      },
+      "native_family": {
+        "qualified": false,
+        "errors": [
+          "The original native acceptance prerequisites failed on the candidate. Both original one-hour scenarios require passing five-minute runs with complete process and resource evidence."
+        ]
+      },
+      "compatibility": {
+        "qualified": false,
+        "errors": [
+          "All four preserved negative adapter cases failed again with the delivered worker and client. Complete all four original dimensions for every one of the 763 requirements."
+        ]
+      },
+      "driver_faults": {
+        "qualified": false,
+        "errors": [
+          "The two-second command bursts failed again. Verify the original deadlines, on-time acknowledgments and uncertain-effect recovery on the delivered driver under the required concurrent load."
+        ]
+      },
+      "ide_browser": {
+        "qualified": false,
+        "errors": [
+          "The browser simulator workflow passed. Project-level IntelliJ IDEA and PyCharm Run/Debug, and the remaining desktop developer acceptance on the delivery pair, have no current receipts."
+        ]
+      },
+      "compose": {
+        "qualified": false,
+        "errors": [
+          "The live Compose operator and capacity profiles passed. Complete the deployment-wide Listener/worker loss and egress-denial matrix, durable storage restore and native TC-effect settlement."
+        ]
+      },
+      "kubernetes": {
+        "qualified": false,
+        "errors": [
+          "The available KinD nodes share one Docker host. A representative enforced-NetworkPolicy cluster, multi-host faults, admission, drain and upgrade evidence are outstanding."
+        ]
+      },
+      "recovery": {
+        "qualified": false,
+        "errors": [
+          "Scheduler restart, controller fencing and public DSS outage passed locally. Verify independent multi-host state restoration, authority fencing and native effect settlement."
+        ]
+      },
+      "security": {
+        "qualified": false,
+        "errors": [
+          "Independent implemented-system review and release-owner disposition of outstanding advisories are pending for these images."
+        ]
+      },
+      "ci": {
+        "qualified": false,
+        "errors": [
+          "The full Linux regression exceeded the original 600-second budget and returned failures. Hosted mandatory jobs on the local candidate pair remain outstanding."
+        ]
+      },
+      "packaging": {
+        "qualified": false,
+        "errors": [
+          "Installed wheel hashes and offline assets passed locally. Fresh stable distribution and release publication require every mandatory gate and the independent review."
+        ]
+      }
+    },
+    "qualification_checkout_commit": "6bb3edb39a56d74976642bce3ea131b18f7212d7"
+  },
+  "training": {
+    "time": "2026-12-13T00:12:32.243423+00:00",
+    "runs": [
+      {
+        "id": "3df58bcc-6df2-4d6c-a876-e4445a71f6b8",
+        "satellite": "SAT-A",
+        "name": "maneuver_checkout",
+        "execution": "b9507285-894c-4a76-ab1a-fffb423083f8",
+        "revision": "edc3ba0a386172b066697a15e0f66831d4a2fcca",
+        "endpoint": "dss-a",
+        "commands": 2,
+        "status": "FINISHED",
+        "samples": 78,
+        "checks": [
+          "Read",
+          "Read",
+          "Satisfied",
+          "Satisfied",
+          "Satisfied",
+          "Satisfied",
+          "Read"
+        ]
+      },
+      {
+        "id": "b0e511eb-8ac1-48e3-be59-21ccf6711ee3",
+        "satellite": "SAT-B",
+        "name": "survey_sweep",
+        "execution": "8cac2180-6734-4911-be23-17d372dab5d4",
+        "revision": "5da0a56254bd4fb539f37f49031b0a80c0c0c3d6",
+        "endpoint": "dss-b",
+        "commands": 4,
+        "status": "FINISHED",
+        "samples": 90,
+        "checks": [
+          "Read",
+          "Read",
+          "Read",
+          "Satisfied",
+          "Satisfied",
+          "Satisfied",
+          "Satisfied",
+          "Satisfied",
+          "Satisfied",
+          "Satisfied"
+        ]
+      },
+      {
+        "id": "a5d863a0-f43a-4d59-a631-55fe0f389788",
+        "satellite": "SAT-A",
+        "name": "lock_recovery",
+        "execution": "f744e5c7-4aa4-4215-ac1e-a502bf3ba00c",
+        "revision": "f7c45b8e72da181f765171037333bfb455afc28c",
+        "endpoint": "test-dss-a",
+        "commands": 1,
+        "status": "FINISHED",
+        "samples": 27,
+        "checks": [
+          "Read",
+          "Timed out",
+          "Satisfied",
+          "Satisfied",
+          "Read"
+        ]
+      }
+    ],
+    "replay_after_restart": true,
+    "browser": {
+      "id": "0e61b226-3c4c-4b4e-812d-f15e1d837149",
+      "execution": "5ecae1a5-b952-4a4d-957c-80b4cd039db3",
+      "revision": "edc3ba0a386172b066697a15e0f66831d4a2fcca",
+      "utc": "2026-12-13T00:10:52.800Z",
+      "executor": "159.0.4402.55",
+      "monitor": "158.0.8127.108",
+      "observed": 80.58,
+      "frames": [
+        59,
+        59
+      ],
+      "checks": [
+        {
+          "line": 7,
+          "name": "TM.POWER.SAFE_MODE",
+          "status": "Read",
+          "count": 1
+        },
+        {
+          "line": 9,
+          "name": "TM.AOCS.ANGLE",
+          "status": "Read",
+          "count": 1
+        },
+        {
+          "line": 12,
+          "name": "TM.AOCS.PROGRESS",
+          "status": "Satisfied",
+          "count": 36
+        },
+        {
+          "line": 13,
+          "name": "TM.AOCS.ERROR",
+          "status": "Satisfied",
+          "count": 2
+        },
+        {
+          "line": 14,
+          "name": "TM.AOCS.STATUS",
+          "status": "Satisfied",
+          "count": 4
+        },
+        {
+          "line": 18,
+          "name": "TM.AOCS.STATUS",
+          "status": "Satisfied",
+          "count": 33
+        },
+        {
+          "line": 19,
+          "name": "TM.AOCS.ANGLE",
+          "status": "Read",
+          "count": 1
+        }
+      ],
+      "effects": 2,
+      "errors": []
+    }
+  },
+  "service_runs": {
+    "ctrl1": {
+      "case": "setup",
+      "utc": "2026-12-12T23:42:08.329448+00:00",
+      "seed": "e740b5",
+      "project": "spell-redesign-check-mission",
+      "base": "http://127.0.0.1:19461",
+      "tests": [
+        "UI-03",
+        "CTRL-07",
+        "OPS-01",
+        "OPS-02",
+        "OPS-03",
+        "CTRL-09"
+      ],
+      "command": [
+        "python",
+        "-B",
+        "scripts/qualify_redesign.py",
+        "--project",
+        "spell-redesign-check-mission",
+        "--port",
+        "19461",
+        "--output",
+        ".qualification/mission-v08/ctrl1",
+        "--cases",
+        "UI-03",
+        "CTRL-07",
+        "OPS-01",
+        "OPS-02",
+        "OPS-03",
+        "CTRL-09"
+      ]
+    },
+    "candidate": {
+      "case": "setup",
+      "utc": "2026-12-12T23:51:12.250944+00:00",
+      "seed": "7aebc0",
+      "project": "spell-redesign-check-qualification",
+      "base": "http://127.0.0.1:19465",
+      "tests": [
+        "CTRL-06",
+        "RUN-01",
+        "RUN-02",
+        "RUN-03",
+        "RUN-04",
+        "RUN-07",
+        "RUN-08",
+        "RUN-09",
+        "RUN-10",
+        "DSS-01",
+        "DSS-02",
+        "DSS-03",
+        "DSS-04",
+        "UI-03",
+        "UI-04",
+        "CTRL-02",
+        "CTRL-03",
+        "CTRL-04",
+        "CTRL-01",
+        "CTRL-05",
+        "CTRL-09",
+        "DEV-01",
+        "DEV-02",
+        "DEV-03",
+        "DEV-04",
+        "ADM-01",
+        "ADM-02",
+        "OPS-01",
+        "OPS-02",
+        "OPS-03",
+        "OPS-04",
+        "CTRL-07"
+      ],
+      "command": [
+        "python",
+        "-B",
+        "scripts/qualify_redesign.py",
+        "--project",
+        "spell-redesign-check-qualification",
+        "--port",
+        "19465",
+        "--output",
+        ".qualification/mission-v08/candidate",
+        "--cases",
+        "CTRL-06",
+        "RUN-01",
+        "RUN-02",
+        "RUN-03",
+        "RUN-04",
+        "RUN-07",
+        "RUN-08",
+        "RUN-09",
+        "RUN-10",
+        "DSS-01",
+        "DSS-02",
+        "DSS-03",
+        "DSS-04",
+        "UI-03",
+        "UI-04",
+        "CTRL-02",
+        "CTRL-03",
+        "CTRL-04",
+        "CTRL-01",
+        "CTRL-05",
+        "CTRL-09",
+        "DEV-01",
+        "DEV-02",
+        "DEV-03",
+        "DEV-04",
+        "ADM-01",
+        "ADM-02",
+        "OPS-01",
+        "OPS-02",
+        "OPS-03",
+        "OPS-04",
+        "CTRL-07"
+      ]
+    },
+    "ctrl2": {
+      "case": "setup",
+      "utc": "2026-12-12T23:52:57.436330+00:00",
+      "seed": "54fcc6",
+      "project": "spell-redesign-check-mission",
+      "base": "http://127.0.0.1:19461",
+      "tests": [
+        "UI-03",
+        "CTRL-07",
+        "OPS-01",
+        "OPS-02",
+        "OPS-03",
+        "CTRL-09"
+      ],
+      "command": [
+        "python",
+        "-B",
+        "scripts/qualify_redesign.py",
+        "--project",
+        "spell-redesign-check-mission",
+        "--port",
+        "19461",
+        "--output",
+        ".qualification/mission-v08/ctrl2",
+        "--cases",
+        "UI-03",
+        "CTRL-07",
+        "OPS-01",
+        "OPS-02",
+        "OPS-03",
+        "CTRL-09"
+      ]
+    },
+    "ack": {
+      "case": "setup",
+      "utc": "2026-12-12T23:56:13.985700+00:00",
+      "seed": "e47935",
+      "project": "spell-redesign-check-ack-mission",
+      "base": "http://127.0.0.1:19464",
+      "tests": [
+        "RUN-06",
+        "RUN-05"
+      ],
+      "command": [
+        "python",
+        "-B",
+        "scripts/qualify_redesign.py",
+        "--project",
+        "spell-redesign-check-ack-mission",
+        "--port",
+        "19464",
+        "--output",
+        ".qualification/mission-v08/ack",
+        "--cases",
+        "RUN-06",
+        "RUN-05"
+      ]
+    },
+    "waves": {
+      "case": "setup",
+      "utc": "2026-12-12T23:58:44.406306+00:00",
+      "seed": "ffb62f",
+      "project": "spell-redesign-check-waves",
+      "base": "http://127.0.0.1:19466",
+      "tests": [
+        "CTRL-06"
+      ],
+      "command": [
+        "python",
+        "-B",
+        "scripts/qualify_redesign.py",
+        "--project",
+        "spell-redesign-check-waves",
+        "--port",
+        "19466",
+        "--output",
+        ".qualification/mission-v08/waves",
+        "--cases",
+        "CTRL-06"
+      ]
+    },
+    "waves2": {
+      "case": "setup",
+      "utc": "2026-12-13T00:00:31.002703+00:00",
+      "seed": "7ec947",
+      "project": "spell-redesign-check-waves",
+      "base": "http://127.0.0.1:19466",
+      "tests": [
+        "CTRL-06",
+        "RUN-01"
+      ],
+      "command": [
+        "python",
+        "-B",
+        "scripts/qualify_redesign.py",
+        "--project",
+        "spell-redesign-check-waves",
+        "--port",
+        "19466",
+        "--output",
+        ".qualification/mission-v08/waves2",
+        "--cases",
+        "CTRL-06",
+        "RUN-01"
+      ]
+    },
+    "recovery-final": {
+      "case": "setup",
+      "utc": "2026-12-13T00:02:20.650939+00:00",
+      "seed": "3e3eed",
+      "project": "spell-redesign-check-mission",
+      "base": "http://127.0.0.1:19461",
+      "tests": [
+        "ADM-02",
+        "OPS-01",
+        "OPS-02",
+        "OPS-03",
+        "OPS-04",
+        "CTRL-07"
+      ],
+      "command": [
+        "python",
+        "-B",
+        "scripts/qualify_redesign.py",
+        "--project",
+        "spell-redesign-check-mission",
+        "--port",
+        "19461",
+        "--output",
+        ".qualification/mission-v08/recovery-final",
+        "--cases",
+        "ADM-02",
+        "OPS-01",
+        "OPS-02",
+        "OPS-03",
+        "OPS-04",
+        "CTRL-07"
+      ]
+    },
+    "waves3": {
+      "case": "setup",
+      "utc": "2026-12-13T00:03:59.950977+00:00",
+      "seed": "b82e72",
+      "project": "spell-redesign-check-waves",
+      "base": "http://127.0.0.1:19466",
+      "tests": [
+        "CTRL-06",
+        "ADM-02",
+        "OPS-01",
+        "OPS-02",
+        "OPS-03",
+        "OPS-04",
+        "CTRL-07"
+      ],
+      "command": [
+        "python",
+        "-B",
+        "scripts/qualify_redesign.py",
+        "--project",
+        "spell-redesign-check-waves",
+        "--port",
+        "19466",
+        "--output",
+        ".qualification/mission-v08/waves3",
+        "--cases",
+        "CTRL-06",
+        "ADM-02",
+        "OPS-01",
+        "OPS-02",
+        "OPS-03",
+        "OPS-04",
+        "CTRL-07"
+      ]
+    },
+    "targetfinal": {
+      "case": "setup",
+      "utc": "2026-12-13T00:08:43.838615+00:00",
+      "seed": "f9dfb4",
+      "project": "spell-redesign-check-end",
+      "base": "http://127.0.0.1:19467",
+      "tests": [
+        "ADM-02",
+        "OPS-01",
+        "OPS-02",
+        "OPS-03",
+        "OPS-04",
+        "CTRL-07"
+      ],
+      "command": [
+        "python",
+        "-B",
+        "scripts/qualify_redesign.py",
+        "--project",
+        "spell-redesign-check-end",
+        "--port",
+        "19467",
+        "--output",
+        ".qualification/mission-v08/targetfinal",
+        "--cases",
+        "ADM-02",
+        "OPS-01",
+        "OPS-02",
+        "OPS-03",
+        "OPS-04",
+        "CTRL-07"
+      ]
+    },
+    "loss": {
+      "case": "setup",
+      "utc": "2026-12-13T00:10:13.547042+00:00",
+      "seed": "0615e3",
+      "project": "spell-redesign-check-end",
+      "base": "http://127.0.0.1:19467",
+      "tests": [
+        "CTRL-07"
+      ],
+      "command": [
+        "python",
+        "-B",
+        "scripts/qualify_redesign.py",
+        "--project",
+        "spell-redesign-check-end",
+        "--port",
+        "19467",
+        "--output",
+        ".qualification/mission-v08/loss",
+        "--cases",
+        "CTRL-07"
+      ]
+    },
+    "ack2": {
+      "case": "setup",
+      "utc": "2026-12-13T00:10:51.888649+00:00",
+      "seed": "cef653",
+      "project": "spell-redesign-check-ack-mission",
+      "base": "http://127.0.0.1:19464",
+      "tests": [
+        "RUN-05"
+      ],
+      "command": [
+        "python",
+        "-B",
+        "scripts/qualify_redesign.py",
+        "--project",
+        "spell-redesign-check-ack-mission",
+        "--port",
+        "19464",
+        "--output",
+        ".qualification/mission-v08/ack2",
+        "--cases",
+        "RUN-05"
+      ]
+    }
+  },
+  "earlier_browser_failures": [
+    {
+      "receipt": "browsers1",
+      "case": "UI-05",
+      "browser": "msedge",
+      "error": "locator.click: Timeout 5500ms exceeded."
+    },
+    {
+      "receipt": "browsers3",
+      "case": "RUN-01",
+      "browser": "msedge",
+      "error": "locator.waitFor: Timeout 16500ms exceeded."
+    },
+    {
+      "receipt": "browsers3",
+      "case": "RUN-01",
+      "browser": "chrome",
+      "error": "AssertionError [ERR_ASSERTION]: Immediate tab closed after dispatch, see timing receipts"
+    },
+    {
+      "receipt": "browsers4",
+      "case": "RUN-01",
+      "browser": "msedge",
+      "error": "Error: book returned 400 invalid_schedule"
+    },
+    {
+      "receipt": "browsers4",
+      "case": "RUN-01",
+      "browser": "chrome",
+      "error": "Error: 8de4323f-bef2-4861-9814-4ca698558f5c expected RUNNING observed Missed undefined"
+    }
+  ],
+  "cases": {
+    "UI-01": {
+      "trigger": "Open every route directly from the standalone build with a clean profile, no network, no server and no prior cache. Reload each URL.",
+      "expected": "All page layouts, local assets, sample data and navigation work. Live actions remain disabled. No login certificate error blocks page rendering.",
+      "services": [],
+      "browser": {
+        "msedge": {
+          "id": "UI-01",
+          "browser": "msedge",
+          "version": "159.0.4402.55",
+          "at": "2026-12-12T23:55:00.214Z",
+          "observed": [
+            "SPELL portal",
+            "SPELL portal",
+            "Timeline · SPELL portal",
+            "Timeline · SPELL portal",
+            "SPELL Development · SPELL portal",
+            "SPELL Development · SPELL portal",
+            "DSS · SPELL portal",
+            "DSS · SPELL portal",
+            "Admin · SPELL portal",
+            "Admin · SPELL portal",
+            "SPELL Executor · SPELL portal",
+            "SPELL Executor · SPELL portal",
+            "SPELL Monitor · SPELL portal",
+            "SPELL Monitor · SPELL portal",
+            "Test timeline · SPELL portal",
+            "Test timeline · SPELL portal"
+          ],
+          "result": "PASS"
+        },
+        "chrome": {
+          "id": "UI-01",
+          "browser": "chrome",
+          "version": "158.0.8127.108",
+          "at": "2026-12-12T23:56:30.902Z",
+          "observed": [
+            "SPELL portal",
+            "SPELL portal",
+            "Timeline · SPELL portal",
+            "Timeline · SPELL portal",
+            "SPELL Development · SPELL portal",
+            "SPELL Development · SPELL portal",
+            "DSS · SPELL portal",
+            "DSS · SPELL portal",
+            "Admin · SPELL portal",
+            "Admin · SPELL portal",
+            "SPELL Executor · SPELL portal",
+            "SPELL Executor · SPELL portal",
+            "SPELL Monitor · SPELL portal",
+            "SPELL Monitor · SPELL portal",
+            "Test timeline · SPELL portal",
+            "Test timeline · SPELL portal"
+          ],
+          "result": "PASS"
+        }
+      },
+      "package": [
+        {
+          "channel": "chrome",
+          "version": "158.0.8127.108",
+          "routes": [
+            "portal",
+            "timeline",
+            "development",
+            "dss",
+            "admin",
+            "executor",
+            "monitor",
+            "test-timeline"
+          ],
+          "errors": [],
+          "liveCatalog": [
+            "commissioningSAT-A · 7fef1f13 · automaticDelivered simulator example",
+            "status_checkSAT-A · 9b3d544f · manualDelivered simulator example",
+            "maneuver_checkoutSAT-A · d3bd34e4 · automaticPoint off axis, verify stable lock, then ask about the return leg.",
+            "payload_enableSAT-A · 4b1e90ab · automaticDelivered simulator example",
+            "survey_sweepSAT-A · 4c8f7ac5 · manualRun a manual three-position survey and restore the original payload state.",
+            "pass_reportSAT-A · 06f02a7d · automaticDelivered simulator example",
+            "lock_recoverySAT-A · 14eec216 · automaticExercise a short timeout, then reacquire without repeating the command."
+          ],
+          "utc": "2026-12-13T00:13:23.471Z"
+        },
+        {
+          "channel": "msedge",
+          "version": "159.0.4402.55",
+          "routes": [
+            "portal",
+            "timeline",
+            "development",
+            "dss",
+            "admin",
+            "executor",
+            "monitor",
+            "test-timeline"
+          ],
+          "errors": [],
+          "liveCatalog": [
+            "commissioningSAT-A · 7fef1f13 · automaticDelivered simulator example",
+            "status_checkSAT-A · 9b3d544f · manualDelivered simulator example",
+            "maneuver_checkoutSAT-A · d3bd34e4 · automaticPoint off axis, verify stable lock, then ask about the return leg.",
+            "payload_enableSAT-A · 4b1e90ab · automaticDelivered simulator example",
+            "survey_sweepSAT-A · 4c8f7ac5 · manualRun a manual three-position survey and restore the original payload state.",
+            "pass_reportSAT-A · 06f02a7d · automaticDelivered simulator example",
+            "lock_recoverySAT-A · 14eec216 · automaticExercise a short timeout, then reacquire without repeating the command."
+          ],
+          "utc": "2026-12-13T00:13:25.316Z"
+        }
+      ],
+      "status": "PASS"
+    },
+    "UI-02": {
+      "trigger": "Edit and reopen an offline draft. Restore connectivity with a changed server revision and a different user.",
+      "expected": "No command or draft is silently submitted. Local and demonstration records stay separate. Review and conflict handling precede any import.",
+      "services": [],
+      "browser": {
+        "msedge": {
+          "id": "UI-02",
+          "browser": "msedge",
+          "version": "159.0.4402.55",
+          "at": "2026-12-12T23:55:02.308Z",
+          "observed": {
+            "local": "Reopened offline, reconnected as another account, compared conflicting source without upload.",
+            "serverRevision": "e7221e910406675a6e88df0e0b60755306674e8e"
+          },
+          "result": "PASS"
+        },
+        "chrome": {
+          "id": "UI-02",
+          "browser": "chrome",
+          "version": "158.0.8127.108",
+          "at": "2026-12-12T23:56:33.278Z",
+          "observed": {
+            "local": "Reopened offline, reconnected as another account, compared conflicting source without upload.",
+            "serverRevision": "86e09ee0086cb9e2df9b18586ca775b879227ec5"
+          },
+          "result": "PASS"
+        }
+      },
+      "status": "PASS"
+    },
+    "UI-03": {
+      "trigger": "Sign in as `openbexi` locally, rotate the password, test the previous password, then repeat with production settings.",
+      "expected": "The local initial login works. Production rejects the default password and accepts its unique credential. Full admin access remains available. No credentials appear in client assets, logs or URLs.",
+      "services": [
+        {
+          "receipt": "ctrl1",
+          "started": "2026-12-12T23:42:09.924414+00:00",
+          "setup": "spell-redesign-check-mission",
+          "seed": "e740b5",
+          "cleanup": "Dedicated project retained for inspection",
+          "actual": "Local initial password rotated, previous password denied, administrator restored in isolated test stack.",
+          "status": "BLOCKED",
+          "remaining": "Production credential checks require a separately deployed production service.",
+          "finished": "2026-12-12T23:42:10.731058+00:00"
+        },
+        {
+          "receipt": "ctrl2",
+          "started": "2026-12-12T23:53:00.532007+00:00",
+          "setup": "spell-redesign-check-mission",
+          "seed": "54fcc6",
+          "cleanup": "Dedicated project retained for inspection",
+          "actual": "Local initial password rotated, previous password denied, administrator restored in isolated test stack.",
+          "status": "BLOCKED",
+          "remaining": "Combine local rotation with the separate production-policy run in qualify_portal_tls.py.",
+          "finished": "2026-12-12T23:53:01.925505+00:00"
+        },
+        {
+          "receipt": "candidate",
+          "started": "2026-12-12T23:56:18.038946+00:00",
+          "setup": "spell-redesign-check-qualification",
+          "seed": "7aebc0",
+          "cleanup": "Dedicated project retained for inspection",
+          "actual": "Local initial password rotated, previous password denied, administrator restored in isolated test stack.",
+          "status": "BLOCKED",
+          "remaining": "Production credential checks require a separately deployed production service.",
+          "finished": "2026-12-12T23:56:19.677452+00:00"
+        }
+      ],
+      "browser": {
+        "msedge": {
+          "id": "UI-03",
+          "browser": "msedge",
+          "version": "159.0.4402.55",
+          "at": "2026-12-12T23:55:11.096Z",
+          "remaining": "Local rotation and the isolated TLS credential policy have separate API test receipts.",
+          "observed": "Certificate-free sign in with the local administrator",
+          "result": "BLOCKED"
+        },
+        "chrome": {
+          "id": "UI-03",
+          "browser": "chrome",
+          "version": "158.0.8127.108",
+          "at": "2026-12-12T23:56:44.979Z",
+          "remaining": "Local rotation and the isolated TLS credential policy have separate API test receipts.",
+          "observed": "Certificate-free sign in with the local administrator",
+          "result": "BLOCKED"
+        }
+      },
+      "tls": {
+        "case": "UI-03",
+        "utc": "2026-12-12T23:54:01.513751+00:00",
+        "profile": "isolated secure simulation",
+        "tls": "TLSv1.3",
+        "wss": 101,
+        "default_denied": true,
+        "rotation": true,
+        "old_session_denied": true,
+        "old_password_denied": true,
+        "unique_required": true,
+        "admin": true,
+        "assets_checked": 5,
+        "log_leak": false
+      },
+      "status": "PASS"
+    },
+    "UI-04": {
+      "trigger": "Open protected deep links as a restricted user. Revoke a role while two tabs are open and sign out.",
+      "expected": "Layouts remain accessible. Protected data, streams and mutations follow current permissions in every tab.",
+      "services": [
+        {
+          "receipt": "candidate",
+          "started": "2026-12-12T23:56:19.678385+00:00",
+          "setup": "spell-redesign-check-qualification",
+          "seed": "7aebc0",
+          "cleanup": "Dedicated project retained for inspection",
+          "actual": "Two independent sessions invalidated on role change. Out-of-scope reads and writes and signed-out requests rejected.",
+          "status": "PASS",
+          "remaining": "",
+          "finished": "2026-12-12T23:56:21.419497+00:00"
+        }
+      ],
+      "browser": {
+        "msedge": {
+          "id": "UI-04",
+          "browser": "msedge",
+          "version": "159.0.4402.55",
+          "at": "2026-12-12T23:55:11.188Z",
+          "observed": "Two restricted tabs returned to demo after revocation. SAT-B and administrative actions unavailable.",
+          "result": "PASS"
+        },
+        "chrome": {
+          "id": "UI-04",
+          "browser": "chrome",
+          "version": "158.0.8127.108",
+          "at": "2026-12-12T23:56:45.097Z",
+          "observed": "Two restricted tabs returned to demo after revocation. SAT-B and administrative actions unavailable.",
+          "result": "PASS"
+        }
+      },
+      "status": "PASS"
+    },
+    "UI-05": {
+      "trigger": "Compare both themes in both browsers at desktop and narrow widths and 200% zoom. Navigate using keyboard only.",
+      "expected": "Check contrast, focus, labels, dialog focus return, bar selection, both drawers, conflict text and fixed actions. No control is hidden by overflow.",
+      "services": [],
+      "browser": {
+        "msedge": {
+          "id": "UI-05",
+          "browser": "msedge",
+          "version": "159.0.4402.55",
+          "at": "2026-12-12T23:55:06.359Z",
+          "remaining": "Combine this viewport smoke test with the native zoom and keyboard checks in qualify_portal_accessibility.cjs.",
+          "observed": [
+            [
+              "",
+              1440,
+              "light"
+            ],
+            [
+              "",
+              1440,
+              "dark"
+            ],
+            [
+              "",
+              720,
+              "light"
+            ],
+            [
+              "",
+              720,
+              "dark"
+            ],
+            [
+              "",
+              390,
+              "light"
+            ],
+            [
+              "",
+              390,
+              "dark"
+            ],
+            [
+              "timeline",
+              1440,
+              "light"
+            ],
+            [
+              "timeline",
+              1440,
+              "dark"
+            ],
+            [
+              "timeline",
+              720,
+              "light"
+            ],
+            [
+              "timeline",
+              720,
+              "dark"
+            ],
+            [
+              "timeline",
+              390,
+              "light"
+            ],
+            [
+              "timeline",
+              390,
+              "dark"
+            ],
+            [
+              "development",
+              1440,
+              "light"
+            ],
+            [
+              "development",
+              1440,
+              "dark"
+            ],
+            [
+              "development",
+              720,
+              "light"
+            ],
+            [
+              "development",
+              720,
+              "dark"
+            ],
+            [
+              "development",
+              390,
+              "light"
+            ],
+            [
+              "development",
+              390,
+              "dark"
+            ],
+            [
+              "dss",
+              1440,
+              "light"
+            ],
+            [
+              "dss",
+              1440,
+              "dark"
+            ],
+            [
+              "dss",
+              720,
+              "light"
+            ],
+            [
+              "dss",
+              720,
+              "dark"
+            ],
+            [
+              "dss",
+              390,
+              "light"
+            ],
+            [
+              "dss",
+              390,
+              "dark"
+            ],
+            [
+              "admin",
+              1440,
+              "light"
+            ],
+            [
+              "admin",
+              1440,
+              "dark"
+            ],
+            [
+              "admin",
+              720,
+              "light"
+            ],
+            [
+              "admin",
+              720,
+              "dark"
+            ],
+            [
+              "admin",
+              390,
+              "light"
+            ],
+            [
+              "admin",
+              390,
+              "dark"
+            ],
+            [
+              "executor",
+              1440,
+              "light"
+            ],
+            [
+              "executor",
+              1440,
+              "dark"
+            ],
+            [
+              "executor",
+              720,
+              "light"
+            ],
+            [
+              "executor",
+              720,
+              "dark"
+            ],
+            [
+              "executor",
+              390,
+              "light"
+            ],
+            [
+              "executor",
+              390,
+              "dark"
+            ],
+            [
+              "monitor",
+              1440,
+              "light"
+            ],
+            [
+              "monitor",
+              1440,
+              "dark"
+            ],
+            [
+              "monitor",
+              720,
+              "light"
+            ],
+            [
+              "monitor",
+              720,
+              "dark"
+            ],
+            [
+              "monitor",
+              390,
+              "light"
+            ],
+            [
+              "monitor",
+              390,
+              "dark"
+            ],
+            [
+              "test-timeline",
+              1440,
+              "light"
+            ],
+            [
+              "test-timeline",
+              1440,
+              "dark"
+            ],
+            [
+              "test-timeline",
+              720,
+              "light"
+            ],
+            [
+              "test-timeline",
+              720,
+              "dark"
+            ],
+            [
+              "test-timeline",
+              390,
+              "light"
+            ],
+            [
+              "test-timeline",
+              390,
+              "dark"
+            ]
+          ],
+          "result": "BLOCKED"
+        },
+        "chrome": {
+          "id": "UI-05",
+          "browser": "chrome",
+          "version": "158.0.8127.108",
+          "at": "2026-12-12T23:56:39.594Z",
+          "remaining": "Combine this viewport smoke test with the native zoom and keyboard checks in qualify_portal_accessibility.cjs.",
+          "observed": [
+            [
+              "",
+              1440,
+              "light"
+            ],
+            [
+              "",
+              1440,
+              "dark"
+            ],
+            [
+              "",
+              720,
+              "light"
+            ],
+            [
+              "",
+              720,
+              "dark"
+            ],
+            [
+              "",
+              390,
+              "light"
+            ],
+            [
+              "",
+              390,
+              "dark"
+            ],
+            [
+              "timeline",
+              1440,
+              "light"
+            ],
+            [
+              "timeline",
+              1440,
+              "dark"
+            ],
+            [
+              "timeline",
+              720,
+              "light"
+            ],
+            [
+              "timeline",
+              720,
+              "dark"
+            ],
+            [
+              "timeline",
+              390,
+              "light"
+            ],
+            [
+              "timeline",
+              390,
+              "dark"
+            ],
+            [
+              "development",
+              1440,
+              "light"
+            ],
+            [
+              "development",
+              1440,
+              "dark"
+            ],
+            [
+              "development",
+              720,
+              "light"
+            ],
+            [
+              "development",
+              720,
+              "dark"
+            ],
+            [
+              "development",
+              390,
+              "light"
+            ],
+            [
+              "development",
+              390,
+              "dark"
+            ],
+            [
+              "dss",
+              1440,
+              "light"
+            ],
+            [
+              "dss",
+              1440,
+              "dark"
+            ],
+            [
+              "dss",
+              720,
+              "light"
+            ],
+            [
+              "dss",
+              720,
+              "dark"
+            ],
+            [
+              "dss",
+              390,
+              "light"
+            ],
+            [
+              "dss",
+              390,
+              "dark"
+            ],
+            [
+              "admin",
+              1440,
+              "light"
+            ],
+            [
+              "admin",
+              1440,
+              "dark"
+            ],
+            [
+              "admin",
+              720,
+              "light"
+            ],
+            [
+              "admin",
+              720,
+              "dark"
+            ],
+            [
+              "admin",
+              390,
+              "light"
+            ],
+            [
+              "admin",
+              390,
+              "dark"
+            ],
+            [
+              "executor",
+              1440,
+              "light"
+            ],
+            [
+              "executor",
+              1440,
+              "dark"
+            ],
+            [
+              "executor",
+              720,
+              "light"
+            ],
+            [
+              "executor",
+              720,
+              "dark"
+            ],
+            [
+              "executor",
+              390,
+              "light"
+            ],
+            [
+              "executor",
+              390,
+              "dark"
+            ],
+            [
+              "monitor",
+              1440,
+              "light"
+            ],
+            [
+              "monitor",
+              1440,
+              "dark"
+            ],
+            [
+              "monitor",
+              720,
+              "light"
+            ],
+            [
+              "monitor",
+              720,
+              "dark"
+            ],
+            [
+              "monitor",
+              390,
+              "light"
+            ],
+            [
+              "monitor",
+              390,
+              "dark"
+            ],
+            [
+              "test-timeline",
+              1440,
+              "light"
+            ],
+            [
+              "test-timeline",
+              1440,
+              "dark"
+            ],
+            [
+              "test-timeline",
+              720,
+              "light"
+            ],
+            [
+              "test-timeline",
+              720,
+              "dark"
+            ],
+            [
+              "test-timeline",
+              390,
+              "light"
+            ],
+            [
+              "test-timeline",
+              390,
+              "dark"
+            ]
+          ],
+          "result": "BLOCKED"
+        }
+      },
+      "keyboard": [
+        {
+          "browser": "msedge",
+          "theme": "light",
+          "viewport": [
+            1416,
+            858,
+            1
+          ],
+          "keyboard": true,
+          "violations": 0,
+          "modal_minimum_contrast": 6.68,
+          "incomplete": [
+            "aria-prohibited-attr",
+            "color-contrast"
+          ]
+        },
+        {
+          "browser": "msedge",
+          "theme": "dark",
+          "viewport": [
+            1416,
+            858,
+            1
+          ],
+          "keyboard": true,
+          "violations": 0,
+          "modal_minimum_contrast": 6.05,
+          "incomplete": [
+            "aria-prohibited-attr",
+            "color-contrast"
+          ]
+        },
+        {
+          "browser": "msedge",
+          "theme": "light",
+          "viewport": [
+            526,
+            858,
+            1
+          ],
+          "keyboard": true,
+          "violations": 0,
+          "modal_minimum_contrast": 6.68,
+          "incomplete": [
+            "aria-prohibited-attr",
+            "color-contrast"
+          ]
+        },
+        {
+          "browser": "msedge",
+          "theme": "dark",
+          "viewport": [
+            526,
+            858,
+            1
+          ],
+          "keyboard": true,
+          "violations": 0,
+          "modal_minimum_contrast": 6.05,
+          "incomplete": [
+            "aria-prohibited-attr",
+            "color-contrast"
+          ]
+        },
+        {
+          "browser": "msedge",
+          "theme": "light",
+          "viewport": [
+            708,
+            684,
+            2
+          ],
+          "keyboard": true,
+          "violations": 0,
+          "modal_minimum_contrast": 6.68,
+          "incomplete": [
+            "aria-prohibited-attr",
+            "color-contrast"
+          ]
+        },
+        {
+          "browser": "msedge",
+          "theme": "dark",
+          "viewport": [
+            708,
+            684,
+            2
+          ],
+          "keyboard": true,
+          "violations": 0,
+          "modal_minimum_contrast": 6.05,
+          "incomplete": [
+            "aria-prohibited-attr",
+            "color-contrast"
+          ]
+        },
+        {
+          "browser": "msedge",
+          "theme": "light",
+          "viewport": [
+            388,
+            684,
+            2
+          ],
+          "keyboard": true,
+          "violations": 0,
+          "modal_minimum_contrast": 6.68,
+          "incomplete": [
+            "aria-prohibited-attr",
+            "color-contrast"
+          ]
+        },
+        {
+          "browser": "msedge",
+          "theme": "dark",
+          "viewport": [
+            388,
+            684,
+            2
+          ],
+          "keyboard": true,
+          "violations": 0,
+          "modal_minimum_contrast": 6.05,
+          "incomplete": [
+            "aria-prohibited-attr",
+            "color-contrast"
+          ]
+        },
+        {
+          "browser": "chrome",
+          "theme": "light",
+          "viewport": [
+            1424,
+            855,
+            1
+          ],
+          "keyboard": true,
+          "violations": 0,
+          "modal_minimum_contrast": 6.68,
+          "incomplete": [
+            "aria-prohibited-attr",
+            "color-contrast"
+          ]
+        },
+        {
+          "browser": "chrome",
+          "theme": "dark",
+          "viewport": [
+            1424,
+            855,
+            1
+          ],
+          "keyboard": true,
+          "violations": 0,
+          "modal_minimum_contrast": 6.05,
+          "incomplete": [
+            "aria-prohibited-attr",
+            "color-contrast"
+          ]
+        },
+        {
+          "browser": "chrome",
+          "theme": "light",
+          "viewport": [
+            534,
+            855,
+            1
+          ],
+          "keyboard": true,
+          "violations": 0,
+          "modal_minimum_contrast": 6.68,
+          "incomplete": [
+            "aria-prohibited-attr",
+            "color-contrast"
+          ]
+        },
+        {
+          "browser": "chrome",
+          "theme": "dark",
+          "viewport": [
+            534,
+            855,
+            1
+          ],
+          "keyboard": true,
+          "violations": 0,
+          "modal_minimum_contrast": 6.05,
+          "incomplete": [
+            "aria-prohibited-attr",
+            "color-contrast"
+          ]
+        },
+        {
+          "browser": "chrome",
+          "theme": "light",
+          "viewport": [
+            712,
+            682,
+            2
+          ],
+          "keyboard": true,
+          "violations": 0,
+          "modal_minimum_contrast": 6.68,
+          "incomplete": [
+            "aria-prohibited-attr",
+            "color-contrast"
+          ]
+        },
+        {
+          "browser": "chrome",
+          "theme": "dark",
+          "viewport": [
+            712,
+            682,
+            2
+          ],
+          "keyboard": true,
+          "violations": 0,
+          "modal_minimum_contrast": 6.05,
+          "incomplete": [
+            "aria-prohibited-attr",
+            "color-contrast"
+          ]
+        },
+        {
+          "browser": "chrome",
+          "theme": "light",
+          "viewport": [
+            392,
+            682,
+            2
+          ],
+          "keyboard": true,
+          "violations": 0,
+          "modal_minimum_contrast": 6.68,
+          "incomplete": [
+            "aria-prohibited-attr",
+            "color-contrast"
+          ]
+        },
+        {
+          "browser": "chrome",
+          "theme": "dark",
+          "viewport": [
+            392,
+            682,
+            2
+          ],
+          "keyboard": true,
+          "violations": 0,
+          "modal_minimum_contrast": 6.05,
+          "incomplete": [
+            "aria-prohibited-attr",
+            "color-contrast"
+          ]
+        }
+      ],
+      "status": "PASS"
+    },
+    "UI-06": {
+      "trigger": "Change the workstation time zone, introduce local clock drift and interrupt clock synchronization. Save a view, then remove access to one satellite.",
+      "expected": "The server dispatch instant is unchanged. UTC, clock quality and environment remain clear. Reopening the saved view excludes revoked data.",
+      "services": [],
+      "browser": {
+        "msedge": {
+          "id": "UI-06",
+          "browser": "msedge",
+          "version": "159.0.4402.55",
+          "at": "2026-12-12T23:55:21.879Z",
+          "observed": {
+            "clock": "23:55:26 UTC",
+            "server": 1797119726517,
+            "scope": "SAT-B removed after restoring view",
+            "zones": [
+              "Asia/Kolkata",
+              "America/Los_Angeles"
+            ]
+          },
+          "result": "PASS"
+        },
+        "chrome": {
+          "id": "UI-06",
+          "browser": "chrome",
+          "version": "158.0.8127.108",
+          "at": "2026-12-12T23:56:57.533Z",
+          "observed": {
+            "clock": "23:57:01 UTC",
+            "server": 1797119821647,
+            "scope": "SAT-B removed after restoring view",
+            "zones": [
+              "Asia/Kolkata",
+              "America/Los_Angeles"
+            ]
+          },
+          "result": "PASS"
+        }
+      },
+      "status": "PASS"
+    },
+    "UI-07": {
+      "trigger": "Open each portal button, select a procedure in each folder, preview a booking and open a future session in both CTRL and MON. Return to the original tab.",
+      "expected": "Each page has a distinct reloadable URL. The selected revision, schedule preview, filters and scroll position survive navigation. Early visits consume no monitor seat and issue no start.",
+      "services": [],
+      "browser": {
+        "msedge": {
+          "id": "UI-07",
+          "browser": "msedge",
+          "version": "159.0.4402.55",
+          "at": "2026-12-12T23:55:13.679Z",
+          "observed": {
+            "tabs": [
+              "http://127.0.0.1:19463/workspace/monitor/273b6342-1d8e-41c8-a66c-e39c0f7d1d78/",
+              "http://127.0.0.1:19463/workspace/executor/273b6342-1d8e-41c8-a66c-e39c0f7d1d78/"
+            ],
+            "booking": "273b6342-1d8e-41c8-a66c-e39c0f7d1d78",
+            "monitors": 0,
+            "controller": null,
+            "execution": null
+          },
+          "result": "PASS"
+        },
+        "chrome": {
+          "id": "UI-07",
+          "browser": "chrome",
+          "version": "158.0.8127.108",
+          "at": "2026-12-12T23:56:47.815Z",
+          "observed": {
+            "tabs": [
+              "http://127.0.0.1:19463/workspace/monitor/bb4333e5-c671-4246-b801-a57bf762838a/",
+              "http://127.0.0.1:19463/workspace/executor/bb4333e5-c671-4246-b801-a57bf762838a/"
+            ],
+            "booking": "bb4333e5-c671-4246-b801-a57bf762838a",
+            "monitors": 0,
+            "controller": null,
+            "execution": null
+          },
+          "result": "PASS"
+        }
+      },
+      "status": "PASS"
+    },
+    "RUN-01": {
+      "trigger": "Combine Immediate, Absolute UTC and Relative delay with Automatic and Manual. For each, test a bound controller, an open monitor with no controller, and all browsers closed at dispatch. For immediate admission, disconnect after server acceptance and before worker dispatch. Include a procedure with no mode set.",
+      "expected": "For all 18 combinations, each valid booking dispatches once, never early. For fixed times allow at most one second of scheduler polling latency. Measure native startup separately. Missing mode means Automatic. Manual creates one paused execution.",
+      "services": [
+        {
+          "receipt": "candidate",
+          "started": "2026-12-12T23:51:40.754198+00:00",
+          "setup": "spell-redesign-check-qualification",
+          "seed": "7aebc0",
+          "cleanup": "Dedicated project retained for inspection",
+          "actual": "Service portion. All 18 timing, mode and observer combinations dispatched once. Verify actual waiting tabs and closure separately in the browser presence campaign.",
+          "status": "PASS",
+          "remaining": "",
+          "finished": "2026-12-12T23:53:09.741831+00:00"
+        },
+        {
+          "receipt": "waves2",
+          "started": "2026-12-13T00:02:13.679366+00:00",
+          "setup": "spell-redesign-check-waves",
+          "seed": "7ec947",
+          "cleanup": "Dedicated project retained for inspection",
+          "actual": "Service portion. All 18 timing, mode and observer combinations dispatched once. Verify actual waiting tabs and closure separately in the browser presence campaign.",
+          "status": "PASS",
+          "remaining": "",
+          "finished": "2026-12-13T00:03:32.554867+00:00"
+        }
+      ],
+      "browser": {
+        "msedge": {
+          "id": "RUN-01",
+          "browser": "msedge",
+          "version": "159.0.4402.55",
+          "at": "2026-12-13T00:06:21.253Z",
+          "observed": [
+            {
+              "who": "absent",
+              "mode": "delay",
+              "manual": false,
+              "id": "4f9ee940-8e9a-42c1-8100-6e7c4797a176",
+              "revision": "3f0b3e917e074077aef2ecec7c15b38fa4695142",
+              "start": 1797120386054,
+              "execution": "17cab122-f09b-430a-ba26-4e347ddff2ed",
+              "dispatch": 1797120386102,
+              "controller": null,
+              "monitors": 0,
+              "phase": "RUNNING",
+              "firstObserved": 1797120390247,
+              "end": 1797120394378
+            },
+            {
+              "who": "absent",
+              "mode": "at",
+              "manual": false,
+              "id": "b801cefb-9eab-41fe-ade6-6d89e0d9af3e",
+              "revision": "ec8eeb5b6cee5583c7d5267a01466b4ec764ee45",
+              "start": 1797120386077,
+              "execution": "bc402948-c4b7-4b2c-a306-de9d46172909",
+              "dispatch": 1797120386102,
+              "controller": null,
+              "monitors": 0,
+              "phase": "RUNNING",
+              "firstObserved": 1797120390034,
+              "end": 1797120394171
+            },
+            {
+              "who": "absent",
+              "mode": "now",
+              "manual": false,
+              "id": "e893ab77-45fb-4aa6-b11b-6369dc195f9c",
+              "revision": "8527182e742dee896de4744d5bce0bbd68d2cc9c",
+              "start": 1797120382135,
+              "afterClose": 1797120382223,
+              "closedBeforeDispatch": true,
+              "execution": "7a0ef829-2cec-4272-9066-287b24c8fa4d",
+              "dispatch": 1797120382342,
+              "controller": null,
+              "monitors": 0,
+              "phase": "RUNNING",
+              "firstObserved": 1797120385066,
+              "end": 1797120389070
+            },
+            {
+              "who": "absent",
+              "mode": "delay",
+              "manual": true,
+              "id": "2e4a23cb-cc84-4550-8a42-c36e52abd16d",
+              "revision": "a7bed6ce4f384a3a6b4e71564aaf751ce932779d",
+              "start": 1797120409749,
+              "execution": "20313b48-1f78-4df4-9e29-0187d834b45f",
+              "dispatch": 1797120409792,
+              "controller": null,
+              "monitors": 0,
+              "phase": "PAUSED",
+              "firstObserved": 1797120415866,
+              "end": 1797120420008
+            },
+            {
+              "who": "absent",
+              "mode": "at",
+              "manual": true,
+              "id": "01d748f3-5b08-4f5b-92b8-b8d747f2e21e",
+              "revision": "f4ad09de4598ed4a81fd5a6fe6fbd91323669c1f",
+              "start": 1797120409807,
+              "execution": "7d615130-dff5-4155-a877-870b40952bb3",
+              "dispatch": 1797120409933,
+              "controller": null,
+              "monitors": 0,
+              "phase": "PAUSED",
+              "firstObserved": 1797120416988,
+              "end": 1797120421052
+            },
+            {
+              "who": "absent",
+              "mode": "now",
+              "manual": true,
+              "id": "8fbe9f63-8ef0-4fc0-b779-9b0f9e061045",
+              "revision": "f91e4d74e2a7344d292cd21d0e3a243115c4f2ca",
+              "start": 1797120405830,
+              "afterClose": 1797120405957,
+              "closedBeforeDispatch": true,
+              "execution": "5522bbce-113b-42be-9a6d-eec491e7f96d",
+              "dispatch": 1797120406026,
+              "controller": null,
+              "monitors": 0,
+              "phase": "PAUSED",
+              "firstObserved": 1797120409539,
+              "end": 1797120413680
+            },
+            {
+              "who": "monitor",
+              "mode": "delay",
+              "manual": false,
+              "id": "5f369afe-9bff-42fa-98a3-d7cc331599a5",
+              "revision": "06043213091eff49d22a12a334e71c0a8b655a55",
+              "start": 1797120432775,
+              "waiting": true,
+              "execution": "79f83c71-1728-4150-9ed9-add508a1e499",
+              "dispatch": 1797120432882,
+              "controller": null,
+              "monitors": 1,
+              "phase": "RUNNING",
+              "firstObserved": 1797120436612,
+              "end": 1797120440719
+            },
+            {
+              "who": "monitor",
+              "mode": "at",
+              "manual": false,
+              "id": "7237690f-c0af-458f-8980-567735d7f1db",
+              "revision": "f6043342194075c1aff09b558fce04516656926e",
+              "start": 1797120432863,
+              "waiting": true,
+              "execution": "a725f113-2d7f-44b0-89ea-8e07c6eb9327",
+              "dispatch": 1797120432882,
+              "controller": null,
+              "monitors": 1,
+              "phase": "RUNNING",
+              "firstObserved": 1797120438482,
+              "end": 1797120442588
+            },
+            {
+              "who": "monitor",
+              "mode": "now",
+              "manual": false,
+              "id": "ec42abd3-793e-4ec3-8eb1-2a1e04db6091",
+              "revision": "9c8e13c1871fd16e90243fa5441f45f9b1c65f9a",
+              "start": 1797120430928,
+              "execution": "cc8ab220-104b-41b9-8604-41bf024065b9",
+              "dispatch": 1797120431202,
+              "controller": null,
+              "monitors": 1,
+              "phase": "RUNNING",
+              "firstObserved": 1797120435099,
+              "end": 1797120439187
+            },
+            {
+              "who": "monitor",
+              "mode": "delay",
+              "manual": true,
+              "id": "90871fd8-8041-4e5f-a836-58f6af5b086f",
+              "revision": "12d786b2577cd3fad078761d62c50bd4bfc27059",
+              "start": 1797120453490,
+              "waiting": true,
+              "execution": "e4b02c15-53c8-46ee-964e-484f79d6a70f",
+              "dispatch": 1797120453539,
+              "controller": null,
+              "monitors": 1,
+              "phase": "PAUSED",
+              "firstObserved": 1797120457097,
+              "end": 1797120461322
+            },
+            {
+              "who": "monitor",
+              "mode": "at",
+              "manual": true,
+              "id": "c5de3665-ca16-4f24-ae69-31dc5f38c0df",
+              "revision": "71981a1438dbd6f3f8ad078b4880841436d4807f",
+              "start": 1797120453575,
+              "waiting": true,
+              "execution": "8cfce0a7-3fb5-4301-957e-330df6cd7e15",
+              "dispatch": 1797120453713,
+              "controller": null,
+              "monitors": 1,
+              "phase": "PAUSED",
+              "firstObserved": 1797120459433,
+              "end": 1797120463570
+            },
+            {
+              "who": "monitor",
+              "mode": "now",
+              "manual": true,
+              "id": "f3df740f-b257-4e48-bc91-82539dd64de9",
+              "revision": "8cdf424f3ed0f1172a9e7c8c7ce2d147020a1384",
+              "start": 1797120451466,
+              "execution": "beff2ff3-052b-405c-8ac0-981732f058ff",
+              "dispatch": 1797120451785,
+              "controller": null,
+              "monitors": 1,
+              "phase": "PAUSED",
+              "firstObserved": 1797120456252,
+              "end": 1797120460268
+            },
+            {
+              "who": "executor",
+              "mode": "delay",
+              "manual": false,
+              "id": "eee69336-a367-4980-b1da-dc2ed6d8e69f",
+              "revision": "6482402d68d50d866c67b61927deedb73a49ddf9",
+              "start": 1797120477451,
+              "waiting": true,
+              "execution": "54f715fc-65a1-4e45-a1cf-33d7d11ffcd4",
+              "dispatch": 1797120477538,
+              "controller": "openbexi",
+              "monitors": 0,
+              "phase": "RUNNING",
+              "firstObserved": 1797120480332,
+              "end": 1797120484268
+            },
+            {
+              "who": "executor",
+              "mode": "at",
+              "manual": false,
+              "id": "0fc24588-6fdd-4a69-9fa1-296bb44621a4",
+              "revision": "26cbf23ef2ffee24069d13037c6f35ed843e2240",
+              "start": 1797120477533,
+              "waiting": true,
+              "execution": "f954b248-7454-41b7-ae78-613468440db6",
+              "dispatch": 1797120477538,
+              "controller": "openbexi",
+              "monitors": 0,
+              "phase": "RUNNING",
+              "firstObserved": 1797120482846,
+              "end": 1797120487026
+            },
+            {
+              "who": "executor",
+              "mode": "now",
+              "manual": false,
+              "id": "51664a58-1fa2-4af8-b0a2-6c82a0bf2546",
+              "revision": "b7fc2fc66936b05f350981fb5fc40d1971c413e5",
+              "start": 1797120475546,
+              "execution": "483bc0f7-8836-4069-99d6-eea2fbc4cd01",
+              "dispatch": 1797120475841,
+              "controller": "openbexi",
+              "monitors": 0,
+              "phase": "RUNNING",
+              "firstObserved": 1797120479527,
+              "end": 1797120483548
+            },
+            {
+              "who": "executor",
+              "mode": "delay",
+              "manual": true,
+              "id": "90100d91-2154-4bc3-be51-540dda070fbf",
+              "revision": "ab3c7574a06e6a962eac71ccbcf0784a2eddecd3",
+              "start": 1797120498181,
+              "waiting": true,
+              "execution": "f9405d88-a8f3-4625-a00b-6f033024ef96",
+              "dispatch": 1797120498223,
+              "controller": "openbexi",
+              "monitors": 0,
+              "phase": "PAUSED",
+              "firstObserved": 1797120506143,
+              "end": 1797120510350
+            },
+            {
+              "who": "executor",
+              "mode": "at",
+              "manual": true,
+              "id": "c0db1a74-a535-43f3-8259-c9cb0088b51c",
+              "revision": "e74cebc1a9f7982112d5b149c3d0606288764b40",
+              "start": 1797120498258,
+              "waiting": true,
+              "execution": "feaa71f7-786d-4dcb-a8da-71449001fc34",
+              "dispatch": 1797120498366,
+              "controller": "openbexi",
+              "monitors": 0,
+              "phase": "PAUSED",
+              "firstObserved": 1797120508635,
+              "end": 1797120512711
+            },
+            {
+              "who": "executor",
+              "mode": "now",
+              "manual": true,
+              "id": "41986f5d-6bc8-4e47-841c-9856086ed182",
+              "revision": "820e87e9a5391b839cfbeb886b69ce5cb90ce561",
+              "start": 1797120496273,
+              "execution": "b8460b82-85d2-4fce-bf18-2163633a0ccc",
+              "dispatch": 1797120496444,
+              "controller": "openbexi",
+              "monitors": 0,
+              "phase": "PAUSED",
+              "firstObserved": 1797120503289,
+              "end": 1797120507416
+            }
+          ],
+          "result": "PASS"
+        },
+        "chrome": {
+          "id": "RUN-01",
+          "browser": "chrome",
+          "version": "158.0.8127.108",
+          "at": "2026-12-13T00:08:36.027Z",
+          "observed": [
+            {
+              "who": "absent",
+              "mode": "delay",
+              "manual": false,
+              "id": "47d3b262-448a-4ff1-8bee-07f98da3992d",
+              "revision": "5355d28bd9eca2ecaeb973370d525e6f6580a1c2",
+              "start": 1797120526875,
+              "execution": "3d46eb48-4258-4891-88ff-5d39f4a099ae",
+              "dispatch": 1797120526969,
+              "controller": null,
+              "monitors": 0,
+              "phase": "RUNNING",
+              "firstObserved": 1797120530006,
+              "end": 1797120534088
+            },
+            {
+              "who": "absent",
+              "mode": "at",
+              "manual": false,
+              "id": "ab45d0cc-4a19-43fa-b478-541823acbb5d",
+              "revision": "846e1f0f5e87f5672f59829098d68fef336b992b",
+              "start": 1797120526870,
+              "execution": "2bd8317f-4603-466c-8f01-5213a4d44dc9",
+              "dispatch": 1797120526969,
+              "controller": null,
+              "monitors": 0,
+              "phase": "RUNNING",
+              "firstObserved": 1797120529783,
+              "end": 1797120533886
+            },
+            {
+              "who": "absent",
+              "mode": "now",
+              "manual": false,
+              "id": "abf70539-df65-423f-8c37-af96d0b8dd34",
+              "revision": "88cb2d6f3c659df3f167d31f72b23d651f79ab12",
+              "start": 1797120522995,
+              "afterClose": 1797120523310,
+              "closedBeforeDispatch": true,
+              "execution": "c9467b5b-a596-4b7e-848e-5a48602924ba",
+              "dispatch": 1797120523270,
+              "controller": null,
+              "monitors": 0,
+              "phase": "RUNNING",
+              "firstObserved": 1797120526204,
+              "end": 1797120530285
+            },
+            {
+              "who": "absent",
+              "mode": "delay",
+              "manual": true,
+              "id": "b348506a-1065-4050-a05d-f7dff8889715",
+              "revision": "ad84c11dc6a3e2a855866fe056ec149db643b730",
+              "start": 1797120544968,
+              "execution": "af77cd8a-a738-4c30-a7bc-879ddb5b0e66",
+              "dispatch": 1797120545137,
+              "controller": null,
+              "monitors": 0,
+              "phase": "PAUSED",
+              "firstObserved": 1797120549762,
+              "end": 1797120553792
+            },
+            {
+              "who": "absent",
+              "mode": "at",
+              "manual": true,
+              "id": "1639c366-fa46-4629-b9e9-d4ce10fceb8d",
+              "revision": "5191f1cbe92930d643b512278fcabd152185bc94",
+              "start": 1797120545034,
+              "execution": "a7c1adb8-4506-45e8-adad-7ec512f29490",
+              "dispatch": 1797120545137,
+              "controller": null,
+              "monitors": 0,
+              "phase": "PAUSED",
+              "firstObserved": 1797120549283,
+              "end": 1797120553431
+            },
+            {
+              "who": "absent",
+              "mode": "now",
+              "manual": true,
+              "id": "5851f906-1026-4fe4-ad01-b56e7aea6e04",
+              "revision": "898fb14799031df8aa6692f54d1abd1ba28bf8cd",
+              "start": 1797120540975,
+              "afterClose": 1797120541037,
+              "closedBeforeDispatch": true,
+              "execution": "9c40583f-5755-46ee-bfab-2a0012c5d9f8",
+              "dispatch": 1797120541205,
+              "controller": null,
+              "monitors": 0,
+              "phase": "PAUSED",
+              "firstObserved": 1797120545563,
+              "end": 1797120549691
+            },
+            {
+              "who": "monitor",
+              "mode": "delay",
+              "manual": false,
+              "id": "b8df448f-3e01-409c-aedd-47a71a544ae2",
+              "revision": "71a50e85d4e75b708fdbe26941c6237545f642f5",
+              "start": 1797120564005,
+              "waiting": true,
+              "execution": "0318e5a5-0f7c-4c4d-8322-610ce4b2d073",
+              "dispatch": 1797120564101,
+              "controller": null,
+              "monitors": 1,
+              "phase": "RUNNING",
+              "firstObserved": 1797120566769,
+              "end": 1797120570813
+            },
+            {
+              "who": "monitor",
+              "mode": "at",
+              "manual": false,
+              "id": "12fd20e0-7977-448b-abc6-d515b8e01bc7",
+              "revision": "fdce4ca69eb883b11d731313a9c511eadb28c406",
+              "start": 1797120564062,
+              "waiting": true,
+              "execution": "b15785d9-ef78-462d-ae96-42160a82b74b",
+              "dispatch": 1797120564101,
+              "controller": null,
+              "monitors": 1,
+              "phase": "RUNNING",
+              "firstObserved": 1797120568100,
+              "end": 1797120572159
+            },
+            {
+              "who": "monitor",
+              "mode": "now",
+              "manual": false,
+              "id": "b1bd07e6-cf19-4d73-8021-e21d3ef68ee6",
+              "revision": "b98cceb24ddd869fc455656ad427f9b863082cda",
+              "start": 1797120562008,
+              "execution": "cd8846f8-5781-44fb-891d-62f7e24b6288",
+              "dispatch": 1797120562197,
+              "controller": null,
+              "monitors": 1,
+              "phase": "RUNNING",
+              "firstObserved": 1797120565284,
+              "end": 1797120569388
+            },
+            {
+              "who": "monitor",
+              "mode": "delay",
+              "manual": true,
+              "id": "3bbf9292-6bb8-4741-a831-44d652bee741",
+              "revision": "670a95c1ce190f6b584053d5a4fb80ca817fe50f",
+              "start": 1797120584318,
+              "waiting": true,
+              "execution": "83288728-8d14-41a4-b44d-3a506d6d6922",
+              "dispatch": 1797120584329,
+              "controller": null,
+              "monitors": 1,
+              "phase": "PAUSED",
+              "firstObserved": 1797120587700,
+              "end": 1797120591841
+            },
+            {
+              "who": "monitor",
+              "mode": "at",
+              "manual": true,
+              "id": "13bf16b3-2f03-4ff6-9278-d74f1050121d",
+              "revision": "ee03696ebed38967f6fdb1ae6d2fcc2a950f22d6",
+              "start": 1797120584403,
+              "waiting": true,
+              "execution": "95473bce-d265-4515-9733-6235645609d4",
+              "dispatch": 1797120584465,
+              "controller": null,
+              "monitors": 1,
+              "phase": "PAUSED",
+              "firstObserved": 1797120588871,
+              "end": 1797120593016
+            },
+            {
+              "who": "monitor",
+              "mode": "now",
+              "manual": true,
+              "id": "504f308e-f58f-4de2-80ae-d7119d990f8b",
+              "revision": "02e8af03298a53e5534dd88399ecd009be58d7a3",
+              "start": 1797120582370,
+              "execution": "8a0036aa-5e69-489b-9978-6194c9c52730",
+              "dispatch": 1797120582534,
+              "controller": null,
+              "monitors": 1,
+              "phase": "PAUSED",
+              "firstObserved": 1797120585543,
+              "end": 1797120589777
+            },
+            {
+              "who": "executor",
+              "mode": "delay",
+              "manual": false,
+              "id": "1f75059b-6f21-444f-867f-da5b82385752",
+              "revision": "dc5daa7f9325d876a7f209ce1e6245f7d5c8593a",
+              "start": 1797120603127,
+              "waiting": true,
+              "execution": "a4d0c619-dcc8-4129-8ae4-42669f13fd0d",
+              "dispatch": 1797120603271,
+              "controller": "openbexi",
+              "monitors": 0,
+              "phase": "RUNNING",
+              "firstObserved": 1797120606284,
+              "end": 1797120610331
+            },
+            {
+              "who": "executor",
+              "mode": "at",
+              "manual": false,
+              "id": "3b43bb1a-ae78-43a7-9650-db7b0f87db0c",
+              "revision": "829586851611bb194342543da606375d2f5aac3a",
+              "start": 1797120603217,
+              "waiting": true,
+              "execution": "f8186e33-0263-426c-bab3-b1c86d400cf0",
+              "dispatch": 1797120603271,
+              "controller": "openbexi",
+              "monitors": 0,
+              "phase": "RUNNING",
+              "firstObserved": 1797120608233,
+              "end": 1797120612313
+            },
+            {
+              "who": "executor",
+              "mode": "now",
+              "manual": false,
+              "id": "2fe7a102-ceee-4023-ab56-bb84faa7e6e8",
+              "revision": "84a1748704cd5c7f5a97de7cb012380626c944fc",
+              "start": 1797120601385,
+              "execution": "5c6a1da2-9cc6-483e-b51e-b524df4645f9",
+              "dispatch": 1797120601579,
+              "controller": "openbexi",
+              "monitors": 0,
+              "phase": "RUNNING",
+              "firstObserved": 1797120605428,
+              "end": 1797120609485
+            },
+            {
+              "who": "executor",
+              "mode": "delay",
+              "manual": true,
+              "id": "dbca2746-980c-40b5-be74-5d3d160fcb21",
+              "revision": "857e0d8ad444f22671e2f2d9ddb70c15df8901a7",
+              "start": 1797120623879,
+              "waiting": true,
+              "execution": "3787e109-fa4f-4c98-9c25-194b78373623",
+              "dispatch": 1797120623951,
+              "controller": "openbexi",
+              "monitors": 0,
+              "phase": "PAUSED",
+              "firstObserved": 1797120628358,
+              "end": 1797120632517
+            },
+            {
+              "who": "executor",
+              "mode": "at",
+              "manual": true,
+              "id": "67c3a241-0a1a-4e79-bf86-aaeb39242e67",
+              "revision": "b092db50bb50e969ef74562cbe4767cf49601712",
+              "start": 1797120623966,
+              "waiting": true,
+              "execution": "2cbe0917-0311-4878-9f2f-d5528af8c6c9",
+              "dispatch": 1797120624093,
+              "controller": "openbexi",
+              "monitors": 0,
+              "phase": "PAUSED",
+              "firstObserved": 1797120629814,
+              "end": 1797120633920
+            },
+            {
+              "who": "executor",
+              "mode": "now",
+              "manual": true,
+              "id": "3b6ef62e-fcf1-4e8a-9f32-48ee88446bd9",
+              "revision": "8082e171020fdc6ce54000865a67ae997f646a90",
+              "start": 1797120621790,
+              "execution": "fd66125e-1020-48ef-a3de-acc6ea657a80",
+              "dispatch": 1797120622061,
+              "controller": "openbexi",
+              "monitors": 0,
+              "phase": "PAUSED",
+              "firstObserved": 1797120625423,
+              "end": 1797120629537
+            }
+          ],
+          "result": "PASS"
+        }
+      },
+      "status": "PASS"
+    },
+    "RUN-02": {
+      "trigger": "Put an observable DSS command first in a manual test procedure. Wait past the start, close all tabs, reconnect and race two Resume attempts.",
+      "expected": "Before Resume there are zero executed procedure instructions and zero DSS effects. The warning persists. Only one authorized Resume succeeds and the first command takes effect once.",
+      "services": [
+        {
+          "receipt": "candidate",
+          "started": "2026-12-12T23:53:09.742442+00:00",
+          "setup": "spell-redesign-check-qualification",
+          "seed": "7aebc0",
+          "cleanup": "Dedicated project retained for inspection",
+          "actual": "No effect before resume. One accepted resume, one DSS receipt and one ASRUN.",
+          "status": "PASS",
+          "remaining": "",
+          "finished": "2026-12-12T23:53:18.232912+00:00"
+        }
+      ],
+      "browser": {},
+      "status": "PASS"
+    },
+    "RUN-03": {
+      "trigger": "Run a procedure unattended to completion. Disconnect during another automatic run and during a resumed manual run.",
+      "expected": "No spurious pause, abort, restart or ownership transfer. The same native execution continues and its ASRUN accounts for every step.",
+      "services": [
+        {
+          "receipt": "candidate",
+          "started": "2026-12-12T23:53:18.233649+00:00",
+          "setup": "spell-redesign-check-qualification",
+          "seed": "7aebc0",
+          "cleanup": "Dedicated project retained for inspection",
+          "actual": "Unattended, automatic disconnect and resumed manual disconnect completed.",
+          "status": "PASS",
+          "remaining": "",
+          "finished": "2026-12-12T23:53:50.844261+00:00"
+        }
+      ],
+      "browser": {},
+      "status": "PASS"
+    },
+    "RUN-04": {
+      "trigger": "Disconnect immediately before, during and after a prompt. Reconnect from a new tab, replay the event stream and submit duplicate responses.",
+      "expected": "The procedure waits at the prompt. One warning references its event ID. Only one valid answer advances that execution.",
+      "services": [
+        {
+          "receipt": "candidate",
+          "started": "2026-12-12T23:53:50.844895+00:00",
+          "setup": "spell-redesign-check-qualification",
+          "seed": "7aebc0",
+          "cleanup": "Dedicated project retained for inspection",
+          "actual": "Prompt preserved through reconnect, invalid and duplicate answers refused.",
+          "status": "PASS",
+          "remaining": "",
+          "finished": "2026-12-12T23:53:59.348104+00:00"
+        }
+      ],
+      "browser": {},
+      "status": "PASS"
+    },
+    "RUN-05": {
+      "trigger": "Exercise a rejected command, a lost acknowledgment after DSS applied the command and another blocking event. Acknowledge from a stale tab, then the authorized tab.",
+      "expected": "No subsequent step runs while blocked. The stale action fails. Acknowledgment, resolution and Resume remain distinct. Reconciliation finds the actual effect without duplicating it.",
+      "services": [
+        {
+          "receipt": "ack",
+          "started": "2026-12-12T23:56:50.668290+00:00",
+          "setup": "spell-redesign-check-ack-mission",
+          "seed": "e47935",
+          "cleanup": "Dedicated project retained for inspection",
+          "actual": "Rejected command blocked progress. A lost HTTP reply after one DSS effect reconciled with five receipts. The fault survived restart. Stale and early actions were refused. Only separate acknowledgment and resume reached the next prompt.",
+          "status": "PASS",
+          "remaining": "",
+          "finished": "2026-12-12T23:57:12.145831+00:00"
+        },
+        {
+          "receipt": "ack2",
+          "started": "2026-12-13T00:10:52.044613+00:00",
+          "setup": "spell-redesign-check-ack-mission",
+          "seed": "cef653",
+          "cleanup": "Dedicated project retained for inspection",
+          "actual": "Rejected command blocked progress. A lost HTTP reply after one DSS effect reconciled with five receipts. The fault survived restart. Stale and early actions were refused. Only separate acknowledgment and resume reached the next prompt.",
+          "status": "PASS",
+          "remaining": "",
+          "finished": "2026-12-13T00:11:08.317182+00:00"
+        }
+      ],
+      "browser": {},
+      "status": "PASS"
+    },
+    "RUN-06": {
+      "trigger": "Pan, zoom, filter, reload and reconnect while several sessions need attention. Dismiss a notification without acting.",
+      "expected": "Each warning remains attached to the correct session until confirmed resolution. The attention list finds off-screen sessions. Notices for approaching starts, conflicts, claims and failures appear once per event.",
+      "services": [
+        {
+          "receipt": "ack",
+          "started": "2026-12-12T23:56:14.390351+00:00",
+          "setup": "spell-redesign-check-ack-mission",
+          "seed": "e47935",
+          "cleanup": "Dedicated project retained for inspection",
+          "actual": "Approach, pause, claim, conflict, missed start, prompt and failure each produced one notice. Read status survived a second sign-in and Listener restart without resuming a job.",
+          "status": "PASS",
+          "remaining": "",
+          "finished": "2026-12-12T23:56:50.667286+00:00"
+        }
+      ],
+      "browser": {
+        "msedge": {
+          "id": "RUN-06",
+          "browser": "msedge",
+          "version": "159.0.4402.55",
+          "at": "2026-12-12T23:55:29.708Z",
+          "observed": {
+            "verified": "Two warnings survived pan, zoom, mark read and reload. Separate CTRL tabs resumed and answered.",
+            "ids": [
+              "bb4ecd79-04bb-4e92-ade2-cd8edf29336b",
+              "ff06e4e5-9dab-4713-820e-a0469593a035"
+            ],
+            "readOnSecondLogin": 91
+          },
+          "result": "PASS"
+        },
+        "chrome": {
+          "id": "RUN-06",
+          "browser": "chrome",
+          "version": "158.0.8127.108",
+          "at": "2026-12-12T23:57:05.233Z",
+          "observed": {
+            "verified": "Two warnings survived pan, zoom, mark read and reload. Separate CTRL tabs resumed and answered.",
+            "ids": [
+              "e072141b-28b6-4a5f-9303-92f6fde7a818",
+              "58034285-1cdc-4560-b104-977773ef70d7"
+            ],
+            "readOnSecondLogin": 132
+          },
+          "result": "PASS"
+        }
+      },
+      "status": "PASS"
+    },
+    "RUN-07": {
+      "trigger": "Restart the scheduler before the due time, after launch commitment but before receipt, and while a manual run is paused.",
+      "expected": "Resolve the durable launch identity, preserve pending actions and avoid duplicate execution. If state cannot be proven, show Uncertain and reconcile before retry.",
+      "services": [
+        {
+          "receipt": "candidate",
+          "started": "2026-12-12T23:53:59.348735+00:00",
+          "setup": "spell-redesign-check-qualification",
+          "seed": "7aebc0",
+          "cleanup": "Dedicated project retained for inspection",
+          "actual": "Same native job after three Listener/Context restarts before due, at preparing and paused.",
+          "status": "PASS",
+          "remaining": "",
+          "finished": "2026-12-12T23:54:29.905545+00:00"
+        }
+      ],
+      "browser": {},
+      "status": "PASS"
+    },
+    "RUN-08": {
+      "trigger": "Race a due booking with cancellation, grant revocation, source change, stale drag, resource overrun and an immediate start.",
+      "expected": "The winning committed revision governs dispatch. Invalid or cancelled bookings cannot start. The recorded decision explains every conflict, rejection or missed window.",
+      "services": [
+        {
+          "receipt": "candidate",
+          "started": "2026-12-12T23:54:29.906674+00:00",
+          "setup": "spell-redesign-check-qualification",
+          "seed": "7aebc0",
+          "cleanup": "Dedicated project retained for inspection",
+          "actual": "Before, simultaneous and after-due trials raced cancellation, revocation, stale drag, new source and immediate admission. The committed revision ran once. A separate overrun held its resource through the competing window.",
+          "status": "PASS",
+          "remaining": "",
+          "finished": "2026-12-12T23:55:31.085207+00:00"
+        }
+      ],
+      "browser": {},
+      "status": "PASS"
+    },
+    "RUN-09": {
+      "trigger": "Replay all 22 scenarios and 107 records, including the unresolved conflicts in 1.4 and 7.2. Add touching intervals, array intersections, mixed exclusivity, equal priority, dependencies and cross-satellite contention.",
+      "expected": "Preview, committed schedule and dispatch use the same rules. The Antenna-1 example shifts by ten minutes with tolerance and remains blocked with zero tolerance.",
+      "services": [
+        {
+          "receipt": "candidate",
+          "started": "2026-12-12T23:55:31.086027+00:00",
+          "setup": "spell-redesign-check-qualification",
+          "seed": "7aebc0",
+          "cleanup": "Dedicated project retained for inspection",
+          "actual": "22 scenarios, 107 records and the 10-minute Antenna-1 shift.",
+          "status": "PASS",
+          "remaining": "",
+          "finished": "2026-12-12T23:55:31.754447+00:00"
+        }
+      ],
+      "browser": {},
+      "status": "PASS"
+    },
+    "RUN-10": {
+      "trigger": "Leave a manual procedure paused beyond its planned end. Schedule a competing session on the same resource and another on an independent resource. Resume the original after reconnecting.",
+      "expected": "The original retains its reservation and warning. Conflicting work cannot start while it holds the resource. Independent work runs on time. Recalculate availability after actual release.",
+      "services": [
+        {
+          "receipt": "candidate",
+          "started": "2026-12-12T23:55:31.755188+00:00",
+          "setup": "spell-redesign-check-qualification",
+          "seed": "7aebc0",
+          "cleanup": "Dedicated project retained for inspection",
+          "actual": "Overrun retained the reservation. Independent work and later conflicting work completed.",
+          "status": "PASS",
+          "remaining": "",
+          "finished": "2026-12-12T23:56:05.206444+00:00"
+        }
+      ],
+      "browser": {},
+      "status": "PASS"
+    },
+    "CTRL-01": {
+      "trigger": "Have one operator control several sessions across SAT-A and SAT-B. Present prompts concurrently.",
+      "expected": "Each action affects only its intended execution. Pausing one session leaves all others unchanged.",
+      "services": [
+        {
+          "receipt": "candidate",
+          "started": "2026-12-12T23:58:14.984610+00:00",
+          "setup": "spell-redesign-check-qualification",
+          "seed": "7aebc0",
+          "cleanup": "Dedicated project retained for inspection",
+          "actual": "Two prompts across two satellite contexts, independently answered.",
+          "status": "PASS",
+          "remaining": "",
+          "finished": "2026-12-12T23:58:20.896233+00:00"
+        }
+      ],
+      "browser": {},
+      "status": "PASS"
+    },
+    "CTRL-02": {
+      "trigger": "Race two authorized claims on an unowned run. Attempt another claim on an occupied run. Accept, reject, time out and disconnect in separate trials.",
+      "expected": "At most one active controller. An occupied run transfers only after explicit acceptance and verified pause. The previous binding loses authority and the successor resumes the same execution.",
+      "services": [
+        {
+          "receipt": "candidate",
+          "started": "2026-12-12T23:56:21.420203+00:00",
+          "setup": "spell-redesign-check-qualification",
+          "seed": "7aebc0",
+          "cleanup": "Dedicated project retained for inspection",
+          "actual": "Atomic bind, occupied claim, rejection, disconnect, expiry and accepted paused handoff.",
+          "status": "PASS",
+          "remaining": "",
+          "finished": "2026-12-12T23:57:29.976871+00:00"
+        }
+      ],
+      "browser": {},
+      "status": "PASS"
+    },
+    "CTRL-03": {
+      "trigger": "Begin with two monitors, race a third identity, reconnect one user from multiple tabs and mix polling with WebSockets. Test departure and lease expiry.",
+      "expected": "Two distinct identities are admitted by default. Duplicate tabs cost no extra seat. The third sees **Monitoring full (2 of 2)** and receives no protected events. Released capacity becomes available once.",
+      "services": [
+        {
+          "receipt": "candidate",
+          "started": "2026-12-12T23:57:29.977721+00:00",
+          "setup": "spell-redesign-check-qualification",
+          "seed": "7aebc0",
+          "cleanup": "Dedicated project retained for inspection",
+          "actual": "HTTP portion. Two distinct monitor seats enforced during race and reuse, including lease expiry. WebSocket admission requires the browser companion.",
+          "status": "PASS",
+          "remaining": "",
+          "finished": "2026-12-12T23:58:06.678758+00:00"
+        }
+      ],
+      "browser": {
+        "msedge": {
+          "id": "CTRL-03",
+          "browser": "msedge",
+          "version": "159.0.4402.55",
+          "at": "2026-12-12T23:55:51.316Z",
+          "observed": {
+            "id": "df5f00e5-191a-44ea-bb07-5154c001d19e",
+            "execution": "73af7d6b-cdfe-4bf2-ae4a-39b7d1d929b0",
+            "excess": "Monitoring full (2 of 2)",
+            "distinct": 2
+          },
+          "result": "PASS"
+        },
+        "chrome": {
+          "id": "CTRL-03",
+          "browser": "chrome",
+          "version": "158.0.8127.108",
+          "at": "2026-12-12T23:57:23.036Z",
+          "observed": {
+            "id": "37c3bfb5-2eb2-40aa-a2b1-c1f53158c2f2",
+            "execution": "aa255340-418f-4c81-9a60-e22f57c2fce1",
+            "excess": "Monitoring full (2 of 2)",
+            "distinct": 2
+          },
+          "result": "PASS"
+        }
+      },
+      "status": "PASS"
+    },
+    "CTRL-04": {
+      "trigger": "Change the Admin limit to one and then four. Lower it while occupied, restart the service and race joins with a handoff.",
+      "expected": "The displayed count matches server admission. The configured policy survives restart, governs new admissions and never creates another controller.",
+      "services": [
+        {
+          "receipt": "candidate",
+          "started": "2026-12-12T23:58:06.679402+00:00",
+          "setup": "spell-redesign-check-qualification",
+          "seed": "7aebc0",
+          "cleanup": "Dedicated project retained for inspection",
+          "actual": "Limit 1 → 4 → 1 persisted. Four seats grandfathered. Concurrent join denied during transfer.",
+          "status": "PASS",
+          "remaining": "",
+          "finished": "2026-12-12T23:58:14.983833+00:00"
+        }
+      ],
+      "browser": {},
+      "status": "PASS"
+    },
+    "CTRL-05": {
+      "trigger": "Close the controlling browser during an outstanding prompt. Try a monitor answer, an expired binding and an authorized owner reconnect.",
+      "expected": "The prompt persists. Unauthorized responses have no effect. A valid rebind can answer without another launch. Record and test the documented owner recovery path separately.",
+      "services": [
+        {
+          "receipt": "candidate",
+          "started": "2026-12-12T23:58:20.896822+00:00",
+          "setup": "spell-redesign-check-qualification",
+          "seed": "7aebc0",
+          "cleanup": "Dedicated project retained for inspection",
+          "actual": "Expired binding and monitor answer refused. Reauthenticated owner answered. Separate audited disabled-owner recovery kept the native prompt.",
+          "status": "PASS",
+          "remaining": "",
+          "finished": "2026-12-12T23:59:04.367380+00:00"
+        }
+      ],
+      "browser": {},
+      "status": "PASS"
+    },
+    "CTRL-06": {
+      "trigger": "Run ten distinct procedures concurrently. Race 100 starts for a single logical procedure in one Context. Run successive waves beyond the original worker pool size.",
+      "expected": "Ten independent procedures can progress. The race yields one admission. Workers are replenished without manual deployment and without residual credentials or state.",
+      "services": [
+        {
+          "receipt": "candidate",
+          "started": "2026-12-12T23:51:13.520531+00:00",
+          "setup": "spell-redesign-check-qualification",
+          "seed": "7aebc0",
+          "cleanup": "Dedicated project retained for inspection",
+          "status": "FAIL",
+          "actual": "AssertionError(('ad6606c8-5a55-43cc-b25c-21c2ce9a03f6', ('PAUSED',), 'Missed', None, 'Window expired'))",
+          "remaining": "",
+          "finished": "2026-12-12T23:51:40.753222+00:00"
+        },
+        {
+          "receipt": "waves",
+          "started": "2026-12-12T23:58:46.362569+00:00",
+          "setup": "spell-redesign-check-waves",
+          "seed": "ffb62f",
+          "cleanup": "Dedicated project retained for inspection",
+          "actual": "Two waves of 10 concurrent native procedures. One native launch from 100 competing immediate requests.",
+          "status": "PASS",
+          "remaining": "",
+          "finished": "2026-12-13T00:00:12.590619+00:00"
+        },
+        {
+          "receipt": "waves2",
+          "started": "2026-12-13T00:00:33.026120+00:00",
+          "setup": "spell-redesign-check-waves",
+          "seed": "7ec947",
+          "cleanup": "Dedicated project retained for inspection",
+          "status": "FAIL",
+          "actual": "AssertionError(('f3482ffa-6d69-4634-9a28-0bf9c6d1fc9e', ('FINISHED',), 'Missed', None, 'Window expired'))",
+          "remaining": "",
+          "finished": "2026-12-13T00:02:13.678707+00:00"
+        },
+        {
+          "receipt": "waves3",
+          "started": "2026-12-13T00:04:02.218996+00:00",
+          "setup": "spell-redesign-check-waves",
+          "seed": "b82e72",
+          "cleanup": "Dedicated project retained for inspection",
+          "actual": "Two waves of 10 concurrent native procedures. One native launch from 100 competing immediate requests.",
+          "status": "PASS",
+          "remaining": "",
+          "finished": "2026-12-13T00:05:07.921841+00:00"
+        }
+      ],
+      "browser": {},
+      "status": "PASS"
+    },
+    "CTRL-07": {
+      "trigger": "Interrupt worker provisioning, terminate a worker mid-run, exhaust capacity and interrupt the host witness during a handoff.",
+      "expected": "No second owner or duplicate effect. Report unavailable capacity and uncertain outcomes. Restore healthy capacity and reconcile failed runs before reclaiming their resources.",
+      "services": [
+        {
+          "receipt": "ctrl1",
+          "started": "2026-12-12T23:42:10.731842+00:00",
+          "setup": "spell-redesign-check-mission",
+          "seed": "e740b5",
+          "cleanup": "Dedicated project retained for inspection",
+          "actual": "Capacity exhausted and restored. Missing host witness blocked handoff and settlement. Replaced a running worker after one confirmed effect. Audited ERROR, no retry, successful next job.",
+          "status": "PASS",
+          "remaining": "",
+          "finished": "2026-12-12T23:42:47.447149+00:00"
+        },
+        {
+          "receipt": "ctrl2",
+          "started": "2026-12-12T23:53:01.926429+00:00",
+          "setup": "spell-redesign-check-mission",
+          "seed": "54fcc6",
+          "cleanup": "Dedicated project retained for inspection",
+          "actual": "Capacity exhausted and restored. Missing host witness blocked handoff and settlement. Replaced a running worker after one confirmed effect. Audited ERROR, no retry, successful next job.",
+          "status": "PASS",
+          "remaining": "",
+          "finished": "2026-12-12T23:53:45.061187+00:00"
+        },
+        {
+          "receipt": "candidate",
+          "started": "2026-12-13T00:01:53.171142+00:00",
+          "setup": "spell-redesign-check-qualification",
+          "seed": "7aebc0",
+          "cleanup": "Dedicated project retained for inspection",
+          "status": "FAIL",
+          "actual": "AssertionError()",
+          "remaining": "",
+          "finished": "2026-12-13T00:01:53.362705+00:00"
+        },
+        {
+          "receipt": "recovery-final",
+          "started": "2026-12-13T00:02:43.918680+00:00",
+          "setup": "spell-redesign-check-mission",
+          "seed": "3e3eed",
+          "cleanup": "Dedicated project retained for inspection",
+          "status": "FAIL",
+          "actual": "AssertionError()",
+          "remaining": "",
+          "finished": "2026-12-13T00:02:43.962335+00:00"
+        },
+        {
+          "receipt": "waves3",
+          "started": "2026-12-13T00:06:14.665052+00:00",
+          "setup": "spell-redesign-check-waves",
+          "seed": "b82e72",
+          "cleanup": "Dedicated project retained for inspection",
+          "status": "FAIL",
+          "actual": "AssertionError()",
+          "remaining": "",
+          "finished": "2026-12-13T00:06:14.719230+00:00"
+        },
+        {
+          "receipt": "targetfinal",
+          "started": "2026-12-13T00:09:37.087676+00:00",
+          "setup": "spell-redesign-check-end",
+          "seed": "f9dfb4",
+          "cleanup": "Dedicated project retained for inspection",
+          "status": "FAIL",
+          "actual": "AssertionError()",
+          "remaining": "",
+          "finished": "2026-12-13T00:09:37.323302+00:00"
+        },
+        {
+          "receipt": "loss",
+          "started": "2026-12-13T00:10:14.821446+00:00",
+          "setup": "spell-redesign-check-end",
+          "seed": "0615e3",
+          "cleanup": "Dedicated project retained for inspection",
+          "actual": "Capacity exhausted and restored. Missing host witness blocked handoff and settlement. Replaced a running worker after one confirmed effect. Audited ERROR, no retry, successful next job.",
+          "status": "PASS",
+          "remaining": "",
+          "finished": "2026-12-13T00:10:52.176225+00:00"
+        }
+      ],
+      "browser": {},
+      "status": "PASS"
+    },
+    "CTRL-08": {
+      "trigger": "Select completed, failed, aborted and never-started sessions. Open, toggle and close ASRUN. Seek across prompts, controller changes and missing records during replay.",
+      "expected": "Recorded ordering and gaps are visible. Never-started work has booking history only. Replay causes zero native launches and zero outgoing commands.",
+      "services": [],
+      "browser": {
+        "msedge": {
+          "id": "CTRL-08",
+          "browser": "msedge",
+          "version": "159.0.4402.55",
+          "at": "2026-12-12T23:56:17.686Z",
+          "observed": {
+            "completed": [
+              "bb4ecd79-04bb-4e92-ade2-cd8edf29336b",
+              "ff06e4e5-9dab-4713-820e-a0469593a035"
+            ],
+            "aborted": "df5f00e5-191a-44ea-bb07-5154c001d19e",
+            "failed": "69e6a906-409a-4fef-a875-a329ebbe0f7a",
+            "recordingGap": true,
+            "commandCount": 3
+          },
+          "result": "PASS"
+        },
+        "chrome": {
+          "id": "CTRL-08",
+          "browser": "chrome",
+          "version": "158.0.8127.108",
+          "at": "2026-12-12T23:57:44.474Z",
+          "observed": {
+            "completed": [
+              "e072141b-28b6-4a5f-9303-92f6fde7a818",
+              "58034285-1cdc-4560-b104-977773ef70d7"
+            ],
+            "aborted": "37c3bfb5-2eb2-40aa-a2b1-c1f53158c2f2",
+            "failed": "6ed0da8f-c9ae-43e3-a365-6ab97ba88d6a",
+            "recordingGap": true,
+            "commandCount": 4
+          },
+          "result": "PASS"
+        }
+      },
+      "status": "PASS"
+    },
+    "CTRL-09": {
+      "trigger": "Transfer control A → B → A with all monitor seats occupied. Race handoff against a prompt answer or acknowledgment from the outgoing owner. Repeat with an interrupted handoff.",
+      "expected": "Each accepted action belongs to exactly one valid owner at that instant. Preserve the same execution, pending event and correct seat count. Neither a stale answer nor a stale acknowledgment can advance it.",
+      "services": [
+        {
+          "receipt": "ctrl1",
+          "started": "2026-12-12T23:43:03.491845+00:00",
+          "setup": "spell-redesign-check-mission",
+          "seed": "e740b5",
+          "cleanup": "Dedicated project retained for inspection",
+          "actual": "Full monitor capacity, A → B → A, then transfer raced against outgoing answer. One response recorded.",
+          "status": "PASS",
+          "remaining": "",
+          "finished": "2026-12-12T23:43:11.309192+00:00"
+        },
+        {
+          "receipt": "ctrl2",
+          "started": "2026-12-12T23:54:17.390842+00:00",
+          "setup": "spell-redesign-check-mission",
+          "seed": "54fcc6",
+          "cleanup": "Dedicated project retained for inspection",
+          "actual": "Full monitor capacity, A → B → A, then transfer raced against outgoing answer. One response recorded.",
+          "status": "PASS",
+          "remaining": "",
+          "finished": "2026-12-12T23:54:22.870785+00:00"
+        },
+        {
+          "receipt": "candidate",
+          "started": "2026-12-12T23:59:04.368196+00:00",
+          "setup": "spell-redesign-check-qualification",
+          "seed": "7aebc0",
+          "cleanup": "Dedicated project retained for inspection",
+          "actual": "Full monitor capacity, A → B → A, then transfer raced against outgoing answer. One response recorded.",
+          "status": "PASS",
+          "remaining": "",
+          "finished": "2026-12-12T23:59:16.172935+00:00"
+        }
+      ],
+      "browser": {},
+      "status": "PASS"
+    },
+    "DEV-01": {
+      "trigger": "Create and test a draft. Attempt self-approval as an engineer and as an administrator. Have a second engineer reject, then review and approve a corrected revision.",
+      "expected": "Only the independently approved revision enters the operational catalog. Editing the source, target or mode requires a new review. The audit links each decision to the exact diff and test evidence.",
+      "services": [
+        {
+          "receipt": "candidate",
+          "started": "2026-12-12T23:59:16.173633+00:00",
+          "setup": "spell-redesign-check-qualification",
+          "seed": "7aebc0",
+          "cleanup": "Dedicated project retained for inspection",
+          "actual": "Self-approval refused for engineer and administrator. Independent rejection then approval linked to a passing test.",
+          "status": "PASS",
+          "remaining": "",
+          "finished": "2026-12-12T23:59:47.267474+00:00"
+        }
+      ],
+      "browser": {},
+      "status": "PASS"
+    },
+    "DEV-02": {
+      "trigger": "Roll back a revision while an older booking and an active execution exist.",
+      "expected": "The rollback requires independent review. The booked and running revisions and their historical evidence remain intact.",
+      "services": [
+        {
+          "receipt": "candidate",
+          "started": "2026-12-12T23:59:47.268183+00:00",
+          "setup": "spell-redesign-check-qualification",
+          "seed": "7aebc0",
+          "cleanup": "Dedicated project retained for inspection",
+          "actual": "Independent rollback created a new Git revision while the active and future bookings retained their pinned SHA.",
+          "status": "PASS",
+          "remaining": "",
+          "finished": "2026-12-13T00:00:19.375726+00:00"
+        }
+      ],
+      "browser": {},
+      "status": "PASS"
+    },
+    "DEV-03": {
+      "trigger": "Issue a command from a draft using the test timeline. Try an operational target and repeat with the test DSS unavailable.",
+      "expected": "Only the selected test DSS records the effect. The other simulator and operational schedule remain unchanged. No live adapter fallback occurs.",
+      "services": [
+        {
+          "receipt": "candidate",
+          "started": "2026-12-13T00:00:19.376753+00:00",
+          "setup": "spell-redesign-check-qualification",
+          "seed": "7aebc0",
+          "cleanup": "Dedicated project retained for inspection",
+          "actual": "Test receipt confined to test-dss-a. Outage reported unavailable, operational log unchanged.",
+          "status": "PASS",
+          "remaining": "",
+          "finished": "2026-12-13T00:00:44.705647+00:00"
+        }
+      ],
+      "browser": {},
+      "status": "PASS"
+    },
+    "DEV-04": {
+      "trigger": "Attempt to share a DSS without approval. Approve one named exception, run both environments, revoke it and restart.",
+      "expected": "Sharing is denied by default. Only the approved scope can share. Both interfaces show the shared target. Revocation prevents new shared runs and the audit preserves the decision.",
+      "services": [
+        {
+          "receipt": "candidate",
+          "started": "2026-12-13T00:00:44.706514+00:00",
+          "setup": "spell-redesign-check-qualification",
+          "seed": "7aebc0",
+          "cleanup": "Dedicated project retained for inspection",
+          "actual": "Named exception required, both simulators used the approved destination, revocation persisted.",
+          "status": "PASS",
+          "remaining": "",
+          "finished": "2026-12-13T00:01:22.086233+00:00"
+        }
+      ],
+      "browser": {},
+      "status": "PASS"
+    },
+    "DSS-01": {
+      "trigger": "Follow a real procedure command from source line through driver receipt, simulator effect, telemetry change, command log and ASRUN. Compare the other satellite.",
+      "expected": "IDs, values, acknowledgments and timestamps agree. Only the bound simulator changes. An audit-only record cannot satisfy this case.",
+      "services": [
+        {
+          "receipt": "candidate",
+          "started": "2026-12-12T23:56:05.207143+00:00",
+          "setup": "spell-redesign-check-qualification",
+          "seed": "7aebc0",
+          "cleanup": "Dedicated project retained for inspection",
+          "actual": "Five ordered native driver receipts, exactly one command-count increment and none on SAT-B.",
+          "status": "PASS",
+          "remaining": "",
+          "finished": "2026-12-12T23:56:13.969647+00:00"
+        }
+      ],
+      "browser": {},
+      "status": "PASS"
+    },
+    "DSS-02": {
+      "trigger": "Pause and step a manual clock, resume an automatic one, switch satellites, restart DSS and replay delayed, duplicate or out-of-order events.",
+      "expected": "Automatic updates recover without a Refresh button. Stale epochs are rejected. No duplicate command rows, mixed telemetry or fabricated success.",
+      "services": [
+        {
+          "receipt": "candidate",
+          "started": "2026-12-12T23:56:13.970316+00:00",
+          "setup": "spell-redesign-check-qualification",
+          "seed": "7aebc0",
+          "cleanup": "Dedicated project retained for inspection",
+          "actual": "Service portion. Manual step and automatic resume/pause. Restart retained tick. Stale writes rejected. Browser replay is a separate required receipt.",
+          "status": "PASS",
+          "remaining": "",
+          "finished": "2026-12-12T23:56:16.359913+00:00"
+        }
+      ],
+      "browser": {
+        "msedge": {
+          "id": "DSS-02",
+          "browser": "msedge",
+          "version": "159.0.4402.55",
+          "at": "2026-12-12T23:56:03.524Z",
+          "observed": {
+            "id": "8dcb5c29-408d-4212-8094-1cc5c1622bf3",
+            "operation": "3446b537-421a-4345-ab90-6a7ca2e18668",
+            "frames": 4,
+            "revision": 6,
+            "destination": "SAT-B"
+          },
+          "result": "PASS"
+        },
+        "chrome": {
+          "id": "DSS-02",
+          "browser": "chrome",
+          "version": "158.0.8127.108",
+          "at": "2026-12-12T23:57:31.585Z",
+          "observed": {
+            "id": "3e3f7f40-0b6b-4e03-b99d-933f632df0fc",
+            "operation": "53a7a6d3-6517-4194-976f-8d10482a1778",
+            "frames": 4,
+            "revision": 8,
+            "destination": "SAT-B"
+          },
+          "result": "PASS"
+        }
+      },
+      "status": "PASS"
+    },
+    "DSS-03": {
+      "trigger": "Simulate adapter connection loss, timeout, rejection and ambiguous acknowledgment using a GCS test double.",
+      "expected": "Record contract coverage and unresolved vendor assumptions. Verify the environment has no live satellite route. Keep the v1.0 real-adapter verdict separate.",
+      "services": [
+        {
+          "receipt": "candidate",
+          "started": "2026-12-12T23:56:16.360739+00:00",
+          "setup": "spell-redesign-check-qualification",
+          "seed": "7aebc0",
+          "cleanup": "Dedicated project retained for inspection",
+          "actual": "Loopback-only simulator profile. Connection loss, timeout, rejection, lost reply after effect and successful reconnect. No duplicate sends. Real vendor protocol deferred to v1.0.",
+          "status": "PASS",
+          "remaining": "",
+          "finished": "2026-12-12T23:56:17.923757+00:00"
+        }
+      ],
+      "browser": {},
+      "status": "PASS"
+    },
+    "DSS-04": {
+      "trigger": "Open DSS without a running procedure. Submit a clock action just as another operator changes the revision. Try Resume on a manual-clock instance and a write as a read-only user.",
+      "expected": "The console updates automatically. Only valid, authorized changes take effect. Stale or unsupported actions give a clear reason. No cross-satellite effects occur.",
+      "services": [
+        {
+          "receipt": "candidate",
+          "started": "2026-12-12T23:56:17.924320+00:00",
+          "setup": "spell-redesign-check-qualification",
+          "seed": "7aebc0",
+          "cleanup": "Dedicated project retained for inspection",
+          "actual": "One of two same-revision clock writes succeeded. Monitor and manual-clock Resume denied.",
+          "status": "PASS",
+          "remaining": "",
+          "finished": "2026-12-12T23:56:18.038148+00:00"
+        }
+      ],
+      "browser": {},
+      "status": "PASS"
+    },
+    "ADM-01": {
+      "trigger": "Create, read, update and delete users, satellite definitions and DSS records. Try conflicting edits, unauthorized changes and deletion of an active dependency or last administrator.",
+      "expected": "Valid changes persist. Invalid changes leave state intact. The audit identifies actor, scope, UTC, outcome and redacted changes.",
+      "services": [
+        {
+          "receipt": "candidate",
+          "started": "2026-12-13T00:01:22.087010+00:00",
+          "setup": "spell-redesign-check-qualification",
+          "seed": "7aebc0",
+          "cleanup": "Dedicated project retained for inspection",
+          "actual": "User, simulator and satellite CRUD and stale, unauthorized, assigned and built-in administrator guards.",
+          "status": "PASS",
+          "remaining": "",
+          "finished": "2026-12-13T00:01:23.281957+00:00"
+        }
+      ],
+      "browser": {},
+      "status": "PASS"
+    },
+    "ADM-02": {
+      "trigger": "Add SAT-C during a SAT-A run, fail one provisioning attempt, retry, schedule work and retire SAT-C.",
+      "expected": "No SPELL restart. No partial route survives failure. SAT-A keeps its execution ID and makes progress. SAT-C appears only to authorized users, drains and retains history after retirement.",
+      "services": [
+        {
+          "receipt": "candidate",
+          "started": "2026-12-13T00:01:23.282797+00:00",
+          "setup": "spell-redesign-check-qualification",
+          "seed": "7aebc0",
+          "cleanup": "Dedicated project retained for inspection",
+          "status": "FAIL",
+          "actual": "AssertionError(('f925e441-6124-46be-99ce-aae86c6a38dc', ('FINISHED',), 'Missed', None, 'Window expired'))",
+          "remaining": "",
+          "finished": "2026-12-13T00:01:33.336493+00:00"
+        },
+        {
+          "receipt": "recovery-final",
+          "started": "2026-12-13T00:02:24.400745+00:00",
+          "setup": "spell-redesign-check-mission",
+          "seed": "3e3eed",
+          "cleanup": "Dedicated project retained for inspection",
+          "status": "FAIL",
+          "actual": "AssertionError(('9ccd6455-c022-42f1-a729-3e0536fe6793', ('FINISHED',), 'Missed', None, 'DSS unavailable'))",
+          "remaining": "",
+          "finished": "2026-12-13T00:02:41.994220+00:00"
+        },
+        {
+          "receipt": "waves3",
+          "started": "2026-12-13T00:05:07.922532+00:00",
+          "setup": "spell-redesign-check-waves",
+          "seed": "b82e72",
+          "cleanup": "Dedicated project retained for inspection",
+          "actual": "Failed provision left no record. SAT-C registered live, drained during a booking and preserved its ASRUN. SAT-A identity unchanged.",
+          "status": "PASS",
+          "remaining": "",
+          "finished": "2026-12-13T00:05:26.257516+00:00"
+        },
+        {
+          "receipt": "targetfinal",
+          "started": "2026-12-13T00:08:45.142218+00:00",
+          "setup": "spell-redesign-check-end",
+          "seed": "f9dfb4",
+          "cleanup": "Dedicated project retained for inspection",
+          "actual": "Failed provision left no record. SAT-C registered live, drained during a booking and preserved its ASRUN. SAT-A identity unchanged.",
+          "status": "PASS",
+          "remaining": "",
+          "finished": "2026-12-13T00:09:00.526450+00:00"
+        }
+      ],
+      "browser": {},
+      "status": "PASS"
+    },
+    "OPS-01": {
+      "trigger": "Repeat the required loss, network isolation, disk-full and restore scenarios in Compose and on the representative Kubernetes cluster. Include independent host failure, node drain and upgrade rollback.",
+      "expected": "Preserve authority, calendar, pending alerts, command outcomes and history. Prove isolation and identify any discrepancy between deployments.",
+      "services": [
+        {
+          "receipt": "ctrl1",
+          "started": "2026-12-12T23:42:47.447808+00:00",
+          "setup": "spell-redesign-check-mission",
+          "seed": "e740b5",
+          "cleanup": "Dedicated project retained for inspection",
+          "actual": "Compose gateway and Context restart at a native prompt retained ownership state, job and report.",
+          "status": "BLOCKED",
+          "remaining": "Representative multi-host Compose/Kubernetes recovery, disk-full, network policy enforcement and platform rollback remain blocked.",
+          "finished": "2026-12-12T23:42:53.688017+00:00"
+        },
+        {
+          "receipt": "ctrl2",
+          "started": "2026-12-12T23:53:45.061656+00:00",
+          "setup": "spell-redesign-check-mission",
+          "seed": "54fcc6",
+          "cleanup": "Dedicated project retained for inspection",
+          "actual": "Compose gateway and Context restart at a native prompt retained ownership state, job and report.",
+          "status": "BLOCKED",
+          "remaining": "Representative multi-host Compose/Kubernetes recovery, disk-full, network policy enforcement and platform rollback remain blocked.",
+          "finished": "2026-12-12T23:53:58.063551+00:00"
+        },
+        {
+          "receipt": "candidate",
+          "started": "2026-12-13T00:01:33.337251+00:00",
+          "setup": "spell-redesign-check-qualification",
+          "seed": "7aebc0",
+          "cleanup": "Dedicated project retained for inspection",
+          "status": "FAIL",
+          "actual": "AssertionError({'requested': 1797120093415, 'proposed': None, 'adjustments': [], 'conflict': {'rule': 'same_activity', 'resource': 'Antenna-1', 'start': 1797120083333, 'end': 1797120098333}})",
+          "remaining": "Representative multi-host Compose/Kubernetes recovery, disk-full, network policy enforcement and platform rollback remain blocked.",
+          "finished": "2026-12-13T00:01:33.427994+00:00"
+        },
+        {
+          "receipt": "recovery-final",
+          "started": "2026-12-13T00:02:41.995402+00:00",
+          "setup": "spell-redesign-check-mission",
+          "seed": "3e3eed",
+          "cleanup": "Dedicated project retained for inspection",
+          "status": "FAIL",
+          "actual": "AssertionError({'requested': 1797120162021, 'proposed': None, 'adjustments': [], 'conflict': {'rule': 'same_activity', 'resource': 'Antenna-1', 'start': 1797120144816, 'end': 1828742562021}})",
+          "remaining": "Representative multi-host Compose/Kubernetes recovery, disk-full, network policy enforcement and platform rollback remain blocked.",
+          "finished": "2026-12-13T00:02:42.075393+00:00"
+        },
+        {
+          "receipt": "waves3",
+          "started": "2026-12-13T00:05:26.258286+00:00",
+          "setup": "spell-redesign-check-waves",
+          "seed": "b82e72",
+          "cleanup": "Dedicated project retained for inspection",
+          "actual": "Compose gateway and Context restart at a native prompt retained ownership state, job and report.",
+          "status": "BLOCKED",
+          "remaining": "Representative multi-host Compose/Kubernetes recovery, disk-full, network policy enforcement and platform rollback remain blocked.",
+          "finished": "2026-12-13T00:05:33.839548+00:00"
+        },
+        {
+          "receipt": "targetfinal",
+          "started": "2026-12-13T00:09:00.527186+00:00",
+          "setup": "spell-redesign-check-end",
+          "seed": "f9dfb4",
+          "cleanup": "Dedicated project retained for inspection",
+          "actual": "Compose gateway and Context restart at a native prompt retained ownership state, job and report.",
+          "status": "BLOCKED",
+          "remaining": "Representative multi-host Compose/Kubernetes recovery, disk-full, network policy enforcement and platform rollback remain blocked.",
+          "finished": "2026-12-13T00:09:10.071530+00:00"
+        }
+      ],
+      "browser": {},
+      "compose": {
+        "booking": "3752a4cb-9fa2-4021-bc3a-6324dba1dd86",
+        "execution": "73283397-f57a-40ce-b392-b2fff82ad0ea",
+        "status": "PROMPT",
+        "fault": "SQLITE_FULL",
+        "integrity": "ok",
+        "continued_writes": true,
+        "unchanged": {
+          "registry": {
+            "count": 27,
+            "sha256": "c437fb357b5d0de01bd11444e4657428c5ce43f1464189606e3f3bad3f472e7c"
+          },
+          "events": {
+            "count": 259,
+            "sha256": "969c33011f78fd4d07155cc83d77a7acd47ce58b564b87b6ac535a70b4cd95bb"
+          },
+          "bookings": {
+            "count": 24,
+            "sha256": "752834f652fdd85349f4253bb8872765c8c1c86e33caee27f5d6b2082c083098"
+          },
+          "commands": {
+            "count": 25,
+            "sha256": "2c2a040877a00c3cbfd91a1df295a02d5ab2ab1082c8e9df9f456c79144c5ba7"
+          },
+          "sessions": {
+            "count": 23,
+            "sha256": "dec592110ea0a8c3bc579184f27cd4dbe98ba5bbe30e307b9ee5da5a80d49c72"
+          },
+          "reports": {
+            "count": 13,
+            "sha256": "4eda440827a7f220db087ea2e23bbf7bdb1e1179a01c3d2bc561850dcf5aab7e"
+          },
+          "observations": {
+            "count": 52,
+            "sha256": "e27497e14a23707453c32c1de46aea80d7398383c8805c1023d89a4bd0a75125"
+          },
+          "audit": {
+            "count": 31,
+            "sha256": "36291bf222b1b046c9825bd6423880f20c8a65d00e5a54a789518fb2709a2776"
+          },
+          "seats": {
+            "count": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "network_restored": true,
+        "other_satellite_available": true,
+        "controller_epoch": 1,
+        "time": 1797119319.9144948,
+        "final": "FINISHED",
+        "effects": 1
+      },
+      "kind": {
+        "before": {
+          "id": "a3133b1c-e4fa-4270-9771-b4b395eca4ff",
+          "execution": "af4f4443-11a9-4257-8dff-522ec6c73864",
+          "epoch": 1,
+          "command": "fff6310e-0c9e-486c-9c5c-2b7cb286df6d",
+          "state": "PROMPT"
+        },
+        "after": {
+          "id": "a3133b1c-e4fa-4270-9771-b4b395eca4ff",
+          "execution": "af4f4443-11a9-4257-8dff-522ec6c73864",
+          "epoch": 2,
+          "command": "fff6310e-0c9e-486c-9c5c-2b7cb286df6d",
+          "state": "FINISHED"
+        },
+        "storage": {
+          "booking": "a3133b1c-e4fa-4270-9771-b4b395eca4ff",
+          "execution": "af4f4443-11a9-4257-8dff-522ec6c73864",
+          "status": "PROMPT",
+          "fault": "SQLITE_FULL",
+          "integrity": "ok",
+          "continued_writes": true,
+          "unchanged": {
+            "registry": {
+              "count": 18,
+              "sha256": "6581fe8794bbf60cbb160be729c1096c490df791708c93e13eeb3f9c1f84a0bc"
+            },
+            "events": {
+              "count": 35,
+              "sha256": "3b9025cec23bcc638a25307a7a5b81709de5afb86356672659d28f0ea0ba7ad1"
+            },
+            "bookings": {
+              "count": 3,
+              "sha256": "22ab9e878eec2dc0a6d776a8e1c3ac2c2da82fe98b6e2df49c743ff9a5adb6a7"
+            },
+            "commands": {
+              "count": 3,
+              "sha256": "00086e2b5067caabc01570ecedaaa06051bf33b1d4637351093f29b74809dcce"
+            },
+            "sessions": {
+              "count": 3,
+              "sha256": "076ee9a3824ef5d120f81a44bed54744da981d76b70ffb8392e47b19d7570cab"
+            },
+            "reports": {
+              "count": 2,
+              "sha256": "06b8dd184491e6ac20e2a0431af3fbdb3b58927c58b5a6127bf088f7fd8b2da4"
+            },
+            "observations": {
+              "count": 10,
+              "sha256": "e6efe49342408889803ed0fc73d12992ad51a48286f3734484b7f8f2fdbf360b"
+            },
+            "audit": {
+              "count": 18,
+              "sha256": "23dda852f00050415759f0103e1d7f65c6431aad8b73e1b22f8c15acd94b6a8f"
+            },
+            "seats": {
+              "count": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          }
+        },
+        "network_cut": true
+      },
+      "status": "BLOCKED",
+      "remaining": "Single Docker host only. Independent machine loss, restore, drain and upgrade rollback are unverified."
+    },
+    "OPS-02": {
+      "trigger": "Execute all eleven groups in section 1 on the final artifacts, including the full native endurance sequence, 763-ID matrix, original deadline tests, installed IDEs, hosted CI and independent review.",
+      "expected": "Link every requirement and architecture row to a reproducible receipt. Keep failed, incomplete and blocked cases visible. A focused rerun cannot establish a full-suite pass.",
+      "services": [
+        {
+          "receipt": "ctrl1",
+          "started": "2026-12-12T23:42:53.689139+00:00",
+          "setup": "spell-redesign-check-mission",
+          "seed": "e740b5",
+          "cleanup": "Dedicated project retained for inspection",
+          "actual": "Release manifest and local foundation receipts inventoried. See the eleven-group decision ledger.",
+          "status": "BLOCKED",
+          "remaining": "Endurance, 763-ID compatibility, installed IDEs, representative cluster, hosted CI, independent security and package sign-off remain open.",
+          "finished": "2026-12-12T23:42:55.367886+00:00"
+        },
+        {
+          "receipt": "ctrl2",
+          "started": "2026-12-12T23:53:58.064154+00:00",
+          "setup": "spell-redesign-check-mission",
+          "seed": "54fcc6",
+          "cleanup": "Dedicated project retained for inspection",
+          "actual": "Release manifest and local foundation receipts inventoried. See the eleven-group decision ledger.",
+          "status": "BLOCKED",
+          "remaining": "Endurance, 763-ID compatibility, installed IDEs, representative cluster, hosted CI, independent security and package sign-off remain open.",
+          "finished": "2026-12-12T23:53:58.135363+00:00"
+        },
+        {
+          "receipt": "candidate",
+          "started": "2026-12-13T00:01:33.428793+00:00",
+          "setup": "spell-redesign-check-qualification",
+          "seed": "7aebc0",
+          "cleanup": "Dedicated project retained for inspection",
+          "actual": "Release manifest and local foundation receipts inventoried. See the eleven-group decision ledger.",
+          "status": "BLOCKED",
+          "remaining": "Endurance, 763-ID compatibility, installed IDEs, representative cluster, hosted CI, independent security and package sign-off remain open.",
+          "finished": "2026-12-13T00:01:33.462960+00:00"
+        },
+        {
+          "receipt": "recovery-final",
+          "started": "2026-12-13T00:02:42.076353+00:00",
+          "setup": "spell-redesign-check-mission",
+          "seed": "3e3eed",
+          "cleanup": "Dedicated project retained for inspection",
+          "actual": "Release manifest and local foundation receipts inventoried. See the eleven-group decision ledger.",
+          "status": "BLOCKED",
+          "remaining": "Endurance, 763-ID compatibility, installed IDEs, representative cluster, hosted CI, independent security and package sign-off remain open.",
+          "finished": "2026-12-13T00:02:42.105231+00:00"
+        },
+        {
+          "receipt": "waves3",
+          "started": "2026-12-13T00:05:33.840120+00:00",
+          "setup": "spell-redesign-check-waves",
+          "seed": "b82e72",
+          "cleanup": "Dedicated project retained for inspection",
+          "actual": "Release manifest and local foundation receipts inventoried. See the eleven-group decision ledger.",
+          "status": "BLOCKED",
+          "remaining": "Endurance, 763-ID compatibility, installed IDEs, representative cluster, hosted CI, independent security and package sign-off remain open.",
+          "finished": "2026-12-13T00:05:33.885154+00:00"
+        },
+        {
+          "receipt": "targetfinal",
+          "started": "2026-12-13T00:09:10.072060+00:00",
+          "setup": "spell-redesign-check-end",
+          "seed": "f9dfb4",
+          "cleanup": "Dedicated project retained for inspection",
+          "actual": "Release manifest and local foundation receipts inventoried. See the eleven-group decision ledger.",
+          "status": "BLOCKED",
+          "remaining": "Endurance, 763-ID compatibility, installed IDEs, representative cluster, hosted CI, independent security and package sign-off remain open.",
+          "finished": "2026-12-13T00:09:10.091123+00:00"
+        }
+      ],
+      "browser": {},
+      "status": "BLOCKED",
+      "remaining": "The complete Linux run failed and exceeded 600 seconds. Other mandatory release groups remain open."
+    },
+    "OPS-03": {
+      "trigger": "Trace one run per satellite through the deployed processes in Compose and Kubernetes. Compare actual component identities, network connections, mounts and driver endpoints with the architecture matrix.",
+      "expected": "Each Context reaches its own worker and configured simulator. Shared and isolated dependencies match the matrix. Report every unexpected route, extra process or unverified boundary.",
+      "services": [
+        {
+          "receipt": "ctrl1",
+          "started": "2026-12-12T23:42:55.368379+00:00",
+          "setup": "spell-redesign-check-mission",
+          "seed": "e740b5",
+          "cleanup": "Dedicated project retained for inspection",
+          "actual": "Two satellite traces with distinct DSS destinations and native worker I/O mounts. Workers have no network.",
+          "status": "BLOCKED",
+          "remaining": "Only the Compose process topology is exercised. Independent Kubernetes hosts unavailable.",
+          "finished": "2026-12-12T23:43:03.491205+00:00"
+        },
+        {
+          "receipt": "ctrl2",
+          "started": "2026-12-12T23:53:58.136033+00:00",
+          "setup": "spell-redesign-check-mission",
+          "seed": "54fcc6",
+          "cleanup": "Dedicated project retained for inspection",
+          "actual": "Two satellite traces with distinct DSS destinations and native worker I/O mounts. Workers have no network.",
+          "status": "BLOCKED",
+          "remaining": "Combine the Compose trace with qualify_portal_kind.py and verify any differences from the target.",
+          "finished": "2026-12-12T23:54:17.390201+00:00"
+        },
+        {
+          "receipt": "candidate",
+          "started": "2026-12-13T00:01:33.463699+00:00",
+          "setup": "spell-redesign-check-qualification",
+          "seed": "7aebc0",
+          "cleanup": "Dedicated project retained for inspection",
+          "status": "FAIL",
+          "actual": "AssertionError({'requested': 1797120093626, 'proposed': None, 'adjustments': [], 'conflict': {'rule': 'same_activity', 'resource': 'Antenna-1', 'start': 1797120083333, 'end': 1797120098333}})",
+          "remaining": "Only the Compose process topology is exercised. Independent Kubernetes hosts unavailable.",
+          "finished": "2026-12-13T00:01:33.634505+00:00"
+        },
+        {
+          "receipt": "recovery-final",
+          "started": "2026-12-13T00:02:42.105863+00:00",
+          "setup": "spell-redesign-check-mission",
+          "seed": "3e3eed",
+          "cleanup": "Dedicated project retained for inspection",
+          "status": "FAIL",
+          "actual": "AssertionError({'requested': 1797120162357, 'proposed': None, 'adjustments': [], 'conflict': {'rule': 'same_activity', 'resource': 'Antenna-1', 'start': 1797120144816, 'end': 1828742562357}})",
+          "remaining": "Combine the Compose trace with qualify_portal_kind.py and verify any differences from the target.",
+          "finished": "2026-12-13T00:02:42.447410+00:00"
+        },
+        {
+          "receipt": "waves3",
+          "started": "2026-12-13T00:05:33.885680+00:00",
+          "setup": "spell-redesign-check-waves",
+          "seed": "b82e72",
+          "cleanup": "Dedicated project retained for inspection",
+          "status": "FAIL",
+          "actual": "AssertionError(('3b9ba504-281e-417c-97cb-60a7f5043997', ('FINISHED',), 'Running', 'FAULT', ''))",
+          "remaining": "Combine the Compose trace with qualify_portal_kind.py and verify any differences from the target.",
+          "finished": "2026-12-13T00:06:08.442508+00:00"
+        },
+        {
+          "receipt": "targetfinal",
+          "started": "2026-12-13T00:09:10.091959+00:00",
+          "setup": "spell-redesign-check-end",
+          "seed": "f9dfb4",
+          "cleanup": "Dedicated project retained for inspection",
+          "actual": "Two satellite traces with distinct DSS destinations and native worker I/O mounts. Workers have no network.",
+          "status": "BLOCKED",
+          "remaining": "Combine the Compose trace with qualify_portal_kind.py and verify any differences from the target.",
+          "finished": "2026-12-13T00:09:22.937191+00:00"
+        }
+      ],
+      "browser": {},
+      "kind": {
+        "runs": [
+          {
+            "satellite": "SAT-A",
+            "booking": "c8a777f6-3e1d-4370-929c-09bd8d26e119",
+            "execution": "798ed961-e182-47d7-8a4c-edfdd11c6e4a",
+            "slot": 1,
+            "command": "324313d2-886c-4ee6-83a2-1b91ec70a465",
+            "result": "SUCCEEDED",
+            "dss": "dss-a",
+            "revision": "64f2334b4ee3a871aa0b5e9729cd1091e15a247d",
+            "samples": 26,
+            "terminal": "FINISHED"
+          },
+          {
+            "satellite": "SAT-B",
+            "booking": "59455b5b-aba4-4088-9b75-fccc0d6da6af",
+            "execution": "caeaa50e-9054-4487-bb29-6e3413c1f2ae",
+            "slot": 0,
+            "command": "89877fc1-8277-4beb-9c62-6a1c00b8ffd0",
+            "result": "SUCCEEDED",
+            "dss": "dss-b",
+            "revision": "64f2334b4ee3a871aa0b5e9729cd1091e15a247d",
+            "samples": 26,
+            "terminal": "FINISHED"
+          }
+        ],
+        "at": 1797119221874,
+        "namespace": "spell-v08-local-9acca3f5",
+        "node": "obxqual2211-worker2",
+        "worker_network_denied": true,
+        "portal_network_allowed": true
+      },
+      "status": "BLOCKED",
+      "remaining": "Both traces completed locally. Extra private native processes and shared namespaces differ from the target. No representative multi-host trace."
+    },
+    "OPS-04": {
+      "trigger": "Conduct a complete operator exercise. A developer tests a revision on DSS, a second engineer approves it, and a scheduler books it. Close all browsers, trigger an input request, then reconnect a controller and two monitors, finish the run and replay the ASRUN.",
+      "expected": "A single revision and execution identity link the approved booking to the observed native run. The warning survives the absence of a controller. All three users see the same result. The recorded command count matches the simulator's effects.",
+      "services": [
+        {
+          "receipt": "candidate",
+          "started": "2026-12-13T00:01:33.635242+00:00",
+          "setup": "spell-redesign-check-qualification",
+          "seed": "7aebc0",
+          "cleanup": "Dedicated project retained for inspection",
+          "status": "FAIL",
+          "actual": "AssertionError({'requested': 1797120115107, 'proposed': None, 'adjustments': [], 'conflict': {'rule': 'same_activity', 'resource': 'Antenna-1', 'start': 1797120083333, 'end': 1828742513107}})",
+          "remaining": "",
+          "finished": "2026-12-13T00:01:53.169957+00:00"
+        },
+        {
+          "receipt": "recovery-final",
+          "started": "2026-12-13T00:02:42.448075+00:00",
+          "setup": "spell-redesign-check-mission",
+          "seed": "3e3eed",
+          "cleanup": "Dedicated project retained for inspection",
+          "status": "FAIL",
+          "actual": "AssertionError(('578c4676-8535-47fc-9350-058cf5ad57ad', ('PROMPT',), 'Missed', None, 'Window expired'))",
+          "remaining": "",
+          "finished": "2026-12-13T00:02:43.917641+00:00"
+        },
+        {
+          "receipt": "waves3",
+          "started": "2026-12-13T00:06:08.443046+00:00",
+          "setup": "spell-redesign-check-waves",
+          "seed": "b82e72",
+          "cleanup": "Dedicated project retained for inspection",
+          "status": "FAIL",
+          "actual": "AssertionError({'requested': 1797120376660, 'proposed': None, 'adjustments': [], 'conflict': {'rule': 'shared_service', 'resource': 'Antenna-1', 'start': 1797120340260, 'end': 1828742774660}})",
+          "remaining": "",
+          "finished": "2026-12-13T00:06:14.664544+00:00"
+        },
+        {
+          "receipt": "targetfinal",
+          "started": "2026-12-13T00:09:22.937806+00:00",
+          "setup": "spell-redesign-check-end",
+          "seed": "f9dfb4",
+          "cleanup": "Dedicated project retained for inspection",
+          "actual": "Developer, independent reviewer, scheduler, controller and two monitors followed one pinned revision from DSS test to unattended dispatch, warning, answer and identical ASRUNs.",
+          "status": "PASS",
+          "remaining": "",
+          "finished": "2026-12-13T00:09:37.086334+00:00"
+        }
+      ],
+      "browser": {},
+      "status": "PASS"
+    }
+  },
+  "counts": {
+    "PASS": 37,
+    "BLOCKED": 3
+  },
+  "receipts_root": ".qualification/mission-v08",
+  "sha256": {
+    "ctrl1/results.json": "04fbdd790bfb5e2cb263dcf62b4eb9a535225a333dcccc6112126fff32c86112",
+    "ctrl1/events.jsonl": "a1543e0ef5c8ca40f6d535d4f22de497c0b832d906c1a4a967c00ed5634364cb",
+    "candidate/results.json": "6258602f22a58bc9a648df84743774555091b6e6c1597e1c0ce2b967392c7bfa",
+    "candidate/events.jsonl": "3f0ed562e1ab4a7088787b97ab22e054850c0302a7ca76c2dec350cb0bcfb295",
+    "ctrl2/results.json": "868cbd605749357494b93f100b51ab12ff4d29c5cb1fb03b992aea8e22708f9f",
+    "ctrl2/events.jsonl": "6955ecfd3c6c054e1d26bdf105607d42e9e17aea25da587e327901f9cdb6d691",
+    "ack/results.json": "7aff4ea938f67fa4d3c6a9d4af33738c1d1bbddef4843079b47045a4d788811d",
+    "ack/events.jsonl": "71948fb441d241cb7a9e9202edc28779c71e149eb0667e0b19f736a3230978ea",
+    "waves/results.json": "2664af2c416833b16af87e11ebd0435e34f033cdd5cbaec5e325420f783f4289",
+    "waves/events.jsonl": "2af81effe3e6642621c72a5f20b5f9ea41f14db78b1a518f4ed3719ff0f30668",
+    "waves2/results.json": "30ef0c03910e98292feb502f7716fd6cfa26a651e474aab0de3c9d6cd1def3be",
+    "waves2/events.jsonl": "c3d2f73eacd5a1843dd2a102cb3b1868339b9a5f391e12cb2a10f0576a9d1669",
+    "recovery-final/results.json": "462d6e1c2d3ad22d416ef8df571c9ecc53c1da6695cba8c2f7600ff7d5b6d1be",
+    "recovery-final/events.jsonl": "8f33324fec3c0fb6797ea21457510dd6a5a42a970b8965a261eaae9c8e70641c",
+    "waves3/results.json": "221e003984908a9630a9627f4b3822147f78a8ac806ca66cb072acc2e01f87b5",
+    "waves3/events.jsonl": "b26cbe735b5855a69576d25664d82b0de9a75a60b083ceeb614480bcfc8507fe",
+    "targetfinal/results.json": "1aeaffb16845d3be8a0b0155f46b4800079844bd28b26c782073e93227d4dcc1",
+    "targetfinal/events.jsonl": "46cf908d989065f8710d08d01bbbc30a68fa132fc0109d5665811dad1e900279",
+    "loss/results.json": "7e9e8734065927f921f15c9fb8d999e62cf8127c76f355b2f57b28368ce155f9",
+    "loss/events.jsonl": "e8c3ff8521cb55f6b8ebaddfb246d203b3f2e1952896fc5ce02a73f76879603b",
+    "ack2/results.json": "70db1121ad1cd355d4aa51f3baf6c48dcb3f266296c6f90886d41f9db77f14c7",
+    "ack2/events.jsonl": "b9c7fcf1a75d2ae1ca6696a0184023596f674e9e91dcb17484a0c25aea4f7b81",
+    "browsers1/browser.json": "e498b5dc7d70a45e792205ee5d6c1e76103f151aabbe77f3e2077b2c02dc59f3",
+    "browsers3/browser.json": "ce54434c3d61d9900ad24e5a846aa0cd0e50f2f22104be80e8b715dc4d92ecb2",
+    "browsers4/browser.json": "c4e26c7aaa4401c51d134cecd094c532d303338410c721af5222fc3ad402a661",
+    "browsers2/browser.json": "9486ce5af817b332cc3c7cb00a36a5aaec5af7e395c09a21ba16a10b278ac356",
+    "browsers5/browser.json": "3376ca195197c1a59acaa75c357dc98f4feae0bfdf4f9dcbf36c566661ca6b57",
+    "zoom4/accessibility.json": "b546222f308baddd6bacd61cb5d32751f1dd7d84cb6b7f3c2796b95cc3e33048",
+    "secure.json": "02b4ed9622ad355a175129b3015f9ea6e868db69afe96df083c47c27fc84a8a2",
+    "storage1/storage.json": "75654651bdae32549d3424276ffc4090f1e715b546849b391d74cf3a3c89dc56",
+    "kind1/restore.json": "6545b2f5f73b79cfcbdcf9aba9b80c70ab939c2fb63dd5742da3d115942fa6ec",
+    "kind1/trace.json": "f3e77d700cbdfd00ab8b030dcebcf1763894fac33a21c198dea17599f39210ed",
+    "smoke.json": "443a910872fcbb49e401cc0ddd7d7564d965053ab28ed9e2af399d3f6e694917",
+    "kind1/manifest.json": "37ffb17f311847a31800a3ce657e357e9844a0dccc109b876ce0cd96a727365e",
+    "kind1/pods.json": "617fad85c5976daf2e845a0a86d9cdeee7bf1feec8323a3ed1ef82d0d9169b79",
+    "kind1/portal.txt": "627479803808a57a5d356163ce4fdad67715a872adcfa8d71d80cd52634bb0e1",
+    "kind1/worker-0.txt": "0a368c0c01b7889643f9a82c96f9c6b740de255eb05435aeec2f911dabffbd28",
+    "kind1/worker-1.txt": "963ca7bce894a4cc3f0c01080e86b364e912bff40e00c8e146359331204f7b42",
+    "kind1/dss-a.txt": "38f37c74112361e5ae820a040ad070768ca00731dfdfb28259dd321a6c44b9be",
+    "kind1/dss-b.txt": "e4b1795e2d02f8c9215c4af42f8e0f32522d0220b91a40a8f1873607321376a6",
+    "attempt3/mission.json": "b66e729581dddcb23cccbc4474bc86be4e1c606bf583cd7e637691feaa9ffa5c",
+    "pins3/pins.json": "3bc961150fa45276d1403917273d8e4993293979ca90ff9b15d4fdd1c79b2455",
+    "attempt3/events.jsonl": "11fd4056cd30691e75768c425941925a1edac799c96eb7c0e51d073726f523b4",
+    "attempt3/3df58bcc-6df2-4d6c-a876-e4445a71f6b8.json": "7eb507d113f988e5b1ac637e2ec80cc118a90ea96946e2d28f0bd1eec7d00ddb",
+    "attempt3/b0e511eb-8ac1-48e3-be59-21ccf6711ee3.json": "86df21edf7f72136aa6282a32401e6a581a445504c2b3b478e8d4d141908ef2c",
+    "attempt3/a5d863a0-f43a-4d59-a631-55fe0f389788.json": "47fe65cfe44ade3abb33cc762cebbe0f26d357dfa2da8e899f7cd687422d9ae6",
+    "pins3/monitor.png": "a582a8030269305663f838c6ab63349245f86d67968bfd24242a59e145c6b5b0",
+    "pins3/executor.png": "b2c5d9a22ea38b298802e0f640edd5fa0bc54d04047570a1d7069cefbf582b7a",
+    "linux/local.log": "c3810c0aee684bbca275dd1fe571f1fc0c047364325139f23a55c33d054b5ea3",
+    "linux/drivers.log": "d6a90933592d8afc283314b5e6e21f7dfd77f2421bfb58c8b750286c2ae8421d",
+    "windows.log": "db4683e7578c71418c77729d1982727ebe3457043a16f3c1cc520e64b7368c0f",
+    "release-preflight.json": "7660f1400fb5a5ed161417f723ff8cd71bd0715d50c08edd9db52a6357722d07"
+  }
+}

@@ -1,0 +1,794 @@
+{
+  "utc": "2026-12-13T02:26:52.663452+00:00",
+  "manual_sha256": "ed13fae748997a48d6930ac40a30fb31f8b54119be0005a0431a1920613801c3",
+  "inventory_sha256": "18a022c53f36064d05f934adb1d1e2e2944eb6ce6560ae3973b5bacf3b4b62fa",
+  "inherited_items": 763,
+  "full_compliance": false,
+  "results": {
+    "lrm_logic": {
+      "section": "2.1.8",
+      "pages": "20–21",
+      "items": [
+        "CMP-LRM244-OPERATOR-PYTHON-LEGACY-NOT-EQUAL",
+        "CMP-LRM244-OPERATOR-PYTHON-AND",
+        "CMP-LRM244-OPERATOR-PYTHON-EQUAL",
+        "CMP-LRM244-OPERATOR-PYTHON-NOT",
+        "CMP-LRM244-OPERATOR-PYTHON-NOT-EQUAL"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "912679aefbb245b639b4119fe593577a605f59077a9e53fb1b9a55c121a2d44b",
+      "executed_source_sha256": "ab894b28781776dbd9bed88d9a5f8c6f1235020fa2ed410c28e8dd9c4e6ff0f6",
+      "execution": "eccf42c7-bf84-48b3-85ca-1ed04be11442",
+      "revision": "f1b718802feb0ca6c4f509bc5242921425013102",
+      "state": "FINISHED",
+      "report_sha256": "339727e841b6bc942e27635c89f67a5ce6acb0df9a4fa0f6292dd9179080e843",
+      "passed": true,
+      "elapsed": 3.126
+    },
+    "lrm_operators": {
+      "section": "2.1.8",
+      "pages": "20–21",
+      "items": [
+        "CMP-LRM244-OPERATOR-PYTHON-ADD",
+        "CMP-LRM244-OPERATOR-PYTHON-SUBTRACT",
+        "CMP-LRM244-OPERATOR-PYTHON-MULTIPLY",
+        "CMP-LRM244-OPERATOR-PYTHON-DIVIDE",
+        "CMP-LRM244-OPERATOR-PYTHON-MODULUS",
+        "CMP-LRM244-OPERATOR-PYTHON-POWER",
+        "CMP-LRM244-OPERATOR-PYTHON-BITWISE-AND",
+        "CMP-LRM244-OPERATOR-PYTHON-BITWISE-OR",
+        "CMP-LRM244-OPERATOR-PYTHON-LESS",
+        "CMP-LRM244-OPERATOR-PYTHON-LESS-EQUAL",
+        "CMP-LRM244-OPERATOR-PYTHON-GREATER",
+        "CMP-LRM244-OPERATOR-PYTHON-GREATER-EQUAL",
+        "CMP-LRM244-OPERATOR-PYTHON-OR"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "a75225d1e592927929acbde2e1b6991f272db4b2645d718f7babace004d13b78",
+      "executed_source_sha256": "a75225d1e592927929acbde2e1b6991f272db4b2645d718f7babace004d13b78",
+      "execution": "876dc7e3-f369-42be-a9cf-05a77bb920c1",
+      "revision": "b354b4d1fe74e7fd4ea849c8324f9673cf91163c",
+      "state": "FINISHED",
+      "report_sha256": "f3d12fc47c80e886ca90c3f22480556f9580058822b0d3385f8628f26a9e6364",
+      "passed": true,
+      "elapsed": 3.314
+    },
+    "lrm_mapping": {
+      "section": "2.1",
+      "pages": "18–25",
+      "items": [
+        "CMP-LRM244-TYPE-DICTIONARY",
+        "CMP-LRM244-SYNTAX-DICTIONARY-LITERAL",
+        "CMP-LRM244-SYNTAX-DICTIONARY-LOOKUP",
+        "CMP-LRM244-METHOD-DICTIONARY-KEYS"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "73c246bdd0a7990758c4fa154e8f94651d6de20cf46de6080bf0481636ff4ca0",
+      "executed_source_sha256": "73c246bdd0a7990758c4fa154e8f94651d6de20cf46de6080bf0481636ff4ca0",
+      "execution": "92d6100c-f60e-4fb1-bce5-bd4698eeca41",
+      "revision": "303fa9cfcd46374321fc8fccef3167ae992b2482",
+      "state": "FINISHED",
+      "report_sha256": "22834b57538c9dbbeab40f0cab3a4c132ec6f273f39ea94e6a3b47fbf1baa702",
+      "passed": true,
+      "elapsed": 3.647
+    },
+    "lrm_sequence": {
+      "section": "2.1.9–2.1.12",
+      "pages": "21–25",
+      "items": [
+        "CMP-LRM244-TYPE-LIST",
+        "CMP-LRM244-TYPE-STRING"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "eaf0f598fcf539a8eca31687ec4490102ffdcb424dd047d2d1293f0c23e82242",
+      "executed_source_sha256": "eaf0f598fcf539a8eca31687ec4490102ffdcb424dd047d2d1293f0c23e82242",
+      "execution": "31840a51-2f46-4350-8598-d00d59f646d9",
+      "revision": "8e6c54dcc0a252cd8dc11a00cf92507fbbde7d3e",
+      "state": "FINISHED",
+      "report_sha256": "d31833feaec1fb946c9bf7538229c57d52a24252d35405dcbc00bddd20e6f0b8",
+      "passed": true,
+      "elapsed": 3.526
+    },
+    "lrm_utc": {
+      "section": "4.1",
+      "pages": "32–35",
+      "items": [
+        "CMP-LRM244-TYPE-TIME"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "af17886a59634405c6f84a875c89a845acd88ca1e40201c0a2b5fbc9f3b9f911",
+      "executed_source_sha256": "af17886a59634405c6f84a875c89a845acd88ca1e40201c0a2b5fbc9f3b9f911",
+      "execution": "7c659e81-9fe2-401c-8c35-9f4099830351",
+      "revision": "1cc0162e30b7872b40628134bdbe749065a7ea2b",
+      "state": "FINISHED",
+      "report_sha256": "591f2d0dfc22b861ac513f058197af9da4a3481216f7d69bd81383ea421c03b6",
+      "passed": true,
+      "elapsed": 3.509
+    },
+    "lrm_formats": {
+      "section": "4.1",
+      "pages": "32–33",
+      "items": [
+        "CMP-LRM244-TYPE-TIME"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "2fbc08762417c51594814058f2d25a8673b6f39ab21bdcce3445c5a8be878312",
+      "executed_source_sha256": "2fbc08762417c51594814058f2d25a8673b6f39ab21bdcce3445c5a8be878312",
+      "execution": "33c99938-5ff3-467b-9541-8e7a53b3861e",
+      "revision": "1d9263d410940c719ddb1c05a8a5e843195be2bd",
+      "state": "FINISHED",
+      "report_sha256": "1f17961f0efe6c343fec569eedeed91f01e69dc76c078273e9fe429cfe9a27d1",
+      "passed": true,
+      "elapsed": 3.897
+    },
+    "lrm_delta": {
+      "section": "4.1",
+      "pages": "32–33",
+      "items": [
+        "CMP-LRM244-TYPE-TIME"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "cab59f59ed446f8c18db5e81a1df47e7193931ee26d44b10384172c973b14f49",
+      "executed_source_sha256": "cab59f59ed446f8c18db5e81a1df47e7193931ee26d44b10384172c973b14f49",
+      "execution": "87ea35f0-5518-482e-bd74-1e70c54214b6",
+      "revision": "316ce79926334d8dfddea889766227fa25229a8f",
+      "state": "FINISHED",
+      "report_sha256": "7245f6b8448e3c4032717b796dbb204748c5f35fc88811a5ef919c6ecf508471",
+      "passed": true,
+      "elapsed": 3.387
+    },
+    "lrm_rollover": {
+      "section": "4.1",
+      "pages": "32–35",
+      "items": [
+        "CMP-LRM244-TYPE-TIME"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "654fabbca11ba615b8b17ae55d1d9577e6dc267a510485a8db6d89fd61fd8b2e",
+      "executed_source_sha256": "654fabbca11ba615b8b17ae55d1d9577e6dc267a510485a8db6d89fd61fd8b2e",
+      "execution": "756d78d8-08a3-4df4-bd51-410901881393",
+      "revision": "1f10bbb9e9e8a7858e2096cf2a9df29561fffe0c",
+      "state": "FINISHED",
+      "report_sha256": "1fdb798c2acb499c5458b6726b19c442caacc5ef0d12c5a003c74f6e046e0325",
+      "passed": true,
+      "elapsed": 3.779
+    },
+    "lrm_wait": {
+      "section": "4.6.1",
+      "pages": "56",
+      "items": [
+        "CMP-LRM244-FUNCTION-WAITFOR"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "080d0c23510c8224af7566f0166be41bf6a7b44d07e66291e4a0b0125ec16be3",
+      "executed_source_sha256": "080d0c23510c8224af7566f0166be41bf6a7b44d07e66291e4a0b0125ec16be3",
+      "execution": "ca9e3d32-6701-49b8-88ef-287964ded940",
+      "revision": "cef27ce8eb57b32d8bfc6d1f0ed52de3e30743e0",
+      "state": "FINISHED",
+      "report_sha256": "7d082e361f5c823fbec4f15bc0461debad940186d01acb3c5bf951f96acc8d13",
+      "passed": true,
+      "elapsed": 8.177
+    },
+    "lrm_display": {
+      "section": "4.9",
+      "pages": "68",
+      "items": [
+        "CMP-LRM244-FUNCTION-DISPLAY"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "fd362a401f8fe923c7b90c8a388a1471b11cb27835180ecd10d6b96050ce3aa1",
+      "executed_source_sha256": "fd362a401f8fe923c7b90c8a388a1471b11cb27835180ecd10d6b96050ce3aa1",
+      "execution": "a08fa834-b488-4278-ba75-b643fc2d199c",
+      "revision": "e283c95ae10c772da6a6e9393cba11df3d13a29b",
+      "state": "FINISHED",
+      "report_sha256": "bc153dc40ae88f71e680d5e130bae5c93b12b974534d1866bcf0eb5913dfec35",
+      "passed": true,
+      "elapsed": 4.157
+    },
+    "lrm_steps": {
+      "section": "4.14.1",
+      "pages": "75–76",
+      "items": [
+        "CMP-LRM244-FUNCTION-CANDIDATE-STEP",
+        "CMP-LRM244-FUNCTION-DISPLAYSTEP"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "2239ec3d48748dd1d7e8566d0f89a6464a8b2b6f7ae9f67c29459d9f5eaca097",
+      "executed_source_sha256": "2239ec3d48748dd1d7e8566d0f89a6464a8b2b6f7ae9f67c29459d9f5eaca097",
+      "execution": "9de6ef78-a8e7-46db-af46-9fbd85563829",
+      "revision": "ed9b298d1d300474e8ac866f2b5d30c84047adaa",
+      "state": "FINISHED",
+      "report_sha256": "ce8d575e050279a7077b82076bffb3cd5200fdb1b576472dcaeedb776b92d01f",
+      "passed": true,
+      "elapsed": 3.782
+    },
+    "lrm_jump": {
+      "section": "4.14.2",
+      "pages": "75–76",
+      "items": [
+        "CMP-LRM244-FUNCTION-CANDIDATE-STEP",
+        "CMP-LRM244-FUNCTION-CANDIDATE-GOTO"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "dfaa460ac6dffe489e9eda0f0ce3a43f5fa9e1088beb71db14577b505c46a420",
+      "executed_source_sha256": "dfaa460ac6dffe489e9eda0f0ce3a43f5fa9e1088beb71db14577b505c46a420",
+      "execution": "ed6c44ab-f8e9-4f22-afa9-9917b2c840ee",
+      "revision": "0a705bdfff8a785d5b378922cc449a2fff73b697",
+      "state": "FINISHED",
+      "report_sha256": "5615c522c73534dff19f6aacf3127569b65a8a31d17b6462a58f5921637efb49",
+      "passed": true,
+      "elapsed": 4.156
+    },
+    "lrm_pause": {
+      "section": "4.14.3",
+      "pages": "76",
+      "items": [
+        "CMP-LRM244-FUNCTION-PAUSE"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "27ca36308dd1674550a5d6b8742f611e0d7921bdb37eec61428a12107348b1e3",
+      "executed_source_sha256": "27ca36308dd1674550a5d6b8742f611e0d7921bdb37eec61428a12107348b1e3",
+      "execution": "79a6e96c-3cdc-46bb-8e94-1aa16e3edaf5",
+      "revision": "832b8e78a9d0b252ce331dfbc01421f1595b33dd",
+      "state": "FINISHED",
+      "report_sha256": "35b64fd3fc13a52e77f0a6184bacf8d580de5b4ed45904ab64ca848e1a585712",
+      "passed": true,
+      "elapsed": 4.208
+    },
+    "lrm_list": {
+      "section": "4.12",
+      "pages": "71",
+      "items": [
+        "CMP-LRM244-FUNCTION-PROMPT",
+        "CMP-LRM244-CONSTANT-PROMPT-TYPE-LIST"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "518d4b7d5e89e53fd5b487cb2c00a5641267a0395002028fea5c909a18edc611",
+      "executed_source_sha256": "518d4b7d5e89e53fd5b487cb2c00a5641267a0395002028fea5c909a18edc611",
+      "execution": "3416e586-b482-4e55-896a-ac6048c2f834",
+      "revision": "b370439bb4eff9f93bcdbbfa866e0b2ddd3bf5fa",
+      "state": "FINISHED",
+      "report_sha256": "d08aa1fa021f5391ab866880fc7a96935ec8b641d5e97a76c713c7c0a0cc3bcb",
+      "passed": true,
+      "elapsed": 4.013
+    },
+    "lrm_index": {
+      "section": "4.12",
+      "pages": "71",
+      "items": [
+        "CMP-LRM244-FUNCTION-PROMPT",
+        "CMP-LRM244-SYNTAX-PROMPT-LIST-NUM"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "adf0d8717285856cc991249ea77e94e0d9a7760c1eedf80e8d1bdfb8ba202f98",
+      "executed_source_sha256": "adf0d8717285856cc991249ea77e94e0d9a7760c1eedf80e8d1bdfb8ba202f98",
+      "execution": "af4f931c-5f78-4737-8536-359639f7563f",
+      "revision": "2be441b911108a3239e6cc109cb9605f2bbe58aa",
+      "state": "FINISHED",
+      "report_sha256": "e92dcb6b3f9bafd59d0735a4a707187116b794529963c6a205b072176f9403f1",
+      "passed": true,
+      "elapsed": 6.187
+    },
+    "lrm_value": {
+      "section": "4.12",
+      "pages": "71",
+      "items": [
+        "CMP-LRM244-FUNCTION-PROMPT",
+        "CMP-LRM244-SYNTAX-PROMPT-LIST-ALPHA"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "f48a1c214b429e97ad692ac3bc411b8f0ae7527f29d7863f7a1828049cfd5bbb",
+      "executed_source_sha256": "f48a1c214b429e97ad692ac3bc411b8f0ae7527f29d7863f7a1828049cfd5bbb",
+      "execution": "fe455667-a79a-4334-ba5e-5f516989cd42",
+      "revision": "46a20356fc51e925f68e7f884409b94a2ba3caa0",
+      "state": "FINISHED",
+      "report_sha256": "edd3fdd242f80e2bcb0c6c1af13b834af5481460b217594288a59bf82f556a65",
+      "passed": true,
+      "elapsed": 3.805
+    },
+    "lrm_confirm": {
+      "section": "4.12",
+      "pages": "70–72",
+      "items": [
+        "CMP-LRM244-FUNCTION-PROMPT",
+        "CMP-LRM244-CONSTANT-PROMPT-TYPE-YES-NO",
+        "CMP-LRM244-TYPE-BOOLEAN"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "e97ffe0056938253dba0e316a0b6a2b57bf53e89767d102fbe7b726897de4de8",
+      "executed_source_sha256": "e97ffe0056938253dba0e316a0b6a2b57bf53e89767d102fbe7b726897de4de8",
+      "execution": "ba022c68-d260-41a3-ad9b-bdef4e3a22fa",
+      "revision": "3b57dc5dd55a0abebccf9d56c2c052ad9b62d289",
+      "state": "FINISHED",
+      "report_sha256": "13ccb537e3df7632000057c5c56b5bd6979b6ee8e30a766b0c52a3b69e35b11c",
+      "passed": true,
+      "elapsed": 4.413
+    },
+    "lrm_decline": {
+      "section": "4.12",
+      "pages": "70–72",
+      "items": [
+        "CMP-LRM244-FUNCTION-PROMPT",
+        "CMP-LRM244-CONSTANT-PROMPT-TYPE-YES-NO",
+        "CMP-LRM244-TYPE-BOOLEAN"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "38db420e23be929ef552a0735d906dbbff96a5336ed67f681de095a5cafb51d7",
+      "executed_source_sha256": "38db420e23be929ef552a0735d906dbbff96a5336ed67f681de095a5cafb51d7",
+      "execution": "6a9660e7-025d-4e96-8f13-861f1ccc6f3e",
+      "revision": "f213222603c28d0d9196d12805972267d3844ba0",
+      "state": "FINISHED",
+      "report_sha256": "c4619da9e59a97f0657939cf18c2efa6828d4934ca12a096d023c50abb3fb67f",
+      "passed": true,
+      "elapsed": 3.748
+    },
+    "lrm_finish": {
+      "section": "4.14",
+      "pages": "76",
+      "items": [
+        "CMP-LRM244-FUNCTION-FINISH"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "e87b81235fadc408fd681001655495b089abe63557730fd74c1e034d9c424bfd",
+      "executed_source_sha256": "e87b81235fadc408fd681001655495b089abe63557730fd74c1e034d9c424bfd",
+      "execution": "3c17da6f-bd9b-4418-9f82-b7292989ebd4",
+      "revision": "ec2aa865f1c9edcf2f54a30da38ce52c0240bdb6",
+      "state": "FINISHED",
+      "report_sha256": "47379dc59a9a6c0610bff5963c21d2a51e2ef975202fca901d27b10427df06aa",
+      "passed": true,
+      "elapsed": 4.191
+    },
+    "lrm_abort": {
+      "section": "4.14",
+      "pages": "76",
+      "items": [
+        "CMP-LRM244-FUNCTION-ABORT"
+      ],
+      "expected": "ABORTED",
+      "source_sha256": "e93f82331d7cd106b6c697b39fb7bd6428f3976ae94e1ab261a9dec4ba783c3e",
+      "executed_source_sha256": "e93f82331d7cd106b6c697b39fb7bd6428f3976ae94e1ab261a9dec4ba783c3e",
+      "execution": "61df14ea-a01a-4752-88ba-9be4c2783ada",
+      "revision": "44fec6a692103dccd2c098cbafc00b1ddc11e686",
+      "state": "ABORTED",
+      "report_sha256": "97eb9e26c2e52dc91197b68038aad5fb096c34ee71744f8c302589138ff90399",
+      "passed": true,
+      "elapsed": 4.049
+    },
+    "lrm_files": {
+      "section": "4.17",
+      "pages": "90–92",
+      "items": [
+        "CMP-LRM244-TYPE-FILE",
+        "CMP-LRM244-FUNCTION-OPENFILE",
+        "CMP-LRM244-FUNCTION-CLOSEFILE",
+        "CMP-LRM244-FUNCTION-READFILE",
+        "CMP-LRM244-FUNCTION-WRITEFILE",
+        "CMP-LRM244-FUNCTION-DELETEFILE"
+      ],
+      "expected": "FINISHED",
+      "source_sha256": "dbe34922c530ef5e700022e400f77300c21feb65d459fea12cdec6091a13566c",
+      "executed_source_sha256": "dbe34922c530ef5e700022e400f77300c21feb65d459fea12cdec6091a13566c",
+      "execution": "9ab260ae-fb9c-4748-b55a-06ffea2a226b",
+      "revision": "9071db6f416d1129dfc39ca65a0e86e55687a876",
+      "state": "FINISHED",
+      "report_sha256": "a5c8231c098d608697e868fad534f78c2f06bbfc139afac9f087dde98f181b18",
+      "passed": true,
+      "elapsed": 3.967
+    },
+    "lrm_failure": {
+      "section": "2.1.12",
+      "pages": "24–25",
+      "items": [],
+      "expected": "ERROR",
+      "source_sha256": "036fbca4190426493c79b588214b977c646fd4a7d44f4d5bcaa8447642809206",
+      "executed_source_sha256": "036fbca4190426493c79b588214b977c646fd4a7d44f4d5bcaa8447642809206",
+      "execution": "aa0bf881-4f6b-4bb0-b458-995a02823bfb",
+      "revision": "37617965016b2206d6307b1c405525f06de5fafc",
+      "state": "ERROR",
+      "report_sha256": "15b10eafae2e455b5b87d72258f4225f25d1a392489411f288fa1c0571d80465",
+      "passed": true,
+      "elapsed": 5.43
+    }
+  },
+  "unique_inventory_items_probed": 45,
+  "items_without_direct_probes": 718,
+  "historical_reports": 47,
+  "historical_reports_with_changed_inputs": {
+    "conformance/evidence/common.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "source_port/legacy_compare_syntax.py"
+    ],
+    "conformance/evidence/obs.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "source_port/legacy_compare_syntax.py",
+      "src/dss/local.py",
+      "src/dss/server.py"
+    ],
+    "conformance/evidence/events.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "source_port/legacy_compare_syntax.py",
+      "src/dss/local.py",
+      "src/dss/server.py"
+    ],
+    "conformance/evidence/v05_common_complete.json": [
+      "conformance/limit_features_cases.py",
+      "docs/NATIVE_PACKAGE.md",
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "host_runtime/python/children.py",
+      "host_runtime/python/demo_dss.py",
+      "host_runtime/python/native.py",
+      "source_port/legacy_compare_syntax.py",
+      "src/dss/local.py",
+      "src/dss/server.py",
+      "tests/test_rng_state_patch.py"
+    ],
+    "conformance/evidence/child_policy.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "host_runtime/python/children.py",
+      "host_runtime/python/demo_dss.py",
+      "host_runtime/python/native.py",
+      "source_port/legacy_compare_syntax.py"
+    ],
+    "conformance/evidence/files.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "source_port/legacy_compare_syntax.py"
+    ],
+    "conformance/evidence/ui.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "source_port/legacy_compare_syntax.py"
+    ],
+    "conformance/evidence/v05_limit_complete.json": [
+      "conformance/limit_features_cases.py",
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "host_runtime/python/children.py",
+      "host_runtime/python/demo_dss.py",
+      "host_runtime/python/native.py",
+      "source_port/legacy_compare_syntax.py",
+      "src/dss/local.py",
+      "src/dss/server.py"
+    ],
+    "conformance/evidence/v05_observation_complete.json": [
+      "conformance/limit_features_cases.py",
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "host_runtime/python/children.py",
+      "host_runtime/python/demo_dss.py",
+      "host_runtime/python/native.py",
+      "source_port/legacy_compare_syntax.py",
+      "src/dss/local.py",
+      "src/dss/server.py"
+    ],
+    "conformance/evidence/limit.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "source_port/legacy_compare_syntax.py",
+      "src/dss/local.py",
+      "src/dss/server.py"
+    ],
+    "conformance/evidence/command_display_composed.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "host_runtime/python/children.py",
+      "host_runtime/python/demo_dss.py",
+      "host_runtime/python/native.py",
+      "source_port/legacy_compare_syntax.py",
+      "src/dss/local.py",
+      "src/dss/server.py"
+    ],
+    "conformance/evidence/proc_dictionary_composed.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "host_runtime/python/children.py",
+      "host_runtime/python/demo_dss.py",
+      "host_runtime/python/native.py",
+      "source_port/legacy_compare_syntax.py"
+    ],
+    "conformance/evidence/dta.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "source_port/legacy_compare_syntax.py"
+    ],
+    "conformance/evidence/cmd.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "source_port/legacy_compare_syntax.py",
+      "src/dss/local.py",
+      "src/dss/server.py"
+    ],
+    "conformance/evidence/v05_special_complete.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "host_runtime/python/children.py",
+      "host_runtime/python/demo_dss.py",
+      "host_runtime/python/native.py",
+      "source_port/legacy_compare_syntax.py",
+      "src/dss/local.py",
+      "src/dss/server.py",
+      "tests/test_rng_state_patch.py"
+    ],
+    "conformance/evidence/data.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "source_port/legacy_compare_syntax.py"
+    ],
+    "conformance/evidence/time.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "source_port/legacy_compare_syntax.py"
+    ],
+    "conformance/evidence/wait_control.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "host_runtime/python/children.py",
+      "host_runtime/python/demo_dss.py",
+      "host_runtime/python/native.py",
+      "source_port/legacy_compare_syntax.py",
+      "src/dss/local.py",
+      "src/dss/server.py"
+    ],
+    "conformance/evidence/predefined_containers.json": [
+      "docs/NATIVE_PACKAGE.md",
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "host_runtime/python/children.py",
+      "host_runtime/python/demo_dss.py",
+      "host_runtime/python/native.py",
+      "source_port/legacy_compare_syntax.py"
+    ],
+    "conformance/evidence/database_import.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "source_port/legacy_compare_syntax.py"
+    ],
+    "conformance/evidence/scdb.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "source_port/legacy_compare_syntax.py"
+    ],
+    "conformance/evidence/flow.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "source_port/legacy_compare_syntax.py"
+    ],
+    "conformance/evidence/python.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "source_port/legacy_compare_syntax.py"
+    ],
+    "conformance/evidence/common-silence.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "source_port/legacy_compare_syntax.py"
+    ],
+    "conformance/evidence/v05_command_complete.json": [
+      "conformance/limit_features_cases.py",
+      "docs/NATIVE_PACKAGE.md",
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "host_runtime/python/children.py",
+      "host_runtime/python/demo_dss.py",
+      "host_runtime/python/native.py",
+      "source_port/legacy_compare_syntax.py",
+      "src/dss/local.py",
+      "src/dss/server.py"
+    ],
+    "conformance/evidence/wait_time.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "host_runtime/python/children.py",
+      "host_runtime/python/demo_dss.py",
+      "host_runtime/python/native.py",
+      "source_port/legacy_compare_syntax.py"
+    ],
+    "conformance/evidence/wait_interval.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "host_runtime/python/children.py",
+      "host_runtime/python/demo_dss.py",
+      "host_runtime/python/native.py",
+      "source_port/legacy_compare_syntax.py"
+    ],
+    "conformance/evidence/notification.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "source_port/legacy_compare_syntax.py"
+    ],
+    "conformance/evidence/resource.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "host_runtime/python/native.py",
+      "source_port/legacy_compare_syntax.py",
+      "src/dss/local.py",
+      "src/dss/server.py"
+    ],
+    "conformance/evidence/prompt_timeout.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "source_port/legacy_compare_syntax.py"
+    ],
+    "conformance/evidence/v05_database_complete.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "host_runtime/python/children.py",
+      "host_runtime/python/demo_dss.py",
+      "host_runtime/python/native.py",
+      "source_port/legacy_compare_syntax.py",
+      "src/dss/local.py",
+      "src/dss/server.py"
+    ],
+    "conformance/evidence/user_database.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "host_runtime/python/native.py",
+      "source_port/legacy_compare_syntax.py"
+    ],
+    "conformance/evidence/v05_flow_complete.json": [
+      "docs/NATIVE_PACKAGE.md",
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "host_runtime/python/children.py",
+      "host_runtime/python/demo_dss.py",
+      "host_runtime/python/native.py",
+      "source_port/legacy_compare_syntax.py"
+    ],
+    "conformance/evidence/child_execution.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "host_runtime/python/children.py",
+      "host_runtime/python/demo_dss.py",
+      "host_runtime/python/native.py",
+      "source_port/legacy_compare_syntax.py"
+    ],
+    "conformance/evidence/child_arguments.json": [
+      "docs/NATIVE_PACKAGE.md",
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "host_runtime/python/children.py",
+      "host_runtime/python/demo_dss.py",
+      "host_runtime/python/native.py",
+      "source_port/legacy_compare_syntax.py"
+    ],
+    "conformance/evidence/rng.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "host_runtime/python/native.py",
+      "source_port/legacy_compare_syntax.py",
+      "src/dss/local.py",
+      "src/dss/server.py"
+    ],
+    "conformance/evidence/v05_data_complete.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "source_port/legacy_compare_syntax.py"
+    ],
+    "conformance/evidence/v05_ui_complete.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "host_runtime/python/children.py",
+      "host_runtime/python/demo_dss.py",
+      "host_runtime/python/native.py",
+      "source_port/legacy_compare_syntax.py",
+      "src/dss/local.py",
+      "src/dss/server.py"
+    ],
+    "conformance/evidence/database_scope.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "source_port/legacy_compare_syntax.py"
+    ],
+    "conformance/evidence/scheduler.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "source_port/legacy_compare_syntax.py"
+    ],
+    "conformance/evidence/value_units.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "source_port/legacy_compare_syntax.py",
+      "src/dss/local.py",
+      "src/dss/server.py"
+    ],
+    "conformance/evidence/timing.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "source_port/legacy_compare_syntax.py",
+      "src/dss/local.py",
+      "src/dss/server.py"
+    ],
+    "conformance/evidence/legacy_compare_composed.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "source_port/legacy_compare_syntax.py"
+    ],
+    "conformance/evidence/child_returns.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "host_runtime/python/children.py",
+      "host_runtime/python/demo_dss.py",
+      "host_runtime/python/native.py",
+      "source_port/legacy_compare_syntax.py"
+    ],
+    "conformance/evidence/python_sections.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "host_runtime/python/native.py",
+      "source_port/legacy_compare_syntax.py"
+    ],
+    "conformance/evidence/data-race.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "source_port/legacy_compare_syntax.py"
+    ],
+    "conformance/evidence/database_values_composed.json": [
+      "driver_plugin/pyproject.toml",
+      "driver_plugin/src/openbexi_spell_dss/display_viewer.py",
+      "driver_plugin/src/openbexi_spell_dss/server.py",
+      "host_runtime/python/native.py",
+      "source_port/legacy_compare_syntax.py"
+    ]
+  },
+  "items_with_unverified_inputs": 763,
+  "upstream_accepted": false,
+  "upstream_error": [
+    "ValueError: Evidence input changed: source_port/legacy_compare_syntax.py"
+  ],
+  "historical_cross_build_totals": {
+    "pass": 332,
+    "fail": 27,
+    "incomplete": 404
+  }
+}

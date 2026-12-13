@@ -1,0 +1,17 @@
+{
+  "isolated": true,
+  "inputs": 570,
+  "files": 617,
+  "verdict": {
+    "release": "v0.5",
+    "accepted": true,
+    "total": 763,
+    "counts": {
+      "QUALIFIED": 763
+    },
+    "v0.6_dependency_satisfied": true
+  },
+  "negative_probe": "conformance/child_arguments_report.py",
+  "modified_input_rejected": true,
+  "manifest_sha256": "087b528f9adba555bbc420f305af42d9a6c425c611d8cf2bc7bfd9d461f554cc"
+}

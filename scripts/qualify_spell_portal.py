@@ -7,12 +7,10 @@ import json
 from pathlib import Path
 import ssl
 import subprocess
+import sys
 import time
 import urllib.request
 import uuid
-
-from playwright.sync_api import expect, sync_playwright
-
 
 ROOT = Path(__file__).resolve().parents[1]
 BROWSERS = {
@@ -26,6 +24,21 @@ def docker(*args):
 
 
 def main():
+    if sys.argv[1:2] == ["--redesign"]:
+        parser = argparse.ArgumentParser(description="Run the isolated Edge and Chrome simulator journeys")
+        parser.add_argument("--redesign", action="store_true")
+        parser.add_argument("--presence", action="store_true", help="Run the browser dispatch matrix separately")
+        parser.add_argument("--output", type=Path, required=True)
+        args = parser.parse_args()
+        if "127.0.0.1:19446" not in docker("port", "spell-redesign-qa-portal-1"):
+            parser.error("The disposable browser QA project must be running on 19446")
+        script = ROOT / "scripts" / "qualify_redesign_browser.cjs"
+        command = ["node", str(script), str(args.output)]
+        if args.presence:
+            command.append("--presence")
+        raise SystemExit(subprocess.call(command))
+    from playwright.sync_api import expect, sync_playwright
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--origin", default="https://127.0.0.1:19443")
     parser.add_argument("--project", default="openbexi-spell-portal")
