@@ -60,7 +60,9 @@ python3.13 install.py
 
 The installer verifies every bundled wheel and creates a private `.venv` with the IDE, Qt desktop dependencies, simulator SDK, server, host, shared plugin and DSS Python packages. It uses no package index. The native runtime is supplied in the separate Docker archive. Installing the wheels alone does not start a simulator.
 
-The JetBrains ZIP targets IntelliJ platform builds 261 through 262.* with XDebugger. In a compatible host choose **Settings → Plugins → Install Plugin from Disk**, select the intact ZIP and restart. The client requires Python 3.13 and the IDE core. Its server workspace requires a separately configured authenticated gateway. Host acceptance remains open.
+**Windows users should run the server in Docker.** The desktop IDE runs natively on Windows. The server command needs Linux file locking (`fcntl`), so use the Compose launcher above for server execution.
+
+The JetBrains ZIP targets IntelliJ platform builds 261 through 262.* with XDebugger. In a compatible host choose **Settings → Plugins → Install Plugin from Disk**, select the intact ZIP and restart. The client requires Python 3.13 and the IDE core. Its server workspace requires a separately configured authenticated gateway. This candidate was compiled with SDK build 263.8311.190. Its declared host range remains 261–262 and host acceptance remains open.
 
 ## Browser packages
 
