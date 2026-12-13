@@ -35,7 +35,7 @@ function beginSupport() {
       ? can("developer", "engineer")
       : can("developer", "engineer", "controller", "monitor", "dss"));
   change.aiModel();
-  $("aiControls").disabled = !enabled;
+  $("aiControls").disabled = publicDemo || !enabled;
   $("aiToken").value = $("aiRequest").value = "";
   $("aiTarget").textContent =
     (dev ? "SPELL Development" : "DSS") +
@@ -48,7 +48,7 @@ function beginSupport() {
       ? "Workspace access required."
       : "Sign in to ask the assistant.";
   $("aiReview").hidden = true;
-  $("askAssistant").disabled = !enabled;
+  $("askAssistant").disabled = publicDemo || !enabled;
   set("aiReview", "");
   actions.detachPreview();
 }

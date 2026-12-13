@@ -79,7 +79,7 @@ const actions = {},
   pages = {};
 let synced = 0,
   reference = 0,
-  connection = publicDemo ? "Browser simulation" : fileMode ? "Disconnected" : "Connecting",
+  connection = fileMode && !publicDemo ? "Disconnected" : "Connecting",
   signed = false,
   identity = "",
   timer,
@@ -93,7 +93,7 @@ const can = (...list) => {
 const satBy = (id) => data.satellites.find((s) => s.id === id);
 const revBy = (id) => data.revisions.find((s) => s.id === id);
 const runBy = (id) => data.bookings.find((s) => s.id === id);
-const env = () => (signed ? "SIMULATION" : publicDemo ? "LIVE DEMO" : "OFFLINE DEMO");
+const env = () => (publicDemo ? "DEMO" : signed ? "SIMULATION" : "OFFLINE DEMO");
 const satOptions = () => data.satellites.map((s) => s.id);
 const shared = (id) => (satBy(id)?.shared ? ' <strong class="warn">SHARED DSS</strong>' : "");
 const active = (r) =>
@@ -177,7 +177,7 @@ function mergePreferences(snapshot, source) {
     snapshot.timeline = source.timeline;
 }
 async function saveAppearance(patch) {
-  if (!signed) {
+  if (!signed || publicDemo) {
     const prefs = demoPrefs();
     if (patch.theme) prefs.theme = patch.theme;
     if (patch.style) prefs.style = patch.style;
@@ -204,7 +204,9 @@ async function saveAppearance(patch) {
       if (patch.size == null) delete prefs.panelSizes[patch.panel];
       else prefs.panelSizes[patch.panel] = patch.size;
     }
+    if (publicDemo) prefs.preferenceVersion = (prefs.preferenceVersion || 0) + 1;
     putLocal("demo.appearance", prefs);
+    if (publicDemo && signed) mergePreferences(data, window.spellDemo.preferences());
     return;
   }
   const account = identity;
@@ -451,11 +453,7 @@ function theme(choice = appearance().theme || (!signed && getLocal("theme.")) ||
 }
 function header() {
   document.title = titles[page] + (page ? " · SPELL portal" : "");
-  const account = publicDemo
-    ? `<a class="button" href="${href()}">All workspaces</a>`
-    : signed
-      ? btn("logout", data.user.id + " · Sign out")
-      : link("", "", "Sign in");
+  const account = signed ? btn("logout", data.user.id + " · Sign out") : link("", "", "Sign in");
   set(
     "top",
     `<div class="row"><a class="brand" href="${href()}"><i class="orbit"></i> ${page ? "SPELL portal" : "SPELL"}</a><span id="connection">● ${connection}</span></div>
@@ -465,10 +463,10 @@ function header() {
   );
   set(
     "banner",
-    publicDemo
-      ? (page ? '<aside class="demo">Sample data · Changes stay in this browser. Server actions are disabled.</aside>' : "")
-      : signed
+    signed
       ? ""
+      : publicDemo
+      ? `<aside class="demo">${esc(window.spellDemo?.hint || "Demo unavailable")}</aside>`
       : `<aside class="demo">${fileMode ? "Standalone workspace" : connection === "Connected" ? "Sign in to see authorized data" : "No server connection"} · Sample data only. Live actions disabled.</aside>`,
   );
   theme();
@@ -482,13 +480,14 @@ function portal() {
  ${
    signed
      ? `<div class="row center"><strong>${esc(data.user.id)}</strong> · ${esc(data.user.roles.join(", "))} ${btn("logout", "Sign out")}</div>`
-     : `<form id="sign" class="row center">${txt("login", "Login", "", "text", 'autocomplete="username" required')}${txt("password", "Password", "", "password", 'autocomplete="current-password" required')}<button class="primary" ${fileMode ? "disabled" : ""}>Sign in</button></form>`
+     : `<form id="sign" class="row center">${txt("login", "Login", "", "text", 'autocomplete="username" required')}${txt("password", "Password", "", "password", 'autocomplete="current-password" required')}<button class="primary" ${fileMode && !publicDemo ? "disabled" : ""}>Sign in</button></form>`
  }
  <nav>${["timeline", "development", "dss"].map((r, i) => `<div>${link(r, "", titles[r], "launch tile" + i, r === "development" && blocked)}${r === "development" && blocked ? "<small>Developer or engineer role required</small>" : ""}</div>`).join("")}</nav>
  ${link("admin", "", "Admin", "admin", signed && !can("admin"))}${signed && !can("admin") ? "<p>Administrator role required</p>" : ""}</section>`,
   );
 }
 async function api(name, payload = {}, timeout = 8500) {
+  if (publicDemo) return window.spellDemo.request(name, payload);
   if (fileMode) throw Error("Standalone demo · live actions disabled");
   const response = await fetch("/api/" + name, {
     method: "POST",
@@ -508,12 +507,11 @@ function mount() {
   $("modal").replaceChildren();
   header();
   const area = pages[page];
-  if (publicDemo && !Object.hasOwn(pages, page)) return pages[""].mount();
-  if (!page && !publicDemo) return portal();
+  if (!page || (publicDemo && !Object.hasOwn(pages, page))) return portal();
   area?.mount();
 }
 async function synchronize() {
-  if (fileMode) return;
+  if (fileMode && !publicDemo) return;
   if (locked) {
     // A notification can arrive after the server read the previous snapshot.
     // Coalesce a burst into one trailing read instead of missing the last update.
@@ -526,7 +524,7 @@ async function synchronize() {
     previous = connection;
   try {
     const result = await api("state").catch(async (e) => {
-      if (e.status !== 401) throw e;
+      if (publicDemo || e.status !== 401) throw e;
       const res = await fetch("/api/health", { signal: AbortSignal.timeout(3000) });
       return res.json();
     });
