@@ -302,7 +302,10 @@ async function follow() {
   set("info", facts(r, false));
   set(
     "status",
-    `<h2>${esc(stateOf(r))} ${r.alert ? `<span class="warn">⚠ ${esc(r.alert)}</span>` : ""}</h2>`,
+    `<h2>${esc(stateOf(r))} ${r.alert ? `<span class="warn">⚠ ${esc(r.alert)}</span>` : ""}</h2>` +
+      (publicDemo && r.progress != null
+        ? `<div class="row"><progress aria-label="Session progress" max="100" value="${r.progress}"></progress><strong>${r.progress}%</strong> ${esc(r.activity)}</div>`
+        : ""),
   );
   if (!signed) {
     const start = now() - 12000;
@@ -531,7 +534,9 @@ function development() {
  <div id="decision" class="row"></div><div id="tests"></div>`,
   );
   $("editor").value = "import time\n\n# DSS checkout\ntime.sleep(3)\n";
-  if (!enabled) $("checks").textContent = "Local drafts only · sign in with development access to test";
+  if (!enabled) $("checks").textContent = publicDemo
+    ? "Local drafts only · Testing and publishing require the full installation."
+    : "Local drafts only · sign in with development access to test";
   // Library and draft operations also work during a partial asset update.
   refreshDev();
   if (typeof spellChecks === "function" && typeof spellGrammar !== "undefined") {

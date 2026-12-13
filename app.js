@@ -453,7 +453,9 @@ function theme(choice = appearance().theme || (!signed && getLocal("theme.")) ||
 }
 function header() {
   document.title = titles[page] + (page ? " · SPELL portal" : "");
-  const account = signed ? btn("logout", data.user.id + " · Sign out") : link("", "", "Sign in");
+  const account = publicDemo
+    ? demoController()
+    : signed ? btn("logout", data.user.id + " · Sign out") : link("", "", "Sign in");
   set(
     "top",
     `<div class="row"><a class="brand" href="${href()}"><i class="orbit"></i> ${page ? "SPELL portal" : "SPELL"}</a><span id="connection">● ${connection}</span></div>
@@ -465,25 +467,30 @@ function header() {
     "banner",
     signed
       ? ""
-      : publicDemo
-      ? `<aside class="demo">${esc(window.spellDemo?.hint || "Demo unavailable")}</aside>`
       : `<aside class="demo">${fileMode ? "Standalone workspace" : connection === "Connected" ? "Sign in to see authorized data" : "No server connection"} · Sample data only. Live actions disabled.</aside>`,
   );
   theme();
   tickClock();
 }
+function demoController() {
+  return `<strong>${esc(data.user.id)}</strong> · Controller ${btn("resetDemo", "Reset demo")}`;
+}
 function portal() {
-  const blocked = signed && !can("engineer", "developer");
+  // The demo controller can browse example records without administrator rights.
+  const blocked = !publicDemo && signed && !can("engineer", "developer");
+  const adminBlocked = !publicDemo && signed && !can("admin");
   set(
     "main",
     `<section class="home"><h1> SPELL portal </h1>
  ${
-   signed
+   publicDemo
+     ? `<div class="row center">${demoController()}</div>`
+     : signed
      ? `<div class="row center"><strong>${esc(data.user.id)}</strong> · ${esc(data.user.roles.join(", "))} ${btn("logout", "Sign out")}</div>`
      : `<form id="sign" class="row center">${txt("login", "Login", "", "text", 'autocomplete="username" required')}${txt("password", "Password", "", "password", 'autocomplete="current-password" required')}<button class="primary" ${fileMode && !publicDemo ? "disabled" : ""}>Sign in</button></form>`
  }
  <nav>${["timeline", "development", "dss"].map((r, i) => `<div>${link(r, "", titles[r], "launch tile" + i, r === "development" && blocked)}${r === "development" && blocked ? "<small>Developer or engineer role required</small>" : ""}</div>`).join("")}</nav>
- ${link("admin", "", "Admin", "admin", signed && !can("admin"))}${signed && !can("admin") ? "<p>Administrator role required</p>" : ""}</section>`,
+ ${link("admin", "", "Admin", "admin", adminBlocked)}${adminBlocked ? "<p>Administrator role required</p>" : ""}</section>`,
   );
 }
 async function api(name, payload = {}, timeout = 8500) {
@@ -505,6 +512,11 @@ async function api(name, payload = {}, timeout = 8500) {
 function mount() {
   $("modal").close();
   $("modal").replaceChildren();
+  if (publicDemo && !signed) {
+    set("top", '<span class="badge">DEMO</span>');
+    set("main", '<section class="home"><h1>Demo unavailable</h1><p>Enable browser storage and reload the complete demo.</p></section>');
+    return;
+  }
   header();
   const area = pages[page];
   if (!page || (publicDemo && !Object.hasOwn(pages, page))) return portal();
@@ -556,7 +568,7 @@ async function synchronize() {
       queueMicrotask(refreshPage);
     }
   }
-  if (prior !== identity) {
+  if (prior !== identity || (publicDemo && !signed)) {
     pendingPanels.clear();
     if (!signed) data = samples();
     mount();
@@ -616,7 +628,8 @@ function refreshPage() {
   synchronize().catch((e) => toast(e.message));
 }
 window.addEventListener("DOMContentLoaded", () => {
-  mount();
+  // Load the controller snapshot before rendering any demo workspace.
+  if (!publicDemo) mount();
   refreshPage();
   setInterval(() => {
     // Reconcile time-based changes even if a live channel is quiet.
