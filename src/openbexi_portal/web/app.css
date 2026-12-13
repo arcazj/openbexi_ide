@@ -304,6 +304,9 @@ footer,
   text-align: left;
   margin: 42px 0;
 }
+[data-spell-demo] .home .row {
+  align-items: center;
+}
 .home form label {
   margin: 0;
 }

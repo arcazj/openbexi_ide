@@ -4,15 +4,15 @@
 
 **[Open the SPELL portal](https://arcazj.github.io/openbexi_ide/)** · [Demo guide](docs/LIVE_DEMO.md) · [Download the offline ZIP](https://arcazj.github.io/openbexi_ide/OpenBEXI-SPELL-demo.zip) · [SHA-256](https://arcazj.github.io/openbexi_ide/SHA256SUMS.txt)
 
-Use `openbexi` for both **Login** and **Password**. The **DEMO** badge identifies the browser simulation. **Connected** means the built-in JavaScript simulator is ready. Choose **Timeline** to preview a booking or **SPELL Development** to edit one of 51 examples.
+The demo opens as **Flight-01 · Controller** without a login. Choose **Timeline** to follow three simulated satellites. Select the paused `maneuver_checkout` on SAT-A and choose **Control**.
 
-The demo uses the same screens as the local portal. It keeps sample data in your browser and cannot execute SPELL code or send commands. [Companion SPELL plugin](https://github.com/arcazj/openbexi_spell_plugin) · [Version history](docs/RELEASE_TAGS.md)
+The **DEMO** badge identifies browser playback. **Reset demo** restores the sample schedule in every open demo tab. All commands and readings stay in your browser. [Companion SPELL plugin](https://github.com/arcazj/openbexi_spell_plugin) · [Version history](docs/RELEASE_TAGS.md)
 
 OpenBEXI IDE supports local and shared Python development and debugging on CPython 3.13. Its optional SPELL portal lets a team schedule procedures for simulated satellites, follow execution in the source code and replay the results.
 
 [Run the local simulator](#sign-in-or-explore-offline) · [Screenshot walkthrough](#spell-portal-walkthrough) · [Desktop setup](#use-and-develop) · [Windows installation](#windows-installation) · [Architecture](docs/SPELL_PORTAL_ARCHITECTURE.md)
 
-![SPELL demo sign-in with the Connected indicator, DEMO badge and four workspace links](docs/screenshots/spell-portal/live-demo.png)
+![SPELL portal in demo mode with Flight-01 in control, Reset demo and the four workspaces](docs/screenshots/spell-portal/live-demo.png)
 
 ## Current status
 
@@ -47,7 +47,7 @@ These screenshots follow procedure selection, scheduling, execution and replay a
 
 ### Sign in or explore offline
 
-In the [live demo](https://arcazj.github.io/openbexi_ide/), sign in and select the paused `maneuver_checkout` session on **Timeline**. Choose **Control**, open the **TLM** pin for `TM.AOCS.PROGRESS` and select **Step**. The sample advances from 25% to 30%. **Resume** and **Pause** control playback. Open **Monitor (read only)** from the same timeline session to follow along in another tab. See the [demo guide](docs/LIVE_DEMO.md) for offline use and reset instructions.
+In the [live demo](https://arcazj.github.io/openbexi_ide/), select **Control** for SAT-A’s paused maneuver. Open the **TLM** pin on line 12. **Step** advances the pointing reading from 28% to 33%. Select **Resume** to continue to the return prompt. Open **Monitor (read only)** from the same session or **DSS** to follow the readings and command receipts in another tab. The [demo guide](docs/LIVE_DEMO.md) also covers the survey, timeout and recovery exercises.
 
 For native execution, keep the two repositories side by side as `openbexi_ide` and `openbexi_spell_plugin`. The local setup requires Python 3.13, Docker with Linux containers and the [two pinned simulation images](docs/SPELL_PORTAL_SIMULATION.md#launch). The demo ZIP contains only browser assets. With the prerequisites installed, start the local simulator from the IDE root.
 
@@ -56,8 +56,6 @@ For native execution, keep the two repositories side by side as `openbexi_ide` a
 ```
 
 Open [SPELL portal](http://127.0.0.1:19444/workspace/) in Edge or Chrome. **Connected** means the server is reachable. **Offline demo** means you're viewing sample data. On a fresh local simulator, use `openbexi` for both login and password. The badge changes to **Simulation** after sign-in. Each workspace opens in a separate tab.
-
-![SPELL portal sign-in page with connection status and buttons for Timeline, SPELL Development, DSS and Admin](docs/screenshots/spell-portal/portal.png)
 
 For the same browser simulation offline, extract the [demo ZIP](https://arcazj.github.io/openbexi_ide/OpenBEXI-SPELL-demo.zip) and open `index.html`. Opening the [unpackaged portal](src/openbexi_portal/web/index.html) directly from a checkout gives you the **Offline demo** fallback with sample previews, local drafts and booking disabled.
 

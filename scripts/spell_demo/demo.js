@@ -1,19 +1,18 @@
 "use strict";
 
-// Included only by build_spell_demo.py. Return fixtures to the normal portal
-// views. Never evaluate source, forward requests or store submitted credentials.
+// Static build only. The browser stores the schedule and controller choices.
+// All workspaces derive their views from these same records and the same clock.
 (() => {
   if (!publicDemo || !fileMode) throw Error("A static demo document is required");
 
-  const account = "openbexi";
-  const hint = "Demo only · Use openbexi for both login and password. Changes stay in this browser.";
-  const session = "sample.schedule";
+  const playback = demoPlayback;
+  const key = "controller.schedule.v1";
   const base = samples();
   const { satellites, revisions } = base;
-  const user = { id: account, roles: ["admin"], satellites: satellites.map(s => s.id), enabled: true };
+  satellites.push({ ...satellites[0], id: "SAT-C", dss: "demo-2", test: "test-demo-2" });
+  const user = { id: "Flight-01", roles: ["controller"], satellites: satellites.map(s => s.id), enabled: true };
   const registry = {
     user: [user,
-      { id: "operator", roles: ["controller"], satellites: user.satellites, enabled: true },
       { id: "engineer", roles: ["engineer", "developer"], satellites: ["SAT-B"], enabled: true },
       { id: "observer", roles: ["monitor"], satellites: ["SAT-A"], enabled: true },
     ],
@@ -28,130 +27,153 @@
   };
   const source = id => revisions.find(p => p.id === id);
   const target = ({ sat, test }) => satellites.find(s => s.id === sat)[test ? "test" : "dss"];
-
-  function schedule() {
-    const rows = samples().bookings;
-    // One example starts paused for stepping, another is already playing.
-    const playing = rows.find(row => row.id === "demo-4");
-    playing.start = Date.now() - 2 * minute;
-    playing.end = playing.start + playing.duration;
-    playing.state = "Running";
-    for (const row of rows) {
-      row.owner = account;
-      row.requested = row.start;
-      row.step = row.id === "demo-1" ? 5 : 0;
-      row.since = row.phase === "PAUSED" ? null : row.start;
-    }
-    return rows;
+  const scripts = new Map();
+  function frames(row) {
+    const id = row.source_revision;
+    if (!scripts.has(id)) scripts.set(id, playback.script(source(id)));
+    return scripts.get(id);
+  }
+  function dispatch(row) {
+    const manual = row.execution_mode === "manual";
+    return { ...row, requested: row.start, end: row.start + row.duration, owner: user.id, monitors: 0,
+      marks: [{ at: row.start, step: 0, play: !manual, action: manual ? "Manual start" : "Automatic start" }] };
+  }
+  function fresh() {
+    const created = Date.now();
+    const entries = [
+      ["SAT-A", "payload_enable", -63], ["SAT-A", "maneuver_checkout", -3],
+      ["SAT-A", "payload_enable", 34], ["SAT-A", "pass_report", 74],
+      ["SAT-B", "survey_sweep", -1], ["SAT-B", "status_check", 12],
+      ["SAT-B", "payload_enable", 65], ["SAT-C", "pass_report", -44],
+      ["SAT-C", "lock_recovery", -2], ["SAT-C", "commissioning", 30],
+    ];
+    const rows = entries.map(([sat, name, offset], i) => {
+      const p = revisions.find(r => r.name === name);
+      return dispatch({ id: "demo-" + i, procedure: name, source_revision: p.id, satellite: sat,
+        destination: target({ sat }), test: false, execution_mode: p.mode, type: name === "pass_report" ? "INFO" : "CMD",
+        start: created + offset * minute, duration: 10 * minute, tolerance: 5 * minute,
+        service: i === 4 ? "Antenna-2" : "Antenna-1", resource: "Receiver-A", revision: 1 });
+    });
+    const pointing = rows.find(b => b.procedure === "maneuver_checkout");
+    playback.operate(pointing, frames(pointing), pointing.start + 8000, "pause");
+    const survey = rows.find(b => b.procedure === "survey_sweep");
+    playback.operate(survey, frames(survey), created - 5000, "run");
+    return { created, rows, read: [] };
   }
 
-  // A short, repeating playhead shared by the Timeline, Control and Monitor tabs.
-  function frame(row, time) {
-    if (["FINISHED", "ABORTED"].includes(row.state) || row.start > time) return row;
-    const elapsed = row.since == null ? 0 : Math.floor((time - row.since) / 1500);
-    const step = row.step + elapsed;
-    const lines = source(row.source_revision).source.trimEnd().split("\n");
-    const offset = row.id === "demo-1" ? lines.findIndex(s => s.includes("TM.AOCS.PROGRESS")) - 5 : 0;
-    const line = 1 + (step + offset) % lines.length;
-    return { ...row, step, state: "Running", phase: row.since == null ? "PAUSED" : "RUNNING",
-      alert: row.since == null ? "Resume required" : null, connected: true, controller: account,
-      line: "sample:" + line, execution_id: "sample-" + row.id, actual_start: row.start };
+  function mission() {
+    const value = getLocal(key, null);
+    if (value) return value;
+    const initial = fresh();
+    putLocal(key, initial);
+    return initial;
   }
-
-  function detail(booking) {
-    const text = source(booking.source_revision).source;
-    const observations = [];
-    if (booking.id === "demo-1") {
-      const channel = "TM.AOCS.PROGRESS";
-      const line = text.split("\n").findIndex(s => s.includes(channel)) + 1;
-      const samples = Array.from({ length: 1 + booking.step % 21 }, (_, i) => ({
-        at: booking.start + 1500 * i, value: i * 5, progress: i * 5, quality: "Demo",
-        angle: i * 1.75, target: 35, phase: i < 20 ? "SLEWING" : "LOCKED",
-      }));
-      observations.push({ channel, line, comparison: ">=", expected: 80, unit: "%",
-        samples, count: samples.length, started: booking.start, stable: 1,
-        consecutive: Number(samples.length > 16), status: samples.length > 16 ? "Matched" : "Sample" });
-    }
-    return { booking, source: text, observations, commands: [],
-      report: "DEMO · " + booking.procedure + " · " + stateOf(booking) + " · Illustrative playback",
-      events: [{ at: booking.start, kind: "Sample", detail: booking.procedure, actor: account }] };
+  function database(destination) {
+    const fixture = demoDictionary();
+    fixture.database.commands.push({ name: "SLEW", alias: "", description: "Point to a simulated angle" });
+    fixture.database.telemetry.push(...Object.keys(playback.units).map(item_id =>
+      ({ item_id, alias: "", description: "Sample spacecraft telemetry", low: null, high: null })));
+    return { ...fixture, destination };
   }
-
-  function dss(payload) {
-    const tick = Math.floor(Date.now() / 1000);
-    const phase = tick / 5 + satellites.findIndex(s => s.id === payload.sat) + Number(payload.test);
-    const values = [28 + Math.sin(phase) * 0.37, 1.2 + Math.cos(phase) * 0.15, 21 + Math.sin(phase / 3)];
-    const destination = target(payload);
-    return {
-      destination, satellite: payload.sat, sampled_at: Date.now(),
-      state: {
-        scenario_id: "GENERIC", automatic_clock: true, running: true, simulation_time_ns: tick % 86400 * 1e9,
-        epoch: destination, tick, revision: tick,
-        telemetry: demoDictionary().database.telemetry.map(({ item_id }, i) => ({
-          item_id, engineering: { value: Number(values[i].toFixed(2)) }, unit: ["V", "A", "°C"][i], quality: "DEMO",
-        })),
-      },
-      commands: ["CMD2", "CMD1"].map((command, i) => ({
-        command, sat: payload.sat, dss: destination, id: "sample-" + i, at: (tick - tick % 30 - i * 30) * 1000,
-        proc: "commissioning", booking: "demo-0", execution: "demo-run-0", result: "DEMO",
-        receipt: JSON.stringify({ command, satellite: payload.sat, simulated: true }),
-      })),
-    };
+  function dss(rows, p, clock) {
+    const destination = target(p);
+    const samples = rows.filter(r => r.destination === destination && r.start <= clock)
+      .map(r => playback.replay(r, frames(r), clock))
+      .sort((a, b) => b.booking.start - a.booking.start);
+    const commands = samples.flatMap(s => s.commands).sort((a, b) => b.at - a.at);
+    const tick = Math.floor(clock / 1000);
+    const phase = tick / 5 + user.satellites.indexOf(p.sat);
+    const pointing = samples.find(s => s.observations.some(t => t.channel.startsWith("TM.AOCS.")));
+    const values = { ...playback.baseline, ...pointing?.tm };
+    const power = commands.find(c => ["CMD1", "CMD2"].includes(c.command));
+    values["TM.PAYLOAD.ENABLED"] = power?.command === "CMD1";
+    const moving = values["TM.AOCS.STATUS"] === "SLEWING";
+    const parameter = (item_id, value, unit) => ({ item_id, engineering: { value }, unit, quality: "GOOD" });
+    const telemetry = [
+      parameter("POWER.BUS_VOLTAGE", +(28 + 0.2 * Math.sin(phase) - (moving ? 0.12 : 0)).toFixed(2), "V"),
+      parameter("POWER.CURRENT", +(1.2 + 0.08 * Math.cos(phase) + (moving ? 0.7 : 0)).toFixed(2), "A"),
+      parameter("THERMAL.TEMP", +(21 + Math.sin(phase / 3)).toFixed(2), "°C"),
+      ...Object.entries(values).map(([name, value]) => parameter(name, value, playback.units[name])),
+    ];
+    return { destination, satellite: p.sat, commands, sampled_at: clock,
+      state: { scenario_id: "GENERIC", automatic_clock: true, running: true, simulation_time_ns: tick % 86400 * 1e9,
+        epoch: destination, tick, revision: tick, telemetry } };
   }
 
   function request(name, p) {
+    const schedule = mission(), { rows } = schedule;
     const clock = Date.now();
-    if (name === "login") {
-      if (p.login !== account || p.password !== account) throw Error(hint);
-      putLocal(session, schedule());
-      return;
+    if (name === "state") {
+      const bookings = rows.map(r => playback.snapshot(r, frames(r), clock));
+      const notices = bookings.flatMap((b, i) => {
+        if (!b.alert) return [];
+        const id = i + 1;
+        return [{ id, label: b.alert, booking: b.id, at: b.start, read: schedule.read.includes(b.id + ":" + b.serial) }];
+      });
+      const busy = bookings.filter(active).length;
+      const slots = Array.from({ length: 6 }, (_, i) => ({ busy: i < busy }));
+      return { ...base, ...preferences(), user, registry, clock, bookings, slots, notices };
     }
-    if (name === "logout") return putLocal(session, null);
-    const rows = getLocal(session, null);
-    if (!rows) {
-      if (name === "state") return { clock };
-      throw Error(hint);
-    }
-    if (name === "state") return {
-      ...base, ...preferences(), user, builtinAdmin: account, registry, clock,
-      bookings: rows.map(row => frame(row, clock)), slots: [{ busy: true }, { busy: false }],
-    };
-    if (name === "dss") return dss(p);
-    if (name === "dss_database") return { ...demoDictionary(), destination: target(p) };
+    if (name === "dss") return dss(rows, p, clock);
+    if (name === "dss_database") return database(target(p));
     if (name === "source") return source(p.id);
-
+    if (name === "read_notice") {
+      const entry = rows.find(r => r.id === p.booking);
+      if (entry) schedule.read.push(entry.id + ":" + entry.marks.length);
+      return putLocal(key, schedule);
+    }
     const row = rows.find(b => b.id === p.id);
     if (name === "preview" || name === "book") {
       const { plan } = p;
-      const start = p.expected ?? (plan.mode === "at" ? plan.time : clock + plan.time);
-      if (!start || !Number.isFinite(start) || !(plan.duration > 0)) throw Error("Check start time and duration");
+      const start = plan.mode === "now" ? clock : p.expected ?? (plan.mode === "at" ? plan.time : clock + plan.time);
+      if (!Number.isFinite(start) || !Number.isFinite(plan.duration) || plan.duration <= 0 || start < clock - 1000)
+        throw Error("Choose a future time or Start now and check the duration.");
+      if (p.id && (!row || row.start <= clock || row.revision !== p.revision))
+        throw Error("Booking changed or started. Select it again.");
       if (name === "preview") return { requested: start, proposed: start, adjustments: [] };
-      const booking = {
-        ...plan, id: p.id || p.key, source_revision: p.revision_id, procedure: source(p.revision_id).name,
-        satellite: p.sat, destination: target(p), test: p.test, owner: account, monitors: 0,
-        start, requested: start, end: start + plan.duration, state: "Booked",
-        step: 0, since: plan.execution_mode === "manual" ? null : start,
-      };
+      const booking = dispatch({ ...plan, id: p.id || p.key, source_revision: p.revision_id,
+        procedure: source(p.revision_id).name, satellite: p.sat, destination: target(p), test: p.test,
+        start, revision: (row?.revision || 0) + 1 });
       if (row) Object.assign(row, booking);
       else rows.push(booking);
-      putLocal(session, rows);
+      putLocal(key, schedule);
       return booking;
     }
-    if (name === "cancel" && row?.start > clock) return putLocal(session, rows.filter(b => b !== row));
-    if (name === "detail" && row) return detail(frame(row, clock));
+    if (name === "cancel" && row?.start > clock && row.revision === p.revision) {
+      schedule.rows = rows.filter(b => b !== row);
+      return putLocal(key, schedule);
+    }
+    if (name === "detail" && row)
+      return { ...playback.replay(row, frames(row), clock), source: source(row.source_revision).source };
     if (name === "operate" && row) {
-      const current = frame(row, clock);
+      const current = playback.snapshot(row, frames(row), clock);
       if (["bind", "monitor", "disconnect", "leave"].includes(p.op)) return current;
-      if (["run", "step", "pause", "abort"].includes(p.op)) {
-        row.step = current.step + Number(p.op === "step");
-        row.since = p.op === "run" ? clock : null;
-        if (p.op === "abort") Object.assign(row, { state: "ABORTED", phase: "", alert: null, end: clock });
-        putLocal(session, rows);
-        return frame(row, clock);
-      }
+      if (page !== "executor" || !active(current) || p.serial !== current.serial)
+        throw Error("Open Control from the current timeline session.");
+      playback.operate(row, frames(row), clock, p.op, p.answer);
+      putLocal(key, schedule);
+      return playback.snapshot(row, frames(row), clock);
     }
     throw Error("Available in the full installation");
   }
 
-  window.spellDemo = { hint, preferences, request };
+  function reloadMission() {
+    // Rebuild session-specific panels. Leave the editor and its unsaved text in place.
+    if (["timeline", "test-timeline", "executor", "monitor", "dss"].includes(page)) location.reload();
+    else refreshPage();
+  }
+  actions.resetDemo = () => dialog("Reset the demo?",
+    "<p>Restore the sample sessions and command history in all demo tabs. Saved drafts and display preferences stay on this device.</p>" +
+    btn("restoreSamples", "Restore sample sessions", "primary"));
+  actions.restoreSamples = () => {
+    putLocal(key, fresh());
+    actions.dismiss();
+    reloadMission();
+  };
+  window.addEventListener("storage", event => {
+    if (event.key !== localKey(key)) return;
+    if (JSON.parse(event.oldValue)?.created !== JSON.parse(event.newValue)?.created) reloadMission();
+    else refreshPage();
+  });
+  window.spellDemo = { preferences, request };
 })();

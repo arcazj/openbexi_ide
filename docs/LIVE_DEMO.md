@@ -2,27 +2,30 @@
 
 [![Launch live demo](screenshots/spell-portal/launch-demo.svg)](https://arcazj.github.io/openbexi_ide/)
 
-Use `openbexi` for both **Login** and **Password**. The browser checks these public sample credentials locally. Use sample data throughout the demo.
+The demo opens as **Flight-01 · Controller** with no login. The **DEMO** badge stays visible. **Connected** means the browser simulator is ready. The [local Docker portal](SPELL_PORTAL_SIMULATION.md#launch) still requires authentication for controller access and shows **SIMULATION** after sign-in.
 
-The **DEMO** badge stays visible after sign-in. **Connected** means the JavaScript simulator is ready. The [Docker portal](SPELL_PORTAL_SIMULATION.md#launch) shows **SIMULATION** after sign-in and connects to the native SPELL services.
+## Follow a session across tabs
 
-## Follow one session in two tabs
+1. Open **Timeline** and select the paused `maneuver_checkout` on SAT-A. Choose **Control** to open the Executor. Leave the Timeline tab open.
+2. Select the **TLM** pin beside `TM.AOCS.PROGRESS` on line 12. **Step** moves the reading from 28% to 33%. The small progress bar above the source tracks the whole procedure. The bar in the telemetry panel tracks the current move.
+3. Choose **Monitor (read only)** in the same Timeline dialog. Open **DSS** from the portal and select SAT-A. Use the same browser profile for all four tabs.
+4. Select **Resume** in Control. The progress, pointing error and lock checks run in order. **Pause** holds the current step across tabs. A reload preserves the paused state.
+5. At the return prompt, choose **Yes** to send a simulated return command or **No** to finish at 35°. Confirm with **Answer prompt**. Check the DSS command log and select the finished session on Timeline to review its history.
 
-1. Open **Timeline**. Select the paused `maneuver_checkout` session on SAT-A and choose **Control**.
-2. On line 12, select the **TLM** pin beside `TM.AOCS.PROGRESS`. The left panel shows 25%. Select **Step** to advance to 30%.
-3. Return to the Timeline tab and choose **Monitor (read only)** for the same session. In Control, select **Resume** and then **Pause**. Both tabs follow the same playback when opened in the same browser profile.
-4. Select a finished session on the timeline to see its example history. To reset the schedule, **Sign out** and sign back in.
-
-## Explore the other screens
+## Try another scenario
 
 | Workspace | Try it |
 | --- | --- |
-| Timeline | Choose **Select procedures**, select `lrm_logic` and click **Preview**. **Start now** adds a sample booking. **Cancel** discards the preview. |
+| Timeline | Choose **Select procedures**, choose `commissioning` and open **Preview**. **Start now** adds a sample booking. **Cancel** discards the preview. A manual booking waits for **Resume**. |
+| SAT-B | Follow `survey_sweep` through three positions. Inspect the separate telemetry visits and the payload commands in DSS. |
+| SAT-C | Open `lock_recovery` in Control. Select **Acknowledge**, then **Resume**. The recovery checks telemetry again without repeating the original command. |
 | SPELL Development | Browse 51 examples, edit a copy and expand **Syntax view & side-by-side comparison**. **Save local draft** keeps your changes in this browser. |
-| DSS | Watch generated telemetry change, select a channel and open a sample command receipt. |
-| Admin | Browse example users, roles, satellites, simulators, monitor limits and timeline styles. |
+| DSS | Select a satellite and a channel to plot. Open a command receipt to check its time, target and result. |
+| Admin | Browse sample accounts, roles, satellites, simulators, monitor limits and timeline styles. |
 
-The demo repeats a simple sequence of line highlights and sample values. It does not evaluate code, resolve scheduling conflicts, issue commands, change server records or contact AI providers. Actions that need the full installation are disabled or explain the limitation. Signing out clears the shared sample schedule. Local drafts and display preferences remain in browser storage.
+**Reset demo → Restore sample sessions** resets bookings, operator choices and command history across open demo tabs. Local drafts and display preferences remain in browser storage.
+
+The browser uses scripted readings for the example missions and a source walkthrough for other procedures. It cannot execute arbitrary SPELL code, resolve scheduling conflicts, publish drafts, contact AI services or send commands to spacecraft. Use the Docker installation for native execution and server-side validation.
 
 ## Run the demo offline
 
@@ -39,9 +42,10 @@ py -3.13 scripts/build_spell_demo.py .qualification/demo --zip .qualification/de
 Get-FileHash .qualification/demo/OpenBEXI-SPELL-demo.zip -Algorithm SHA256
 ```
 
-The browser tests use Node.js, Playwright and installed browsers. They check the login, all six workspaces, shared playback, sample booking, mobile layout and network isolation. To test an extracted ZIP, substitute its `file:///.../index.html` URL.
+The browser tests use Node.js, Playwright and installed browsers. The checks cover automatic controller access, all six workspaces, shared telemetry, prompts, warnings, aborts, booking, history, reset, mobile layout and network isolation. To test an extracted ZIP, substitute its `file:///.../index.html` URL.
 
 ```powershell
+node --test tests/test_spell_playback.cjs
 node scripts/qualify_spell_demo.cjs https://arcazj.github.io/openbexi_ide/ chrome
 node scripts/qualify_spell_demo.cjs https://arcazj.github.io/openbexi_ide/ msedge
 ```

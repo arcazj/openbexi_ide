@@ -24,6 +24,11 @@ async function main() {
       p.on("console", msg => { if (msg.type() === "error") faults.push(msg.text()); });
     });
 
+    await context.addInitScript(() => {
+      new MutationObserver(() => {
+        if (document.querySelector("#sign, #password")) window.sawLogin = true;
+      }).observe(document, { subtree: true, childList: true });
+    });
     const home = await context.newPage();
     await home.goto(base);
     assert.match(await home.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute("content"),
@@ -32,25 +37,16 @@ async function main() {
     assert.equal(await home.innerText("#top .badge"), "DEMO");
     assert.equal(await home.innerText(".home h1"), "SPELL portal");
     assert.deepEqual(await home.locator(".home a").allInnerTexts(), ["Timeline", "SPELL Development", "DSS", "Admin"]);
-    assert.match(await home.innerText("#banner"), /openbexi/);
-    const sign = async password => {
-      await home.fill("#login", "openbexi");
-      await home.fill("#password", password);
-      await home.click("#sign button");
-    };
-    await sign("wrong-demo-password");
-    await home.locator("#toast", { hasText: "openbexi" }).waitFor();
-    assert.equal(await home.inputValue("#password"), "");
-    assert.equal(await home.evaluate(() => JSON.stringify(localStorage).includes("wrong-demo-password")), false);
-    await sign("openbexi");
-    await home.waitForSelector(action("logout"));
-    assert.equal(await home.locator(".home a").count(), 4);
-    console.log(channel, "portal login OK");
+    assert.match(await home.innerText(".home"), /Flight-01\s*·\s*Controller/);
+    assert.equal(await home.evaluate(() => !!window.sawLogin), false);
+    assert.equal(await home.locator(action("logout")).count(), 0);
+    console.log(channel, "controller portal without login OK");
 
     // Follow the links produced by the application, including their actual tabs.
     async function open(link, route) {
       const [tab] = await Promise.all([context.waitForEvent("page"), link.click()]);
-      await tab.waitForSelector('#top ' + action("logout"));
+      await tab.waitForSelector('#top ' + action("resetDemo"));
+      assert.equal(await tab.evaluate(() => !!window.sawLogin), false);
       assert.equal(new URL(tab.url()).searchParams.get("page"), route);
       assert.equal(await tab.innerText("#top .badge"), "DEMO");
       assert.equal(await tab.locator('input[type="password"],#aiToken:enabled').count(), 0);
@@ -73,17 +69,48 @@ async function main() {
     const command = name => control.locator('#controls [data-id="' + name + '"]').click();
     await control.locator('.tlm-pin[data-id$=":TM.AOCS.PROGRESS"]').first().click();
     const progress = control.locator("#trace progress");
-    assert.equal(await progress.getAttribute("value"), "25");
+    const dss = await workspace("dss");
+    const pointing = n => dss.locator("#clockState").filter({ hasText: n + "%" }).waitFor();
+    assert.equal(await progress.getAttribute("value"), "28");
+    await pointing(28);
     await command("step");
-    await control.waitForSelector('#trace progress[value="30"]');
+    await control.waitForSelector('#trace progress[value="33"]');
+    await pointing(33);
     assert.doesNotMatch(await control.innerText("#trace"), /undefined|NaN/);
     await command("run");
     await monitor.locator("#status", { hasText: "RUNNING" }).waitFor();
-    await control.waitForFunction(() => document.querySelector("#trace progress").value > 30);
+    await control.waitForFunction(() => document.querySelector("#trace progress").value > 33);
     await command("pause");
     await monitor.locator("#status", { hasText: "PAUSED" }).waitFor();
+    const paused = await progress.getAttribute("value");
+    await pointing(paused);
+    await control.reload();
+    await control.locator('.tlm-pin[data-id$=":TM.AOCS.PROGRESS"]').first().click();
+    assert.equal(await progress.getAttribute("value"), paused);
+    await command("run");
+    await control.waitForSelector("#answer", { timeout: 30000 });
+    await monitor.locator("#status", { hasText: "PROMPT" }).waitFor();
+    await bar("demo-1").filter({ hasText: "Answer required" }).waitFor();
+    await control.selectOption("#answer", { label: "No" });
+    await command("answer");
+    await monitor.locator("#status", { hasText: "FINISHED" }).waitFor();
+    assert.match(await monitor.innerText("#events"), /Answered No/);
+    assert.equal(await dss.locator("#log tr").filter({ hasText: "SLEW" }).count(), 1);
     await monitor.close();
     await control.close();
+    await timeline.click("#modal " + action("dismiss"));
+    await bar("demo-1").click();
+    await timeline.locator("#left", { hasText: "Answered No" }).waitFor();
+    await timeline.click("#left " + action("closeLeft"));
+    await bar("demo-8").click();
+    const recovery = await follow("executor");
+    await recovery.locator('#controls [data-id="ack"]').click();
+    await recovery.locator('#controls [data-id="run"]').click();
+    await recovery.locator('#controls [data-id="abort"]').click();
+    await recovery.locator('#modal [data-id="confirmAbort"]').click();
+    await recovery.locator("#status", { hasText: "ABORTED" }).waitFor();
+    assert.match(await recovery.innerText("#events"), /Warning acknowledged/);
+    await recovery.close();
     await timeline.click("#modal " + action("dismiss"));
     await timeline.locator('#right ' + action("tree")).click();
     const procedures = timeline.locator("#procedureList .procedure");
@@ -93,8 +120,7 @@ async function main() {
     assert.equal(await timeline.innerText("#previewTitle"), "lrm_logic");
     await timeline.click("#commit");
     await timeline.locator(".bar", { hasText: "lrm_logic" }).first().waitFor();
-    await timeline.close();
-    console.log(channel, "timeline, sample booking, control, monitor and TLM OK");
+    console.log(channel, "timeline, booking, control, monitor, prompt, TLM, acknowledgment and abort OK");
 
     const dev = await workspace("development");
     assert(await dev.locator(action("loadRevision")).count() >= 51);
@@ -105,12 +131,11 @@ async function main() {
     assert.match(await dev.innerText("#highlight"), /local example/);
     await dev.click(action("offlineSave"));
     await dev.locator("#toast", { hasText: "this device" }).waitFor();
-    await dev.click(action("save"));
-    await dev.locator("#toast", { hasText: "full installation" }).waitFor();
+    assert(await dev.locator(action("save")).isDisabled());
+    assert(await dev.locator(action("test")).isDisabled());
     assert(await dev.locator("#askAssistant").isDisabled());
     await dev.close();
 
-    const dss = await workspace("dss");
     await dss.locator(action("receipt")).first().waitFor();
     await dss.waitForFunction(s => document.querySelector("#tm").textContent !== s, await dss.textContent("#tm"));
     await dss.locator(action("receipt")).first().click();
@@ -122,17 +147,19 @@ async function main() {
     await admin.getByRole("button", { name: "Roles", exact: true }).click();
     await admin.click("#sec-satellite");
     await admin.click("#sec-timeline");
-    await admin.click(action("adminSave"));
-    await admin.locator("#toast", { hasText: "full installation" }).waitFor();
+    assert(await admin.locator(action("adminSave")).isDisabled());
     assert(await admin.locator("#askAssistant").isDisabled());
     await admin.close();
 
-    await home.click(action("logout"));
-    await home.waitForSelector("#sign");
+    await home.click(action("resetDemo"));
+    await home.click(action("restoreSamples"));
+    await bar("demo-1").filter({ hasText: "PAUSED" }).waitFor();
+    assert.equal(await timeline.locator(".bar").filter({ hasText: "lrm_logic" }).count(), 0);
+    await timeline.close();
     await home.setViewportSize({ width: 375, height: 810 });
     assert(await home.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     assert.deepEqual(faults, []);
-    console.log(channel, "development, DSS, admin, sign-out, mobile OK. No server requests or page errors.");
+    console.log(channel, "development, DSS, admin, reset, mobile OK. No server requests or page errors.");
   } finally {
     await browser.close();
   }

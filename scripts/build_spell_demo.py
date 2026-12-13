@@ -8,6 +8,8 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from package_spell_offline import FILES, SOURCE, catalog_script
 
+DEMO_SCRIPTS = ("playback.js", "demo.js")
+
 
 def build(target):
     assets = Path(__file__).resolve().parent / "spell_demo"
@@ -20,7 +22,8 @@ def build(target):
     for name in FILES:
         if name != "index.html":
             copyfile(web / name, target / name)
-    copyfile(assets / "demo.js", target / "demo.js")
+    for name in DEMO_SCRIPTS:
+        copyfile(assets / name, target / name)
     html = (web / "index.html").read_text(encoding="utf8")
     if '<html lang="en">' not in html or "</head>" not in html:
         raise ValueError("Portal template changed")
@@ -37,11 +40,12 @@ def build(target):
     <link rel="icon" href="data:," />""",
     ).replace(
         "</head>",
-        """  <script defer src="demo.js"></script>
+        """  <script defer src="playback.js"></script>
+    <script defer src="demo.js"></script>
   </head>""",
     )
     # Keep the static page and its scripts in sync across Pages deployments.
-    for name in (*FILES, "demo.js"):
+    for name in (*FILES, *DEMO_SCRIPTS):
         if name != "index.html":
             digest = sha256((target / name).read_bytes()).hexdigest()[:12]
             html = html.replace(f'"{name}"', f'"{name}?v={digest}"')
@@ -52,7 +56,7 @@ def build(target):
 def archive(target, destination):
     """Include only browser files, even if a deployment branch is in use."""
     with ZipFile(destination, "x") as bundle:
-        for name in (*FILES, "demo.js"):
+        for name in (*FILES, *DEMO_SCRIPTS):
             bundle.writestr(
                 ZipInfo(name), (target / name).read_bytes(), compress_type=ZIP_DEFLATED
             )
